@@ -68,6 +68,34 @@ export const WHY_DSA: Chapter = {
           kind: 'para',
           text: 'That is the entire subject. Everything ahead — arrays, hash tables, trees, graphs, dynamic programming — is people discovering better arrangements and better procedures, and proving how much they cost.',
         },
+        {
+          kind: 'decide',
+          title: 'Which data structure fits the job?',
+          start: 'You need to store some data and keep answering questions about it.',
+          questions: [
+            {
+              ask: 'Do you look things up by a key — a name, an id, a word?',
+              yes: '**Hash map** — `O(1)` average lookup.',
+            },
+            {
+              ask: 'Do you need things in sorted order, or the next bigger / smaller one?',
+              yes: '**Sorted array + binary search**, or a **balanced tree** if it keeps changing.',
+            },
+            {
+              ask: 'Do you always want the smallest or largest item next?',
+              yes: '**Heap** (priority queue) — `O(log n)` per insert and remove.',
+            },
+            {
+              ask: 'Do you only ever touch the newest or the oldest item?',
+              yes: '**Stack** for the newest, **queue** for the oldest.',
+            },
+            {
+              ask: 'Are the items connected to each other — roads, friends, links?',
+              yes: '**Graph** — nodes plus edges.',
+            },
+          ],
+          otherwise: '**Array / list** — the simple default. Scan it, and upgrade only when the scan is too slow.',
+        },
       ],
     },
     {

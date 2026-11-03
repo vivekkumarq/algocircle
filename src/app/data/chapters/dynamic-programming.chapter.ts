@@ -106,6 +106,20 @@ fib(3) fib(2) ...  ...      fib(3)  [cached]
             'When people say a DP problem is hard, they almost always mean they could not find the state. Once the state is right, the transition is usually a line of arithmetic and the code writes itself. So spend your time on the first question below, not the last.',
         },
         {
+          kind: 'loop',
+          title: 'Filling a DP table',
+          init: 'Define the state `dp[i]` and fill the base cases',
+          test: 'More states, in dependency order?',
+          step: 'Take the next state `i`',
+          cases: [
+            {
+              when: 'transition',
+              then: '`dp[i] = best over each choice of dp[smaller state]`',
+            },
+          ],
+          exit: 'Read the answer from `dp[n]` (or the best cell)',
+        },
+        {
           kind: 'para',
           text:
             'Two words do all the work in this chapter, so it is worth pinning them down before anything else. The **state** is the smallest description of a situation that is enough to decide what to do next — usually an index, sometimes an index and a budget. The **transition** is the rule that builds the answer for one state out of answers to smaller ones. Everything else is bookkeeping.',
@@ -825,6 +839,34 @@ return cash`,
           kind: 'check',
           question: 'Your memoised solution is still too slow. What is usually wrong?',
           answer: 'The state has too many dimensions, or a dimension with too large a range. Count the states and multiply by the work per transition — if that exceeds the budget the constraints allow, the state needs rethinking, not micro-optimising.',
+        },
+        {
+          kind: 'decide',
+          title: 'Which DP shape?',
+          start: 'You can see overlapping subproblems.',
+          questions: [
+            {
+              ask: 'One index, a few choices at each position (stairs, house robber)?',
+              yes: '**1D DP** — `dp[i]` from `dp[i−1]`, `dp[i−2]`.',
+            },
+            {
+              ask: 'Two sequences, or a grid?',
+              yes: '**2D DP** — `dp[i][j]`.',
+            },
+            {
+              ask: 'Choosing items under a capacity?',
+              yes: '**Knapsack** — loop capacity backwards for 0/1.',
+            },
+            {
+              ask: 'Is the answer about a range `[i..j]` (palindromes, burst balloons)?',
+              yes: '**Interval DP**, filled by increasing length.',
+            },
+            {
+              ask: 'A small set of used / unused items (n ≤ 20)?',
+              yes: '**Bitmask DP**.',
+            },
+          ],
+          otherwise: 'Write the recursion with a memo first — the table follows from it.',
         },
       ],
     },

@@ -371,6 +371,24 @@ factorial(4)                     4 * 6  = 24
           text: 'A **loop invariant** is a statement that is true before the loop starts, stays true after every iteration, and therefore is true when the loop ends. It is the closest thing to a proof that you will use daily, and it is what makes tricky loops writable.',
         },
         {
+          kind: 'loop',
+          title: 'A linear search, with its invariant',
+          init: '`i = 0`',
+          test: '`i < n`?',
+          cases: [
+            {
+              when: 'a[i] == target',
+              then: 'Return `i` — found.',
+            },
+            {
+              when: 'otherwise',
+              then: '`i++`. Invariant: the target is not in `a[0..i)`.',
+            },
+          ],
+          exit: 'Return `-1` — the invariant now covers the whole array.',
+          caption: 'Every loop has this shape: set up, test, do one unit of work, test again. The invariant is the sentence that stays true each time the test runs.',
+        },
+        {
           kind: 'figure',
           height: 172,
           label: 'A partially scanned array with the running maximum marked',
@@ -574,6 +592,34 @@ class TreeNode:
           kind: 'callout',
           tone: 'key',
           text: 'If you cannot trace your own code by hand on five elements, you do not yet understand it well enough to explain it in an interview — and explaining it is half of what is being assessed.',
+        },
+        {
+          kind: 'decide',
+          title: 'My code gives the wrong answer — where do I look?',
+          start: 'A test fails, or the output looks wrong.',
+          questions: [
+            {
+              ask: 'Does it fail on an empty or one-element input?',
+              yes: 'A missing **edge case**. Guard it at the very top.',
+            },
+            {
+              ask: 'Is the answer off by exactly one?',
+              yes: 'Check `<` versus `<=`, and where the loop starts and stops.',
+            },
+            {
+              ask: 'Does it crash with an index out of range or a null?',
+              yes: 'Hand-trace the **last iteration** — a pointer stepped past the end.',
+            },
+            {
+              ask: 'Does changing one variable mysteriously change another?',
+              yes: '**Value versus reference** — you shared an object instead of copying it.',
+            },
+            {
+              ask: 'Is it correct on small inputs but far too slow on large ones?',
+              yes: 'Not a bug — a **complexity** problem. See the next topic.',
+            },
+          ],
+          otherwise: 'Hand-trace a tiny input line by line, writing every variable in a table, until the table disagrees with what you expected.',
         },
       ],
     },

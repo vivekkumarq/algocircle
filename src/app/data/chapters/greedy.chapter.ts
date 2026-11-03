@@ -123,6 +123,25 @@ export const GREEDY: Chapter = {
           text: 'Almost every interval problem is solved by choosing what to sort by. Get that right and the scan is five lines; get it wrong and no amount of clever scanning recovers.',
         },
         {
+          kind: 'loop',
+          title: 'Most non-overlapping intervals',
+          init: 'Sort by **end** time, `lastEnd = −∞`',
+          test: 'More intervals?',
+          step: 'Look at the next interval `[start, end]`',
+          cases: [
+            {
+              when: 'start ≥ lastEnd',
+              then: 'Take it, `lastEnd = end`',
+            },
+            {
+              when: 'overlaps',
+              then: 'Skip it',
+            },
+          ],
+          exit: 'The taken intervals are a maximum set',
+          caption: 'Finishing earliest leaves the most room for everything after — that is the exchange argument in one line.',
+        },
+        {
           kind: 'visual',
           name: 'interval-greedy',
           caption:
@@ -404,6 +423,30 @@ optimal: 5 + 5 + 5        -> 2 coins`,
           kind: 'callout',
           tone: 'key',
           text: 'In an interview, say the rule and the reason together: "sort by end time, because finishing earliest leaves the most room for the rest". That single clause is what distinguishes a justified greedy from a lucky guess.',
+        },
+        {
+          kind: 'decide',
+          title: 'Greedy, or not?',
+          start: 'You have an optimisation problem and a tempting “take the best now” rule.',
+          questions: [
+            {
+              ask: 'Does a tiny counterexample break your rule (coins 1, 3, 4 making 6)?',
+              yes: 'Not greedy — use **dynamic programming**.',
+            },
+            {
+              ask: 'Is it intervals and you want the most that do not overlap?',
+              yes: 'Sort by **end**, take the earliest finisher.',
+            },
+            {
+              ask: 'Is it intervals and you want them merged?',
+              yes: 'Sort by **start**, extend while they overlap.',
+            },
+            {
+              ask: 'Do you repeatedly take the cheapest / most valuable available item?',
+              yes: '**Greedy + heap**.',
+            },
+          ],
+          otherwise: 'Try the greedy rule, but prove it with an exchange argument before trusting it.',
         },
       ],
     },

@@ -162,6 +162,25 @@ buckets:
           text: 'This is the single most common use of hashing in interviews. Whenever you are searching for a **pair** that satisfies a relation, ask what the second element must be, and look that up instead of scanning for it.',
         },
         {
+          kind: 'loop',
+          title: 'Two-sum with a hash map',
+          init: 'Empty map `seen` (value → index)',
+          test: 'More elements?',
+          step: 'Take `x = a[i]`; the partner it needs is `need = target − x`',
+          cases: [
+            {
+              when: 'need is in seen',
+              then: 'Return `(seen[need], i)`',
+            },
+            {
+              when: 'otherwise',
+              then: 'Remember it: `seen[x] = i`',
+            },
+          ],
+          exit: 'No pair adds up to the target',
+          caption: 'Each value asks “has my partner already gone past?” — one pass, `O(n)` time, `O(n)` space, no sorting needed.',
+        },
+        {
           kind: 'figure',
           height: 162,
           label: 'The complement of the current value looked up in a map of values seen so far',
@@ -431,6 +450,30 @@ for value in a:
           kind: 'para',
           text:
             'The other case is when a plain array would do. If the keys are small integers or letters from a fixed alphabet, an array indexed directly by the key is faster, uses less memory and never collides — the subtraction `c - a` is a perfect hash function that costs nothing.',
+        },
+        {
+          kind: 'decide',
+          title: 'Is a hash map the right tool?',
+          start: 'You are about to reach for a hash map.',
+          questions: [
+            {
+              ask: 'Do you need keys in sorted order, the min / max, or range queries?',
+              yes: 'A **TreeMap / balanced BST**, or sort the data.',
+            },
+            {
+              ask: 'Are the keys small integers in a known range?',
+              yes: 'A plain **array** indexed by key — faster and simpler.',
+            },
+            {
+              ask: 'Do you need lookups by prefix of a string?',
+              yes: 'A **trie**.',
+            },
+            {
+              ask: 'Is memory extremely tight and an occasional false “yes” acceptable?',
+              yes: 'A **Bloom filter**.',
+            },
+          ],
+          otherwise: '**Hash map / hash set** — `O(1)` average insert, lookup and delete.',
         },
       ],
     },

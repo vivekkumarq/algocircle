@@ -614,6 +614,34 @@ def dfs_iterative(root: Node | None) -> None:  # explicit stack
           tone: 'key',
           text: 'Recursion is not a trick you apply to some problems; it is how trees, graphs and DP are expressed. Time spent making it feel natural pays back through the entire second half of this curriculum.',
         },
+        {
+          kind: 'decide',
+          title: 'Which recursive shape is this?',
+          start: 'The problem feels recursive.',
+          questions: [
+            {
+              ask: 'Do you need every subset or combination?',
+              yes: '**Include / exclude** each element — `2ⁿ` leaves.',
+            },
+            {
+              ask: 'Do you need every ordering?',
+              yes: '**Permutations** — pick any unused element per level, `n!` leaves.',
+            },
+            {
+              ask: 'Are you placing things under constraints (N-Queens, Sudoku)?',
+              yes: '**Backtracking** — choose, recurse, un-choose, and prune early.',
+            },
+            {
+              ask: 'Do the same sub-calls repeat (Fibonacci, grid paths)?',
+              yes: 'Add a **memo** — it has become dynamic programming.',
+            },
+            {
+              ask: 'Does the input split into independent halves?',
+              yes: '**Divide and conquer**, like merge sort.',
+            },
+          ],
+          otherwise: 'A plain loop is clearer — recursion adds nothing here.',
+        },
       ],
     },
   ],

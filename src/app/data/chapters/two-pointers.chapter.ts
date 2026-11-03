@@ -79,9 +79,31 @@ export const TWO_POINTERS: Chapter = {
         },
         {
           kind: 'visual',
-          name: 'two-pointers',
+          name: 'pair-lab',
           caption:
             'Each move rules out a whole set of pairs, which is why one pass is enough.',
+        },
+        {
+          kind: 'loop',
+          title: 'Pair with a target, from both ends',
+          init: '`lo = 0`, `hi = n − 1` (array sorted)',
+          test: '`lo < hi`?',
+          step: '`sum = a[lo] + a[hi]`',
+          cases: [
+            {
+              when: 'sum == target',
+              then: 'Found — return `(lo, hi)`',
+            },
+            {
+              when: 'sum < target',
+              then: 'Need bigger: `lo++`',
+            },
+            {
+              when: 'sum > target',
+              then: 'Need smaller: `hi--`',
+            },
+          ],
+          exit: 'Pointers met — no pair exists',
         },
         {
           kind: 'code',
@@ -251,6 +273,11 @@ for i in range(len(a) - 2):
           text: 'One pointer reads every element; the other marks where the next kept element goes. Everything before the write pointer is finished output.',
         },
         {
+          kind: 'visual',
+          name: 'read-write',
+          caption: 'Removing duplicates in place: read visits every value once, write only moves when something is kept.',
+        },
+        {
           kind: 'code',
           language: 'java',
           caption: 'Remove duplicates from a sorted array, in place',
@@ -301,6 +328,11 @@ after: [1][2][3] | 2  3   (tail is stale, length = 3)`,
         {
           kind: 'para',
           text: 'Sorting an array of only three distinct values does not need a sort. Three pointers do it in one pass: everything before `low` is the first value, everything after `high` is the third, and the middle is unprocessed.',
+        },
+        {
+          kind: 'visual',
+          name: 'dutch-flag',
+          caption: 'Three pointers keep four regions. Watch why mid does not move after swapping a 2.',
         },
         {
           kind: 'figure',
@@ -394,6 +426,11 @@ while mid <= high:
           text: 'Two pointers over two arrays instead of one. This is the merge step of merge sort, and it appears on its own constantly.',
         },
         {
+          kind: 'visual',
+          name: 'merge-sorted',
+          caption: 'One pointer per list. The smaller front value always goes next, and no pointer ever moves back.',
+        },
+        {
           kind: 'figure',
           height: 188,
           label: 'Two sorted rows feeding one merged row',
@@ -479,6 +516,11 @@ out.extend(b[j:])
         {
           kind: 'para',
           text: 'The two pointers do not have to move at the same speed. One moving twice as fast as the other detects cycles and finds midpoints without knowing the length in advance.',
+        },
+        {
+          kind: 'visual',
+          name: 'fast-slow',
+          caption: 'Floyd’s cycle detection: phase 1 proves a cycle exists, phase 2 finds where it begins.',
         },
         {
           kind: 'code',
@@ -570,6 +612,38 @@ return False`,
           kind: 'check',
           question: 'You need pairs summing to a target, but must return the original indices and cannot modify the array. Two pointers or hashing?',
           answer: 'Hashing. Sorting destroys the original indices, and preserving them means carrying index pairs through the sort, which is more work than a single-pass hash map.',
+        },
+        {
+          kind: 'decide',
+          title: 'Which pointer pattern?',
+          start: 'You have a sequence and are tempted to write two nested loops.',
+          questions: [
+            {
+              ask: 'Is it a linked list (or “next index” chain) and you need a cycle, the middle, or the k-th from the end?',
+              yes: '**Fast and slow pointers** — one moves 1 step, the other 2.',
+            },
+            {
+              ask: 'Are you combining or comparing two sorted sequences?',
+              yes: '**One pointer per sequence** — advance the one with the smaller value.',
+            },
+            {
+              ask: 'Is it sorted (or can you sort it), and you want a pair or triplet hitting a target?',
+              yes: '**Opposite ends** — `lo` from the left, `hi` from the right.',
+            },
+            {
+              ask: 'Must you filter, dedupe or compact it in place?',
+              yes: '**Read / write pointers** moving the same way.',
+            },
+            {
+              ask: 'Must you split values into 2 or 3 groups in place?',
+              yes: '**Partition** — the Dutch national flag with `lo`, `mid`, `hi`.',
+            },
+            {
+              ask: 'Do you want the best contiguous range meeting a condition?',
+              yes: '**Sliding window** — two same-direction pointers bounding a range (next topic).',
+            },
+          ],
+          otherwise: 'Not a two-pointer problem. For an unsorted pair search use a **hash map**; otherwise re-read the constraints.',
         },
       ],
     },

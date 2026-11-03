@@ -96,6 +96,29 @@ return -1`,
           text: 'Rather than memorising variants, keep one invariant in mind and derive the rest. Using a half-open range `[lo, hi)` — `lo` inclusive, `hi` exclusive — removes most of the arithmetic.',
         },
         {
+          kind: 'loop',
+          title: 'Classic binary search',
+          init: '`lo = 0`, `hi = n − 1`',
+          test: '`lo ≤ hi`?',
+          step: '`mid = lo + (hi − lo) / 2`',
+          cases: [
+            {
+              when: 'a[mid] == target',
+              then: 'Found — return `mid`',
+            },
+            {
+              when: 'a[mid] < target',
+              then: 'Discard the left half: `lo = mid + 1`',
+            },
+            {
+              when: 'a[mid] > target',
+              then: 'Discard the right half: `hi = mid − 1`',
+            },
+          ],
+          exit: 'Not found — `lo` is where it would be inserted',
+          caption: 'Every pass halves what is left: about `log₂ n` passes — 20 for a million values.',
+        },
+        {
           kind: 'figure',
           height: 198,
           label: 'A search range with ruled-out regions either side of the live interval',
@@ -499,6 +522,34 @@ def feasible(a: list[int], m: int, limit: int) -> bool:
           kind: 'callout',
           tone: 'trap',
           text: 'If a binary search hangs, the cause is a branch that does not shrink the range — typically `lo = mid` when `mid` is already `lo`. Trace a two-element array by hand and the culprit appears immediately.',
+        },
+        {
+          kind: 'decide',
+          title: 'Which binary search?',
+          start: 'You suspect binary search.',
+          questions: [
+            {
+              ask: 'Sorted array, find one exact value?',
+              yes: '**Classic search** with `lo ≤ hi`.',
+            },
+            {
+              ask: 'First or last position of a value, or how many there are?',
+              yes: '**Lower bound / upper bound**.',
+            },
+            {
+              ask: 'Sorted, but rotated?',
+              yes: 'Find which **half is sorted**, then check whether the target lies in it.',
+            },
+            {
+              ask: 'Smallest / largest value that makes something feasible, and feasibility flips only once?',
+              yes: '**Binary search on the answer** with a `canDo(x)` check.',
+            },
+            {
+              ask: 'A peak, or values that rise and then fall?',
+              yes: 'Compare `mid` with `mid + 1` and move towards the higher side.',
+            },
+          ],
+          otherwise: 'There is no yes/no split that flips exactly once — binary search does not apply.',
         },
       ],
     },

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { createStepPlayer } from './step-player';
+import { CONTROLS, createStepPlayer } from './step-player';
 import {
   VizDpTable,
   VizIntervalGreedy,
@@ -7,6 +7,15 @@ import {
   VizPalindrome,
   VizStringMatch,
 } from './dp-visuals';
+import {
+  VizDutchFlag,
+  VizFastSlow,
+  VizMergeSorted,
+  VizPairLab,
+  VizReadWrite,
+  VizSieve,
+  VizUnionFind,
+} from './pointer-visuals';
 
 /* ---------------------------------------------------------------------------
    Animated diagrams.
@@ -15,18 +24,6 @@ import {
    picture cannot drift away from the explanation next to it. Styling lives in
    `styles/_visuals.scss` under `.viz-*`.
    --------------------------------------------------------------------------- */
-
-const CONTROLS = `
-  <div class="viz-controls">
-    <button type="button" class="viz-btn" (click)="player.previous()" [disabled]="player.atStart()">Back</button>
-    <button type="button" class="viz-btn viz-btn--primary" (click)="player.toggle()">
-      {{ player.playing() ? 'Pause' : 'Play' }}
-    </button>
-    <button type="button" class="viz-btn" (click)="player.next()" [disabled]="player.atEnd()">Step</button>
-    <button type="button" class="viz-btn" (click)="player.reset()">Reset</button>
-    <span class="viz-progress">{{ player.index() + 1 }} / {{ frames.length }}</span>
-  </div>
-`;
 
 /* ============================== Growth rates ============================== */
 
@@ -1169,6 +1166,13 @@ export const VISUALS = {
   'binary-search': VizBinarySearch,
   'prefix-sum': VizPrefixSum,
   'two-pointers': VizTwoPointers,
+  'pair-lab': VizPairLab,
+  'read-write': VizReadWrite,
+  'dutch-flag': VizDutchFlag,
+  'merge-sorted': VizMergeSorted,
+  'fast-slow': VizFastSlow,
+  sieve: VizSieve,
+  'union-find': VizUnionFind,
   'sliding-window': VizSlidingWindow,
   'stack-queue': VizStackQueue,
   'linked-reverse': VizLinkedReverse,

@@ -268,25 +268,48 @@ tbody tr:last-child td {
 
 .steps li {
   position: relative;
-  margin-bottom: var(--space-4);
-  padding-left: 2.4rem;
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-3) 3.3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 
+.steps li:hover {
+  border-color: var(--accent);
+  transform: translateX(3px);
+}
+
+/* Numbered node on a rail that joins each step to the next, like a flowchart. */
 .steps li::before {
   counter-increment: step;
   content: counter(step);
   position: absolute;
-  top: 0.1rem;
-  left: 0;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 1;
   display: grid;
   place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  border: 1px solid var(--border-strong);
+  width: 1.75rem;
+  height: 1.75rem;
   border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
   font-family: var(--font-mono);
-  font-size: calc(var(--lesson-size) * 0.758);
-  color: var(--accent-text);
+  font-size: calc(var(--lesson-size) * 0.72);
+  font-weight: 700;
+  color: var(--accent-contrast);
+}
+
+.steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--space-3) + 1.75rem);
+  bottom: calc(var(--space-3) * -1 - var(--space-3));
+  left: calc(var(--space-3) + 0.875rem - 1px);
+  width: 2px;
+  background: linear-gradient(var(--accent), var(--border-strong));
 }
 
 .steps__title {
@@ -359,9 +382,41 @@ tbody tr:last-child td {
 
 .check {
   margin: var(--space-5) 0;
-  border: 1px dashed var(--border-strong);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
   border-radius: var(--radius-md);
   background: var(--bg-subtle);
+  transition: box-shadow var(--dur) var(--ease);
+}
+
+.check:hover {
+  box-shadow: var(--glow-accent-soft);
+}
+
+.check summary::after {
+  content: 'Reveal';
+  margin-left: auto;
+  padding: 0.12rem 0.6rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.check[open] summary::after {
+  content: 'Hide';
+}
+
+.check[open] p {
+  animation: check-in var(--dur-slow) var(--ease);
+}
+
+@keyframes check-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
 }
 
 .check summary {

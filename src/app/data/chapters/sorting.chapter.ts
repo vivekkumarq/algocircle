@@ -62,6 +62,30 @@ export const SORTING: Chapter = {
           text:
             'Finding duplicate customer records in a CRM is usually done by sorting on a normalised name or email and scanning neighbours: once sorted, duplicates sit next to each other and one pass finds them all.',
         },
+        {
+          kind: 'decide',
+          title: 'Which sort should I use?',
+          start: 'You need data in order.',
+          questions: [
+            {
+              ask: 'Are the values small integers in a known range?',
+              yes: '**Counting sort** — `O(n + k)`, no comparisons.',
+            },
+            {
+              ask: 'Do you only need the k-th smallest, not the full order?',
+              yes: '**Quickselect** — `O(n)` on average.',
+            },
+            {
+              ask: 'Must equal keys keep their original order, or is it a linked list?',
+              yes: '**Merge sort** — stable, `O(n log n)` guaranteed.',
+            },
+            {
+              ask: 'Is the input tiny or already nearly sorted?',
+              yes: '**Insertion sort** — close to `O(n)` on nearly sorted data.',
+            },
+          ],
+          otherwise: 'The **library sort** (`Arrays.sort`, `sorted`) — `O(n log n)`. Do not hand-write one in production.',
+        },
       ],
     },
     {
@@ -213,6 +237,25 @@ export const SORTING: Chapter = {
         {
           kind: 'para',
           text: 'Pick a pivot, rearrange so smaller values sit left and larger right, then sort each side. There is no merge step — the partition does the work.',
+        },
+        {
+          kind: 'loop',
+          title: 'Partition (Lomuto), the heart of quick sort',
+          init: '`pivot = a[hi]`, `i = lo`, `j = lo`',
+          test: '`j < hi`?',
+          step: 'Look at `a[j]` (and `j++` after the branch)',
+          cases: [
+            {
+              when: 'a[j] < pivot',
+              then: 'Swap `a[i]` and `a[j]`, then `i++`',
+            },
+            {
+              when: 'otherwise',
+              then: 'Leave it where it is',
+            },
+          ],
+          exit: 'Swap `a[i]` with `a[hi]` — the pivot lands at index `i`',
+          caption: 'Invariant: everything in `a[lo..i)` is smaller than the pivot. One pass, `O(n)`.',
         },
         {
           kind: 'code',

@@ -74,6 +74,23 @@ export const ADVANCED: Chapter = {
           text: 'A trie stores strings by their characters: one node per prefix, one edge per character. Lookup cost depends on the length of the word, not on how many words are stored.',
         },
         {
+          kind: 'loop',
+          title: 'Insert a word into a trie',
+          init: '`node = root`',
+          test: 'More characters `c`?',
+          cases: [
+            {
+              when: 'no child for c',
+              then: 'Create it',
+            },
+            {
+              when: 'then',
+              then: 'Step down: `node = node.child[c]`',
+            },
+          ],
+          exit: 'Mark `node` as the end of a word — `O(length)`, independent of how many words are stored',
+        },
+        {
           kind: 'diagram',
           caption: 'Words sharing a prefix share a path, which is where both the speed and the memory saving come from.',
           art: `                (root)
@@ -506,6 +523,38 @@ def query(l: int, r: int) -> int:       # inclusive
           kind: 'check',
           question: 'A problem gives 10^5 queries for the minimum of a range, and the array never changes. What do you build?',
           answer: 'A sparse table. Build once in `O(n log n)` and answer each query in `O(1)`. A segment tree also works but costs `O(log n)` per query and far more code, for no benefit when nothing is ever updated.',
+        },
+        {
+          kind: 'decide',
+          title: 'Which advanced structure?',
+          start: 'The basic structures are too slow for the queries you need.',
+          questions: [
+            {
+              ask: 'Prefix or autocomplete queries on strings?',
+              yes: '**Trie**.',
+            },
+            {
+              ask: 'Prefix sums with point updates?',
+              yes: '**Fenwick tree** — short and fast.',
+            },
+            {
+              ask: 'Range sum / min / max with updates, maybe range updates?',
+              yes: '**Segment tree**, plus **lazy propagation** for range updates.',
+            },
+            {
+              ask: 'Range min / max, no updates, very many queries?',
+              yes: '**Sparse table** — `O(1)` per query.',
+            },
+            {
+              ask: 'Groups that keep merging, and “are these connected?”',
+              yes: '**Union-find**.',
+            },
+            {
+              ask: 'Membership with tiny memory, and false positives are fine?',
+              yes: '**Bloom filter**.',
+            },
+          ],
+          otherwise: 'Stay with the simplest structure: arrays, hash maps, heaps.',
         },
       ],
     },

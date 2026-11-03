@@ -120,6 +120,19 @@ rightChild(i)  = 2i + 2`,
           text: 'Both operations restore the heap property after one element is out of place, by moving it along a single root-to-leaf path.',
         },
         {
+          kind: 'loop',
+          title: 'Insert: sift up',
+          init: 'Append the value at the end, `i = size − 1`',
+          test: '`i > 0` and `heap[parent] > heap[i]`?',
+          cases: [
+            {
+              when: 'yes',
+              then: 'Swap with the parent, `i = (i − 1) / 2`',
+            },
+          ],
+          exit: 'Heap order restored — at most `O(log n)` swaps',
+        },
+        {
           kind: 'figure',
           height: 228,
           label: 'A value swapping upwards through a heap until its parent is smaller',
@@ -345,6 +358,30 @@ heapq.heappush(jobs, (cost, name))`,
           kind: 'callout',
           tone: 'trap',
           text: 'Java gives a min-heap and C++ gives a max-heap by default. Getting this backwards is a silent wrong answer rather than a compile error, so state which you want in a comment when you write it.',
+        },
+        {
+          kind: 'decide',
+          title: 'Do I need a heap?',
+          start: 'You keep wanting “the smallest” or “the largest”.',
+          questions: [
+            {
+              ask: 'Do you need the K largest or most frequent?',
+              yes: 'A **min-heap of size K** — evict the smallest when it overflows.',
+            },
+            {
+              ask: 'Do you need a running median?',
+              yes: '**Two heaps** — a max-heap low half and a min-heap high half.',
+            },
+            {
+              ask: 'Are you merging K sorted lists?',
+              yes: 'A **min-heap of the K front elements**.',
+            },
+            {
+              ask: 'Do you always process the cheapest / earliest next (Dijkstra, scheduling)?',
+              yes: 'A **priority queue**.',
+            },
+          ],
+          otherwise: 'You only need the min or max once — a single scan, `O(n)`, beats any heap.',
         },
       ],
     },

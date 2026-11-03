@@ -1,22 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { createStepPlayer } from './step-player';
+import { CONTROLS, createStepPlayer } from './step-player';
 
 /* ---------------------------------------------------------------------------
    Diagrams for the string, greedy and dynamic-programming topics.
    Like the others, each one builds its frames by running the real algorithm.
    --------------------------------------------------------------------------- */
-
-const CONTROLS = `
-  <div class="viz-controls">
-    <button type="button" class="viz-btn" (click)="player.previous()" [disabled]="player.atStart()">Back</button>
-    <button type="button" class="viz-btn viz-btn--primary" (click)="player.toggle()">
-      {{ player.playing() ? 'Pause' : 'Play' }}
-    </button>
-    <button type="button" class="viz-btn" (click)="player.next()" [disabled]="player.atEnd()">Step</button>
-    <button type="button" class="viz-btn" (click)="player.reset()">Reset</button>
-    <span class="viz-progress">{{ player.index() + 1 }} / {{ frames.length }}</span>
-  </div>
-`;
 
 /* ============================== DP table ================================== */
 

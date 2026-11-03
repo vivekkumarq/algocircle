@@ -14,6 +14,7 @@ import { AlgoVisual } from '../../visuals/algo-visual';
 import { richText } from '../../pipes/rich.pipe';
 import { CodeLanguageService } from '../../../core/services/code-language.service';
 import { HighlightPipe } from '../../pipes/highlight.pipe';
+import { DecideFlow, LoopFlow } from '../flowchart/flowchart';
 
 type CodeBlock = Extract<Block, { kind: 'code' }>;
 
@@ -33,7 +34,7 @@ const CALLOUT_LABEL = {
 @Component({
   selector: 'app-content-blocks',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, AlgoVisual, HighlightPipe],
+  imports: [Icon, AlgoVisual, HighlightPipe, DecideFlow, LoopFlow],
   templateUrl: './content-blocks.html',
   styleUrl: './content-blocks.scss',
 })

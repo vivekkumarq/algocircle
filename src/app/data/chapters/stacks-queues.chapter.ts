@@ -234,6 +234,24 @@ return stack.pop()`,
           text: 'This is the reason stacks matter in interviews. Whenever you need, for every element, the nearest element on one side that is bigger or smaller, a stack whose values stay sorted answers all of them in one pass.',
         },
         {
+          kind: 'loop',
+          title: 'Next greater element with a monotonic stack',
+          init: 'Empty stack of indices',
+          test: 'More elements `i`?',
+          cases: [
+            {
+              when: 'top value < a[i]',
+              then: 'Pop it — its next greater element is `a[i]`. Check the new top.',
+            },
+            {
+              when: 'otherwise',
+              then: 'Push `i` — the stack stays decreasing',
+            },
+          ],
+          exit: 'Whatever is left has no greater element to its right',
+          caption: 'Every index is pushed once and popped at most once: `O(n)` in total.',
+        },
+        {
           kind: 'code',
           language: 'java',
           caption: 'Next greater element to the right - O(n)',
@@ -605,6 +623,34 @@ def get_min() -> int:
           kind: 'check',
           question: 'Why is a queue built from two stacks amortised `O(1)` and not `O(n)`?',
           answer: 'Each element moves from the input stack to the output stack exactly once in its lifetime. A single pop may move many elements, but those moves are paid for by the pushes that put them there — the same amortised argument as a doubling array.',
+        },
+        {
+          kind: 'decide',
+          title: 'Stack, queue, or something smarter?',
+          start: 'You need to hold items and take them out in some order.',
+          questions: [
+            {
+              ask: 'Is it about matching or nesting — brackets, undo, function calls?',
+              yes: '**Stack** — last in, first out.',
+            },
+            {
+              ask: 'Do you need the next greater / smaller element, or spans?',
+              yes: '**Monotonic stack**.',
+            },
+            {
+              ask: 'Do you process in arrival order, or level by level?',
+              yes: '**Queue** — first in, first out (and BFS).',
+            },
+            {
+              ask: 'Do you need the max / min of every sliding window?',
+              yes: '**Monotonic deque**.',
+            },
+            {
+              ask: 'Is it a fixed-size buffer that wraps around?',
+              yes: '**Circular buffer**.',
+            },
+          ],
+          otherwise: 'You probably need a heap (by priority) or a plain array.',
         },
       ],
     },

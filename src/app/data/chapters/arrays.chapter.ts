@@ -420,6 +420,24 @@ applied:  -   +5   +5   +5    -    -`,
           text: 'Find the contiguous subarray with the largest sum. Checking every pair of endpoints is `O(n^2)`. The linear solution follows from one question asked at each position.',
         },
         {
+          kind: 'loop',
+          title: 'Kadane’s maximum subarray',
+          init: '`best = cur = a[0]`',
+          test: 'More elements?',
+          step: 'Take the next value `x`. After either branch, `best = max(best, cur)`.',
+          cases: [
+            {
+              when: 'cur < 0',
+              then: 'A negative run only hurts: **restart**, `cur = x`',
+            },
+            {
+              when: 'otherwise',
+              then: '**Extend**: `cur = cur + x`',
+            },
+          ],
+          exit: 'Return `best`',
+        },
+        {
           kind: 'steps',
           items: [
             {
@@ -754,6 +772,34 @@ target = whole - (A+B) - (A+C) + A`,
           kind: 'callout',
           tone: 'key',
           text: 'Nearly every linear array technique is the same insight in different clothing: **stop recomputing what you already knew one step ago**. Prefix sums, Kadane, sliding windows and running maxima are all that sentence.',
+        },
+        {
+          kind: 'decide',
+          title: 'Which array technique?',
+          start: 'An array problem in front of you.',
+          questions: [
+            {
+              ask: 'Are there many questions about the sum of a range?',
+              yes: '**Prefix sums** — `O(1)` per query after one pass.',
+            },
+            {
+              ask: 'Are there many updates that add to a whole range?',
+              yes: '**Difference array** — `O(1)` per update, one pass at the end.',
+            },
+            {
+              ask: 'Do you want the best contiguous subarray?',
+              yes: '**Kadane** — extend or restart.',
+            },
+            {
+              ask: 'Are you counting values from a small known range?',
+              yes: '**Frequency array** indexed by value.',
+            },
+            {
+              ask: 'Do you need to rotate or reverse in place?',
+              yes: '**The reversal trick** — three reversals.',
+            },
+          ],
+          otherwise: 'A plain **traversal** first. If it is too slow, look at Two Pointers, Sliding Window and Hashing.',
         },
       ],
     },

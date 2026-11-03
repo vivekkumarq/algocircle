@@ -121,6 +121,24 @@ for u, w in edges:
           text: 'BFS explores in rings of increasing distance from the source. The first time it reaches a vertex, it has used the fewest possible **edges** — which is why it answers shortest-path questions on unweighted graphs.',
         },
         {
+          kind: 'loop',
+          title: 'Breadth-first search',
+          init: 'Queue ← start, mark start seen, `dist[start] = 0`',
+          test: 'Queue not empty?',
+          step: '`u = queue.pop()`, then look at each neighbour',
+          cases: [
+            {
+              when: 'neighbour v unseen',
+              then: 'Mark seen, `dist[v] = dist[u] + 1`, push `v`',
+            },
+            {
+              when: 'already seen',
+              then: 'Skip it',
+            },
+          ],
+          exit: 'Every reachable node visited, with its shortest distance',
+        },
+        {
           kind: 'visual',
           name: 'graph-traversal',
           caption:
@@ -811,6 +829,11 @@ for u, w, weight in edges:              # one more improvement means
           text: 'DSU answers "are these two vertices connected?" and "merge these two groups" in almost constant time. It is the natural structure whenever connectivity changes as you go, which is what makes Kruskal work.',
         },
         {
+          kind: 'visual',
+          name: 'union-find',
+          caption: 'Union by size keeps trees shallow; path compression flattens them each time you search.',
+        },
+        {
           kind: 'figure',
           height: 224,
           label: 'A chain of parents flattened so every node points at the root',
@@ -1041,6 +1064,38 @@ for u, w, weight in edges:
           kind: 'check',
           question: 'A word ladder: change one letter at a time to turn one word into another, using the fewest steps. What is the graph?',
           answer: 'Each word is a vertex, and an edge joins two words differing in exactly one letter. All edges cost the same, so it is unweighted and BFS gives the shortest transformation. The modelling was the whole problem — the algorithm is one you already knew.',
+        },
+        {
+          kind: 'decide',
+          title: 'Which graph algorithm?',
+          start: 'A graph problem in front of you.',
+          questions: [
+            {
+              ask: 'Shortest path where every edge costs the same?',
+              yes: '**BFS**.',
+            },
+            {
+              ask: 'Shortest path with non-negative weights?',
+              yes: '**Dijkstra** with a priority queue.',
+            },
+            {
+              ask: 'Are some weights negative?',
+              yes: '**Bellman–Ford**.',
+            },
+            {
+              ask: 'Is it an ordering with dependencies?',
+              yes: '**Topological sort** (Kahn’s algorithm).',
+            },
+            {
+              ask: 'Do you keep merging groups and asking “are these connected?”',
+              yes: '**Union-find**.',
+            },
+            {
+              ask: 'Cheapest way to connect everything?',
+              yes: '**Minimum spanning tree** — Kruskal or Prim.',
+            },
+          ],
+          otherwise: '**DFS** — components, cycles, paths, flood fill.',
         },
       ],
     },

@@ -547,6 +547,28 @@ def down(node: TreeNode | None) -> int:
           text: 'A BST adds one rule: every value in the left subtree is smaller than the node, and every value in the right subtree is larger. That single invariant turns search into a series of decisions rather than a scan.',
         },
         {
+          kind: 'loop',
+          title: 'Search a binary search tree',
+          init: '`node = root`',
+          test: '`node ≠ null`?',
+          cases: [
+            {
+              when: 'key == node.val',
+              then: 'Found',
+            },
+            {
+              when: 'key < node.val',
+              then: 'Go left: `node = node.left`',
+            },
+            {
+              when: 'key > node.val',
+              then: 'Go right: `node = node.right`',
+            },
+          ],
+          exit: 'Not in the tree',
+          caption: 'One comparison per level: `O(h)`, which is `O(log n)` only while the tree stays balanced.',
+        },
+        {
           kind: 'code',
           language: 'java',
           caption: 'Search - O(h), which is O(log n) only when the tree is balanced',
@@ -749,6 +771,34 @@ def down(node: TreeNode | None) -> int:
           kind: 'callout',
           tone: 'key',
           text: 'Nearly every tree problem reduces to one sentence: what does each node need from its children, and what does it owe its parent? Answer that and the code is usually five lines.',
+        },
+        {
+          kind: 'decide',
+          title: 'Which tree traversal?',
+          start: 'A tree problem in front of you.',
+          questions: [
+            {
+              ask: 'Does a node’s answer depend on its children’s answers (height, diameter, balanced)?',
+              yes: '**Post-order / bottom-up** — return information upwards.',
+            },
+            {
+              ask: 'Do you need level by level, or the shallowest match?',
+              yes: '**BFS** with a queue.',
+            },
+            {
+              ask: 'Is it a BST and you need sorted order or the k-th smallest?',
+              yes: '**In-order** traversal.',
+            },
+            {
+              ask: 'Do you carry something down from the root (path sum, valid bounds)?',
+              yes: '**Pre-order / top-down** with extra parameters.',
+            },
+            {
+              ask: 'Do two nodes need their meeting point?',
+              yes: '**Lowest common ancestor**.',
+            },
+          ],
+          otherwise: 'Start with a DFS, and decide exactly what each call returns.',
         },
       ],
     },

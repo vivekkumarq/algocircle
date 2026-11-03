@@ -23,7 +23,29 @@ export type Block =
   | { kind: 'figure'; body: string; label: string; height: number; caption?: string }
   | { kind: 'visual'; name: string; caption?: string }
   | { kind: 'compare'; columns: { title: string; points: string[] }[] }
-  | { kind: 'check'; question: string; answer: string };
+  | { kind: 'check'; question: string; answer: string }
+  /**
+   * A decision flowchart the reader walks with Yes / No. Questions are asked
+   * in order; the first "yes" gives the answer, all "no" falls to `otherwise`.
+   */
+  | {
+      kind: 'decide';
+      title: string;
+      start: string;
+      questions: { ask: string; yes: string }[];
+      otherwise: string;
+    }
+  /** The flowchart of an algorithm's main loop: set up, test, branch, repeat. */
+  | {
+      kind: 'loop';
+      title: string;
+      init: string;
+      test: string;
+      step?: string;
+      cases: { when: string; then: string }[];
+      exit: string;
+      caption?: string;
+    };
 
 export type CodeLanguage = 'java' | 'cpp' | 'python' | 'typescript' | 'pseudocode' | 'text';
 

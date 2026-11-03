@@ -46,15 +46,29 @@ today — before a single line of code.
 
 ## Interactive diagrams
 
-Nineteen diagrams are built into the lessons. Fifteen of them animate, with play, pause, step and
-reset: graph traversal (breadth-first or depth-first), binary search, insertion sort, sliding
-window, two pointers, linked-list reversal, tree traversal in three orders, heap sift-up, hash
-buckets with a collision, stack versus queue, a dynamic-programming table filling in cell by cell
-with the cells it reads from highlighted, KMP against the naive scan with live comparison counts,
-palindrome centre expansion, and greedy interval selection and merging. Most of them build their
-frames by **actually running the algorithm** — a real BFS, a real insertion sort, a real sift-up —
-so a picture cannot drift away from the text beside it. The other four are prefix sums (pick a
-range and watch the subtraction), memory layout, growth curves and a recursion tree.
+Twenty-six diagrams are built into the lessons. Twenty-two of them animate, and each of those loops
+on its own like a GIF while it is on screen, then hands over to the reader the moment they touch it:
+play, pause, step, scrub, change speed, or use the arrow keys. They cover graph traversal
+(breadth-first or depth-first), binary search, insertion sort, sliding window, linked-list reversal,
+tree traversal in three orders, heap sift-up, hash buckets with a collision, stack versus queue, a
+dynamic-programming table filling in cell by cell with the cells it reads from highlighted, KMP
+against the naive scan with live comparison counts, palindrome centre expansion, greedy interval
+selection and merging, the sieve of Eratosthenes, and union-find with path compression. Most of them
+build their frames by **actually running the algorithm** — a real BFS, a real insertion sort, a real
+sift-up — so a picture cannot drift away from the text beside it. The other four are prefix sums
+(pick a range and watch the subtraction), memory layout, growth curves and a recursion tree.
+
+Two Pointers gets the most: a pair-sum lab where you type your own array and target and watch a
+matrix of every possible pair lose a whole row or column with each move — the proof of why one pass
+is enough — plus read/write deduplication, the Dutch national flag, merging two sorted lists and
+Floyd's fast-and-slow cycle detection.
+
+## Flowcharts
+
+Every topic carries at least one flowchart, of two kinds. A **decision flowchart** you walk with
+Yes / No — "which pointer pattern?", "which graph algorithm?", "pick an approach from n" — that
+lights up the path to the technique that fits your problem. And an **algorithm flowchart** of a core
+loop (set up, test, branch, repeat) with a highlight that travels the path the program takes.
 
 ## The curriculum map
 

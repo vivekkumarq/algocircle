@@ -157,6 +157,14 @@
       </div>
     }
 
+    @case ('decide') {
+      <app-decide-flow [block]="block" />
+    }
+
+    @case ('loop') {
+      <app-loop-flow [block]="block" />
+    }
+
     @case ('check') {
       <details class="check">
         <summary>

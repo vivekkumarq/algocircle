@@ -167,6 +167,25 @@ for right in range(k, len(a)):
           text: 'Most problems have a rule instead of a size: "at most K distinct", "no repeated character", "sum at least S". The window grows on the right and shrinks on the left only while the rule is violated.',
         },
         {
+          kind: 'loop',
+          title: 'The variable-size window',
+          init: '`left = 0`, empty window state',
+          test: '`right < n`?',
+          step: 'Add `a[right]` to the window',
+          cases: [
+            {
+              when: 'window invalid',
+              then: 'Shrink: remove `a[left]`, `left++` — repeat until valid',
+            },
+            {
+              when: 'window valid',
+              then: 'Record `right − left + 1`, then `right++`',
+            },
+          ],
+          exit: 'Return the best window seen',
+          caption: 'Each index enters once and leaves at most once, so the whole thing is `O(n)` even with the inner shrink loop.',
+        },
+        {
           kind: 'figure',
           height: 184,
           label: 'A valid window with a left and a right edge, both moving forward only',
@@ -530,6 +549,34 @@ for right, value in enumerate(a):
           kind: 'check',
           question: 'Why does "longest subarray with sum at least S" break when negatives are allowed?',
           answer: 'Because extending the window right can *decrease* the sum, so an invalid window may become valid again later. The shrink rule no longer preserves an invariant, and the pointers stop being monotonic. Use prefix sums with a monotonic deque instead.',
+        },
+        {
+          kind: 'decide',
+          title: 'Is it a sliding window — and which one?',
+          start: 'A problem about contiguous subarrays or substrings.',
+          questions: [
+            {
+              ask: 'Is the window size fixed at `k`?',
+              yes: '**Fixed window** — add the new element, drop the one `k` behind.',
+            },
+            {
+              ask: 'Can values be negative, with a target sum?',
+              yes: 'The window breaks (shrinking can raise the sum). Use **prefix sums + a hash map**.',
+            },
+            {
+              ask: 'Is it “exactly K” of something?',
+              yes: 'Compute **atMost(K) − atMost(K − 1)**.',
+            },
+            {
+              ask: 'Do you need the max or min inside every window?',
+              yes: 'A **monotonic deque**.',
+            },
+            {
+              ask: 'Longest / shortest window where a condition holds, and growing only makes it “more”?',
+              yes: '**Variable window** — expand right, shrink left while invalid.',
+            },
+          ],
+          otherwise: 'Not a window problem. Try two pointers, prefix sums or DP.',
         },
       ],
     },

@@ -452,6 +452,34 @@ log(n) levels  x  n per level  =  O(n log n)`,
           question: '`n <= 20` and the problem asks for the best partition of the elements into two groups. What does the constraint suggest?',
           answer: 'A tiny `n` with an exponential flavour points at subsets: `2^20` is about a million, which is trivially fast. Bitmask enumeration or bitmask DP is almost certainly the intended solution.',
         },
+        {
+          kind: 'decide',
+          title: 'Pick an approach from the size of n',
+          start: 'Read the constraint on `n` first. Budget roughly 10⁸ simple operations per second.',
+          questions: [
+            {
+              ask: 'Is `n` at most about 10–12?',
+              yes: '`O(n!)` is fine — try every ordering, plain backtracking.',
+            },
+            {
+              ask: 'Is `n` at most about 20–25?',
+              yes: '`O(2ⁿ)` — every subset, or bitmask DP.',
+            },
+            {
+              ask: 'Is `n` at most about 500?',
+              yes: '`O(n³)` — three nested loops, Floyd–Warshall, interval DP.',
+            },
+            {
+              ask: 'Is `n` at most about 5,000?',
+              yes: '`O(n²)` — every pair, a 2D DP table.',
+            },
+            {
+              ask: 'Is `n` up to about 10⁶?',
+              yes: '`O(n log n)` or `O(n)` — sort, heap, two pointers, hashing.',
+            },
+          ],
+          otherwise: '`n` is 10⁹ or more: only `O(log n)` or `O(1)` survives — binary search on the answer, or a formula.',
+        },
       ],
     },
     {

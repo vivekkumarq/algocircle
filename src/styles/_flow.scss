@@ -1,0 +1,460 @@
+/* ---------------------------------------------------------------------------
+   Flowcharts: the decision chart a reader walks (`.decide`) and the animated
+   chart of an algorithm's loop (`.loop`).
+   --------------------------------------------------------------------------- */
+
+.flow {
+  margin: var(--space-6) 0;
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 1px 1px, var(--grid-line) 1px, transparent 0) 0 0 / 18px 18px,
+    var(--bg-card);
+  font-size: calc(var(--lesson-size) * 0.86);
+}
+
+.flow p {
+  margin: 0;
+}
+
+.flow__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.flow__tag {
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.flow__title {
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.flow__restart {
+  margin-left: auto;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.flow__restart:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.flow__hint {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.flow code {
+  font-size: 0.92em;
+}
+
+/* ===================== Decision chart ===================== */
+
+.decide__start,
+.decide__otherwise {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-weight: 550;
+  transition:
+    opacity var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.decide__otherwise {
+  border-radius: var(--radius-md);
+}
+
+/* The "no" connector running down the left spine. */
+.decide__link {
+  position: relative;
+  height: 26px;
+  margin-left: 22px;
+  border-left: 2px solid var(--border-strong);
+}
+
+.decide__link::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: -6px;
+  border: 5px solid transparent;
+  border-top: 6px solid var(--border-strong);
+}
+
+.decide__link span {
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.decide__row {
+  display: grid;
+  gap: var(--space-2);
+  transition: opacity var(--dur) var(--ease);
+}
+
+@media (min-width: 700px) {
+  .decide__row {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 0;
+    align-items: center;
+  }
+}
+
+.decide__q {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.decide__q p {
+  flex: 1 1 12rem;
+  color: var(--text-primary);
+}
+
+.decide__diamond {
+  display: grid;
+  flex: none;
+  place-items: center;
+  position: relative;
+  width: 28px;
+  height: 28px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--medium);
+}
+
+/* The diamond is a rotated square behind the glyph, so the "?" stays upright. */
+.decide__diamond::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  border: 1.5px solid var(--medium);
+  border-radius: 3px;
+  background: var(--medium-soft);
+  transform: rotate(45deg);
+}
+
+.decide__diamond {
+  isolation: isolate;
+}
+
+.decide__answer {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.decide__btn {
+  padding: 0.26rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.decide__btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+  transform: translateY(-1px);
+}
+
+.decide__btn--yes {
+  border-color: var(--easy);
+  color: var(--easy);
+}
+
+.decide__yes {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding-left: var(--space-4);
+}
+
+@media (min-width: 700px) {
+  .decide__yes {
+    padding-left: 0;
+  }
+}
+
+.decide__arrow {
+  position: relative;
+  flex: none;
+  width: 52px;
+  padding-bottom: 2px;
+  border-bottom: 2px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.decide__arrow::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  bottom: -6px;
+  border: 5px solid transparent;
+  border-left: 6px solid var(--border-strong);
+}
+
+.decide__result {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--easy);
+  border-radius: var(--radius-md);
+  background: var(--easy-soft);
+  color: var(--text-primary);
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    opacity var(--dur) var(--ease);
+}
+
+/* States as the reader walks the chart. */
+.decide__row.is-active .decide__q {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--ring-soft);
+  animation: flow-breathe 2.2s ease-in-out infinite;
+}
+
+.decide__row.is-no .decide__q {
+  border-style: dashed;
+  opacity: 0.6;
+}
+
+.decide__row.is-no .decide__yes,
+.decide__row.is-off,
+.decide__otherwise.is-off {
+  opacity: 0.28;
+}
+
+.decide__row.is-yes .decide__q {
+  border-color: var(--easy);
+}
+
+.decide__row.is-yes .decide__arrow,
+.decide__row.is-yes .decide__arrow::after {
+  border-bottom-color: var(--easy);
+  border-left-color: var(--easy);
+  color: var(--easy);
+}
+
+.decide__row.is-yes .decide__result,
+.decide__otherwise.is-yes {
+  border-color: var(--easy);
+  background: var(--easy-soft);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--easy) 22%, transparent);
+  transform: scale(1.02);
+}
+
+@keyframes flow-breathe {
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+}
+
+/* ===================== Loop chart ===================== */
+
+.loop__node,
+.loop__test,
+.loop__case {
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    background-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.loop__node {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.5rem 0.9rem;
+}
+
+.loop__node--start {
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+}
+
+.loop__node--exit {
+  border-color: var(--easy);
+  border-radius: var(--radius-pill);
+  background: var(--easy-soft);
+}
+
+.loop__down {
+  position: relative;
+  width: 2px;
+  height: 22px;
+  margin-left: 22px;
+  background: var(--border-strong);
+}
+
+.loop__down::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: -5px;
+  border: 6px solid transparent;
+  border-top: 6px solid var(--border-strong);
+}
+
+.loop__down span {
+  position: absolute;
+  top: 2px;
+  left: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--text-muted);
+}
+
+/* The body sits inside a rail that carries the flow back up to the test. */
+.loop__body {
+  position: relative;
+  padding: 0 0 var(--space-2) var(--space-5);
+  border-left: 2px dashed var(--border-strong);
+  border-bottom-left-radius: var(--radius-md);
+}
+
+.loop__body > .loop__down {
+  margin-left: 22px;
+}
+
+.loop__test-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.loop__test {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: 0.55rem 0.9rem 0.55rem 0.7rem;
+  border-color: var(--medium);
+}
+
+.loop__exit-arrow {
+  position: relative;
+  width: 40px;
+  border-bottom: 2px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.loop__exit-arrow::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  bottom: -6px;
+  border: 5px solid transparent;
+  border-left: 6px solid var(--border-strong);
+}
+
+.loop__cases {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (min-width: 640px) {
+  .loop__cases {
+    grid-template-columns: repeat(min(var(--cases), 3), minmax(0, 1fr));
+  }
+}
+
+.loop__case {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.55rem 0.75rem;
+}
+
+.loop__when {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--medium);
+}
+
+.loop__then {
+  color: var(--text-secondary);
+}
+
+.loop__back {
+  position: relative;
+  margin-top: var(--space-3);
+  margin-left: calc(var(--space-5) * -1 - 1px);
+  padding-left: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.is-lit {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow:
+    0 0 0 4px var(--ring-soft),
+    var(--glow-accent-soft);
+  transform: translateX(3px);
+}
+
+.loop__node--exit.is-lit {
+  border-color: var(--easy);
+  background: var(--easy-soft);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--easy) 25%, transparent);
+}

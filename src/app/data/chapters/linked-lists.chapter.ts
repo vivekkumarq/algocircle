@@ -196,6 +196,20 @@ node = ahead`,
           text: 'Reversal is the canonical linked-list exercise, and it is three pointers moving in lockstep: what came before, where you are, and what comes next.',
         },
         {
+          kind: 'loop',
+          title: 'Reverse a linked list in place',
+          init: '`prev = null`, `cur = head`',
+          test: '`cur ≠ null`?',
+          step: 'Save `next = cur.next` before breaking the link',
+          cases: [
+            {
+              when: 'rewire',
+              then: '`cur.next = prev`, then `prev = cur`, `cur = next`',
+            },
+          ],
+          exit: '`prev` is the new head',
+        },
+        {
           kind: 'visual',
           name: 'linked-reverse',
           caption:
@@ -394,6 +408,11 @@ return trail`,
         {
           kind: 'para',
           text: 'If a list has a loop, a pointer moving two steps per iteration must eventually land on one moving a single step — the gap between them changes by exactly one each round, so it cannot skip over zero.',
+        },
+        {
+          kind: 'visual',
+          name: 'fast-slow',
+          caption: 'Watch the gap close by one node per round, then the second phase walk both pointers to the entry.',
         },
         {
           kind: 'code',
@@ -740,6 +759,30 @@ return dummy.next`,
           kind: 'check',
           question: 'Why is `while (fast != null && fast.next != null)` written in that order?',
           answer: 'Short-circuit evaluation. If `fast` is null, the second test never runs. Reversing the order dereferences null and throws on the very first even-length list you try.',
+        },
+        {
+          kind: 'decide',
+          title: 'Which linked-list technique?',
+          start: 'A linked-list problem in front of you.',
+          questions: [
+            {
+              ask: 'Do you need the middle, a cycle, or the k-th node from the end?',
+              yes: '**Fast and slow pointers**.',
+            },
+            {
+              ask: 'Might the head itself change (delete at the front, merging, partitioning)?',
+              yes: 'A **dummy head** node.',
+            },
+            {
+              ask: 'Do you need to reverse all or part of it?',
+              yes: '**Three pointers**: `prev`, `cur`, `next`.',
+            },
+            {
+              ask: 'Do you need lookup by key and `O(1)` move-to-front?',
+              yes: '**Hash map + doubly linked list** — the LRU cache.',
+            },
+          ],
+          otherwise: 'A plain traversal: `while (cur != null) cur = cur.next`.',
         },
       ],
     },

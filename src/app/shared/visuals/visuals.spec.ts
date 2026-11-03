@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { VISUALS, VisualName } from './visuals';
 import { CHAPTERS } from '../../data/chapters';
+import { runPairSum } from './pointer-visuals';
 
 /** Renders one visual and presses its buttons by label. */
 async function open(name: VisualName) {
@@ -114,5 +115,26 @@ describe('diagrams', () => {
     await viz.press('Step', 2);
     expect(arrows().length).toBe(3);
     expect(arrows().every((path) => path.classList.contains('viz-edge--on'))).toBe(true);
+  });
+
+  it('rules out a whole row or column with every pair-sum move', () => {
+    const values = [1, 3, 4, 6, 8, 9, 14];
+    const { frames, prunedAt } = runPairSum(values, 13);
+    const last = frames.at(-1)!;
+    expect(last.verdict).toBe('hit');
+    expect(values[last.lo] + values[last.hi]).toBe(13);
+    // Every pair outside the remaining window was ruled out by some move.
+    for (let i = 0; i < values.length; i++)
+      for (let j = i + 1; j < values.length; j++)
+        if (i < last.lo || j > last.hi) expect(prunedAt[i][j]).toBeLessThan(frames.length);
+
+    expect(runPairSum([1, 2, 3], 100).frames.at(-1)!.verdict).toBe('none');
+  });
+
+  it('gives every topic a flowchart', () => {
+    for (const chapter of CHAPTERS) {
+      const kinds = chapter.sections.flatMap((section) => section.blocks.map((block) => block.kind));
+      expect(kinds, chapter.slug).toContain('decide');
+    }
   });
 });

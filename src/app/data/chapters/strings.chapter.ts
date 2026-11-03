@@ -151,6 +151,20 @@ for word in words:
           text: 'Checking whether a string is a palindrome is two pointers moving inward. Finding the **longest palindromic substring** is different: every palindrome has a centre, so try all centres and expand outward while the characters match.',
         },
         {
+          kind: 'loop',
+          title: 'Expand around a centre',
+          init: '`l = r = centre` for odd length, or `l = centre`, `r = centre + 1` for even',
+          test: '`l ≥ 0`, `r < n` and `s[l] == s[r]`?',
+          cases: [
+            {
+              when: 'yes',
+              then: 'Grow outwards: `l--`, `r++`',
+            },
+          ],
+          exit: 'The palindrome is `s[l+1 .. r-1]`',
+          caption: 'Run it from all `2n − 1` centres and keep the longest: `O(n²)` time, `O(1)` space.',
+        },
+        {
           kind: 'visual',
           name: 'palindrome',
           caption:
@@ -496,6 +510,34 @@ z = _ 1 0 3 1 0
           kind: 'callout',
           tone: 'key',
           text: 'Most string questions are array questions with a small alphabet. Reach for counting and two pointers before reaching for a named algorithm — and when a named algorithm is needed, say why the naive scan is not good enough.',
+        },
+        {
+          kind: 'decide',
+          title: 'Which string technique?',
+          start: 'A string problem in front of you.',
+          questions: [
+            {
+              ask: 'Is it about anagrams, permutations or “the same letters”?',
+              yes: '**Count characters** — a 26-slot frequency array.',
+            },
+            {
+              ask: 'Is it about palindromes?',
+              yes: '**Two pointers from the ends**, or **expand around each centre** for the longest one.',
+            },
+            {
+              ask: 'Are you finding a pattern in a text, and `n × m` is too slow?',
+              yes: '**KMP** or **Z** for exact matching in `O(n + m)`; **rolling hash** for many substring comparisons.',
+            },
+            {
+              ask: 'Do you want the longest / shortest substring with some property?',
+              yes: '**Sliding window** with a character count.',
+            },
+            {
+              ask: 'Are you building a string piece by piece in a loop?',
+              yes: 'A **StringBuilder** or a list plus `join` — repeated `+` is `O(n²)`.',
+            },
+          ],
+          otherwise: 'Treat it as an array of characters and use the array techniques.',
         },
       ],
     },

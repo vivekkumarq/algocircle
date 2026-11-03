@@ -100,6 +100,20 @@ while d * d <= n:
           text: 'The greatest common divisor of `a` and `b` is the largest number dividing both. Testing every candidate is `O(min(a, b))`. Euclid does it in `O(log min(a, b))` with one observation: **any common divisor of `a` and `b` also divides `a % b`**.',
         },
         {
+          kind: 'loop',
+          title: 'Euclid’s algorithm',
+          init: 'Take `a` and `b`',
+          test: '`b ≠ 0`?',
+          cases: [
+            {
+              when: 'yes',
+              then: 'Replace the pair: `(a, b) = (b, a mod b)`',
+            },
+          ],
+          exit: '`gcd = a` — and `lcm = a / gcd × b`',
+          caption: 'Each step at least halves the larger number every two rounds, so it takes `O(log min(a, b))` steps.',
+        },
+        {
           kind: 'code',
           language: 'java',
           caption: 'Two lines, logarithmic time',
@@ -158,6 +172,11 @@ gcd( 6,  0) -> 6`,
         {
           kind: 'para',
           text: 'Testing one number for primality takes `O(sqrt n)`. Testing every number up to `n` that way is `O(n sqrt n)`, which is far too slow. The Sieve of Eratosthenes marks composites instead of testing them.',
+        },
+        {
+          kind: 'visual',
+          name: 'sieve',
+          caption: 'Each prime crosses out its own multiples, starting at its square. What is never crossed is prime.',
         },
         {
           kind: 'code',
@@ -299,6 +318,23 @@ if n > 1:
         {
           kind: 'para',
           text: 'Computing `a^b` by multiplying `b` times is `O(b)`. Squaring repeatedly makes it `O(log b)`, using the identity `a^b = (a^(b/2))^2`, with one extra factor of `a` when `b` is odd.',
+        },
+        {
+          kind: 'loop',
+          title: 'Fast exponentiation, xⁿ',
+          init: '`result = 1`, `base = x`, `e = n`',
+          test: '`e > 0`?',
+          cases: [
+            {
+              when: 'e is odd',
+              then: '`result = result × base`',
+            },
+            {
+              when: 'then, always',
+              then: '`base = base × base`, `e = e / 2`',
+            },
+          ],
+          exit: 'Return `result` — only `O(log n)` multiplications.',
         },
         {
           kind: 'code',
@@ -586,6 +622,38 @@ return reduce(xor, a, 0)   # pairs cancel, the lone value survives`,
           tone: 'real',
           text:
             'RAID 5 storage keeps a parity block that is the XOR of the data blocks beside it. When one disk dies, XOR-ing the survivors with the parity rebuilds the missing data exactly — the same cancellation that finds the one missing number in an array.',
+        },
+        {
+          kind: 'decide',
+          title: 'Which maths tool does this problem want?',
+          start: 'A problem with numbers in it.',
+          questions: [
+            {
+              ask: 'Must the answer be given modulo 10⁹ + 7?',
+              yes: '**Modular arithmetic** — reduce after every `+` and `×`.',
+            },
+            {
+              ask: 'Do you need `aⁿ` for a huge `n`, or a division under a modulus?',
+              yes: '**Fast exponentiation**; divide with the **modular inverse** `a^(p−2) mod p`.',
+            },
+            {
+              ask: 'Are you counting arrangements or choices?',
+              yes: '**Combinatorics** — precompute factorials for `nCr`.',
+            },
+            {
+              ask: 'Many primality checks, or factoring many numbers up to `N`?',
+              yes: 'Run the **sieve** once, then answer each in `O(1)`.',
+            },
+            {
+              ask: 'Do things need to divide evenly, line up or repeat together?',
+              yes: '**GCD / LCM** with Euclid.',
+            },
+            {
+              ask: 'Find the one value without a partner, or flip flags cheaply?',
+              yes: '**XOR** and bit tricks.',
+            },
+          ],
+          otherwise: 'Plain arithmetic — but check for overflow and use 64-bit integers.',
         },
       ],
     },
