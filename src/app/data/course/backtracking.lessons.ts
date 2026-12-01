@@ -3,7 +3,7 @@ import { CourseLesson } from './course.model';
 const SUBSETS: CourseLesson = {
   slug: 'subsets',
   title: 'Subsets',
-  tagline: 'Every element is in or out. Two choices, n times — and the decision tree writes the code for you.',
+  tagline: 'Every element is in or out. Two choices, n times, and the decision tree tells you how to write the code.',
   topic: 'recursion',
   minutes: 12,
   practice: ['generate-subsets', 'single-number'],
@@ -77,7 +77,7 @@ void walk(int[] nums, int i, List<Integer> current, List<List<Integer>> out) {
     {
       kind: 'callout',
       tone: 'key',
-      text: '`out.add(new ArrayList<>(current))` copies. Adding `current` itself stores a reference to a list you are about to mutate, so every entry in the answer ends up empty — the most common backtracking bug there is.',
+      text: '`out.add(new ArrayList<>(current))` copies. Adding `current` itself stores a reference to a list you are about to mutate, so every entry in the answer ends up empty. It is the most common backtracking bug.',
     },
     { kind: 'heading', text: 'The loop form, which generalises better' },
     {
@@ -192,7 +192,7 @@ def walk(start: int, current: list[int], out: list[list[int]]) -> None:
       kind: 'check',
       question: 'Why is the output size the real lower bound on the running time here?',
       answer:
-        'There are `2^n` subsets and each must be written out, so no algorithm can be faster than `O(2^n)` — the cost is in the answer, not the method. This is why `n` in such problems is always small.',
+        'There are `2^n` subsets and each must be written out, so no algorithm can be faster than `O(2^n)`. The cost is in the answer, not the method. This is why `n` in such problems is always small.',
     },
   ],
 };
@@ -200,7 +200,7 @@ def walk(start: int, current: list[int], out: list[list[int]]) -> None:
 const COMBINATIONS: CourseLesson = {
   slug: 'combinations',
   title: 'Combinations',
-  tagline: 'Choose k of n, or any total that reaches a target — order does not matter, so never look backwards.',
+  tagline: 'Choose k of n, or any total that reaches a target. Order does not matter, so never look backwards.',
   topic: 'recursion',
   minutes: 12,
   practice: ['combination-sum', 'generate-subsets', 'n-queens'],
@@ -364,23 +364,23 @@ void walk(int[] candidates, int start, int remaining,
       kind: 'callout',
       tone: 'why',
       title: 'Why the guard is `i > start`',
-      text: 'At a given depth, the *first* candidate considered is allowed even if it equals the previous element overall — that is a different position in the combination. It is only a repeat when the same value is chosen twice **at the same depth**, which is exactly what `i > start` detects.',
+      text: 'At a given depth, the *first* candidate considered is allowed even if it equals the previous element overall, because that is a different position in the combination. It is only a repeat when the same value is chosen twice **at the same depth**, which is what `i > start` detects.',
     },
     {
       kind: 'para',
-      text: 'Two pruning habits carry across every combination problem. Sort the input so you can `break` instead of `continue`. And check feasibility *before* recursing rather than after — an impossible branch you never enter costs nothing.',
+      text: 'Two pruning habits carry across every combination problem. Sort the input so you can `break` instead of `continue`. And check feasibility *before* recursing rather than after. A dead branch you never enter costs nothing.',
     },
     {
       kind: 'callout',
       tone: 'trap',
       title: 'Where people go wrong',
-      text: 'Using a `visited` array, as you would for permutations. Combinations do not need one: the moving start index already guarantees each element is considered once per path, and a visited array will quietly let the same combination through in a different order.',
+      text: 'Using a `visited` array, as you would for permutations. Combinations do not need one: the moving start index already guarantees each element is considered once per path, and a visited array will let the same combination through again in a different order.',
     },
     {
       kind: 'check',
       question: 'In combination sum with reuse, why does the recursion terminate?',
       answer:
-        'Because every candidate is at least 1, so `remaining` strictly decreases on each level, and the branch is abandoned once it goes below the smallest candidate. If zero or negative values were allowed, it would not terminate — and that is exactly why such problems state that all values are positive.',
+        'Because every candidate is at least 1, so `remaining` strictly decreases on each level, and the branch is abandoned once it goes below the smallest candidate. If zero or negative values were allowed, it would never stop, and that is why such problems state that all values are positive.',
     },
   ],
 };
@@ -388,7 +388,7 @@ void walk(int[] candidates, int start, int remaining,
 const PERMUTATIONS: CourseLesson = {
   slug: 'permutations',
   title: 'Permutations',
-  tagline: 'Every ordering of n elements — by choosing what goes first, then permuting the rest.',
+  tagline: 'Every ordering of n elements: choose what goes first, then arrange the rest.',
   topic: 'recursion',
   minutes: 12,
   practice: ['permutations', 'n-queens'],
@@ -397,7 +397,7 @@ const PERMUTATIONS: CourseLesson = {
       kind: 'callout',
       tone: 'note',
       title: 'In plain words',
-      text: 'Order matters here, so nothing is ever out of reach: at each position you may pick **any element you have not used yet**. `n` choices, then `n - 1`, then `n - 2` — that is `n!` orderings.',
+      text: 'Order matters here, so nothing is ever out of reach: at each position you may pick **any element you have not used yet**. `n` choices, then `n - 1`, then `n - 2`. That is `n!` orderings.',
     },
     {
       kind: 'diagram',
@@ -412,7 +412,7 @@ const PERMUTATIONS: CourseLesson = {
     { kind: 'heading', text: 'With a used array' },
     {
       kind: 'para',
-      text: 'The clearest version tracks which elements are already placed. The loop starts at 0 every time — unlike combinations — because any unused element may come next.',
+      text: 'The clearest version tracks which elements are already placed. The loop starts at 0 every time (unlike combinations) because any unused element may come next.',
     },
     {
       kind: 'code',
@@ -499,7 +499,7 @@ void walk(int[] nums, boolean[] used, List<Integer> current, List<List<Integer>>
     {
       kind: 'callout',
       tone: 'key',
-      text: 'The swap version is elegant but loses the input order, so it does **not** handle duplicates with the usual sorted skip. If duplicates are in play, use the `used` array version with a sorted input.',
+      text: 'The swap version is shorter but loses the input order, so it does **not** handle duplicates with the usual sorted skip. If duplicates are in play, use the `used` array version with a sorted input.',
     },
     { kind: 'heading', text: 'Duplicates' },
     {
@@ -558,7 +558,7 @@ void walk(int[] nums, boolean[] used, List<Integer> current, List<List<Integer>>
       kind: 'callout',
       tone: 'why',
       title: 'Why this matters beyond the exercise',
-      text: 'N-Queens, sudoku and word search are all this loop with a stronger validity check. Once the shape — choose, recurse, undo — is automatic, those problems stop being about the recursion and become about the pruning.',
+      text: 'N-Queens, sudoku and word search are all this loop with a stronger validity check. Once the shape (choose, recurse, undo) feels natural, those problems stop being about the recursion and become about the pruning.',
     },
     {
       kind: 'check',

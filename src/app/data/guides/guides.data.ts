@@ -13,7 +13,7 @@ const BUILD_LOGIC: Guide = {
   slug: 'build-logic',
   title: 'How to build problem-solving logic',
   tagline:
-    'Nobody is born able to see the solution. This is the ladder from "I stare at the screen" to "I know what shape this is" — four stages, with what to practise at each.',
+    'Nobody is born able to see the solution. This is the ladder from "I stare at the screen" to "I know what shape this is", in four stages, with what to practise at each.',
   icon: 'compass',
   readingMinutes: 14,
   sections: [
@@ -25,7 +25,7 @@ const BUILD_LOGIC: Guide = {
           kind: 'callout',
           tone: 'note',
           title: 'In plain words',
-          text: 'When you look at a problem and see nothing, that is not a lack of talent. It is a lack of **vocabulary** — you have not yet met enough problem shapes for one of them to feel familiar.',
+          text: 'When you look at a problem and see nothing, that is not a lack of talent. It is a lack of **vocabulary**. You have not yet met enough problem shapes for one of them to feel familiar.',
         },
         {
           kind: 'para',
@@ -47,10 +47,10 @@ const BUILD_LOGIC: Guide = {
               ],
             },
             {
-              title: 'What is actually happening',
+              title: 'What is really happening',
               points: [
                 'They recognise a shape they have met before.',
-                'They start from brute force, silently, in two seconds.',
+                'They start from brute force, in their head, in two seconds.',
                 'They know what the constraints rule out before they think.',
               ],
             },
@@ -60,7 +60,7 @@ const BUILD_LOGIC: Guide = {
     },
     {
       id: 'stage-one',
-      title: 'Stage 1 — Make the language disappear',
+      title: 'Stage 1: Make the language disappear',
       blocks: [
         {
           kind: 'para',
@@ -84,7 +84,7 @@ const BUILD_LOGIC: Guide = {
     },
     {
       id: 'stage-two',
-      title: 'Stage 2 — Trace by hand, every time',
+      title: 'Stage 2: Trace by hand, every time',
       blocks: [
         {
           kind: 'para',
@@ -95,11 +95,11 @@ const BUILD_LOGIC: Guide = {
           items: [
             {
               title: 'Take four or five elements',
-              text: 'Not the example in the problem — a smaller one you invent, so you cannot pattern match on the answer.',
+              text: 'Not the example in the problem. A smaller one you invent, so you cannot pattern match on the answer.',
             },
             {
               title: 'Solve it as a person, slowly',
-              text: 'Actually do it. Write the intermediate values. Notice what you looked at and what you ignored.',
+              text: 'Really do it. Write the intermediate values. Notice what you looked at and what you ignored.',
             },
             {
               title: 'Write down the rule you followed',
@@ -115,7 +115,7 @@ const BUILD_LOGIC: Guide = {
           kind: 'callout',
           tone: 'why',
           title: 'Why this works',
-          text: 'You already solve small instances correctly by instinct. The difficulty is never the logic — it is noticing what your own instinct did. Writing it down turns an unconscious rule into an explicit one you can code.',
+          text: 'You already solve small instances correctly by instinct. The hard part is never the logic. It is noticing what your own instinct did. Writing it down turns an unconscious rule into an explicit one you can code.',
         },
         {
           kind: 'callout',
@@ -126,11 +126,11 @@ const BUILD_LOGIC: Guide = {
     },
     {
       id: 'stage-three',
-      title: 'Stage 3 — Always start with brute force',
+      title: 'Stage 3: Always start with brute force',
       blocks: [
         {
           kind: 'para',
-          text: 'Beginners try to jump to the clever solution and freeze. Strong problem solvers write the obvious, slow, definitely-correct solution first — quickly, and often only in their head.',
+          text: 'Beginners try to jump to the clever solution and freeze. Strong problem solvers write the obvious, slow, definitely correct solution first, quickly, and often only in their head.',
         },
         {
           kind: 'para',
@@ -167,11 +167,11 @@ for i in 0 .. n-1:
     },
     {
       id: 'stage-four',
-      title: 'Stage 4 — Collect shapes, not solutions',
+      title: 'Stage 4: Collect shapes, not solutions',
       blocks: [
         {
           kind: 'para',
-          text: 'Once brute force is automatic, start naming what you are looking at. After each problem you solve, write one line in a notebook — not the code, the **shape**.',
+          text: 'Once brute force is automatic, start naming what you are looking at. After each problem you solve, write one line in a notebook. Not the code, the **shape**.',
         },
         {
           kind: 'table',
@@ -223,7 +223,7 @@ for i in 0 .. n-1:
             },
             {
               title: '30–40 minutes: take one hint, not the solution',
-              text: 'A hint keeps the thinking yours. The solution ends it. If a hint unlocks it, you still learned the step you were missing.',
+              text: 'A hint keeps the thinking yours. The solution ends it. If a hint gets you there, you still learned the step you were missing.',
             },
             {
               title: 'After 45 minutes: read the approach, then close it',
@@ -249,7 +249,7 @@ for i in 0 .. n-1:
           items: [
             'What exactly is the input, and what exactly is the output? What is the answer for an empty input?',
             'What do the **constraints** allow? `n <= 20` means exponential, `n <= 10^5` rules out nested loops.',
-            'Would **sorting** make this easier? It costs `n log n` and unlocks two pointers and binary search.',
+            'Would **sorting** make this easier? It costs `n log n` and opens up two pointers and binary search.',
             'Does the problem say **contiguous**? That is a window or a prefix sum.',
             'Am I **searching for a specific value**? That is a hash map.',
             'Am I asked for the **smallest or largest repeatedly**? That is a heap.',
@@ -262,7 +262,7 @@ for i in 0 .. n-1:
         {
           kind: 'callout',
           tone: 'key',
-          text: 'Print this list. Run it out loud on every problem for two weeks and it stops being a list — it becomes what you think automatically when you read a question.',
+          text: 'Print this list. Run it out loud on every problem for two weeks and it stops being a list. It becomes what you think automatically when you read a question.',
         },
       ],
     },
@@ -300,7 +300,7 @@ const CODE_IT_UP: Guide = {
             },
             {
               title: 'Decide the boundaries',
-              text: 'Inclusive or exclusive? Prefer half-open `[lo, hi)` — the length is `hi - lo`, empty is `lo == hi`, and most fence-post bugs vanish.',
+              text: 'Inclusive or exclusive? Prefer half-open `[lo, hi)`: the length is `hi - lo`, empty is `lo == hi`, and most fence-post bugs vanish.',
             },
             {
               title: 'Decide what happens at the ends',
@@ -339,7 +339,7 @@ const CODE_IT_UP: Guide = {
       blocks: [
         {
           kind: 'para',
-          text: 'Do not run it first. Read it first — running it teaches you that it is wrong, but reading it teaches you why.',
+          text: 'Do not run it first. Read it first. Running it teaches you that it is wrong, but reading it teaches you why.',
         },
         {
           kind: 'steps',
@@ -354,7 +354,7 @@ const CODE_IT_UP: Guide = {
         {
           kind: 'callout',
           tone: 'key',
-          text: 'In an interview, tracing an example out loud before saying "I think this is right" is worth more than the code being perfect. It shows the thing they are actually assessing.',
+          text: 'In an interview, tracing an example out loud before saying "I think this is right" is worth more than the code being perfect. It shows the thing they are really assessing.',
         },
       ],
     },
@@ -374,14 +374,14 @@ const CODE_IT_UP: Guide = {
             { title: 'Name the waste', text: '"But when we move the start forward, we already know what is in the window."' },
             { title: 'Name the technique', text: '"So this is a sliding window with a frequency map."' },
             { title: 'State the invariant', text: '"The window always contains no repeated character."' },
-            { title: 'Then code, narrating the non-obvious lines', text: 'Not every line — just the ones a reader would question.' },
+            { title: 'Then code, explaining the non-obvious lines', text: 'Not every line, just the ones a reader would question.' },
             { title: 'Finish with complexity and edge cases', text: '"Linear time, O(k) space, and it handles the empty string because the loop never runs."' },
           ],
         },
         {
           kind: 'callout',
           tone: 'why',
-          text: 'Two candidates who both fail to reach the optimal solution are not scored the same. The one who reasoned aloud, named the pattern and analysed their own brute force passes; the one who typed silently does not.',
+          text: 'Two candidates who both fail to reach the optimal solution are not scored the same. The one who reasoned aloud, named the pattern and analysed their own brute force passes; the one who typed in silence does not.',
         },
       ],
     },
@@ -392,7 +392,7 @@ const STUDY_PLAN: Guide = {
   slug: 'study-plan',
   title: 'A realistic plan, and how to practise',
   tagline:
-    'How much time this actually takes, in what order, and how to practise so that what you learn in week two is still there in week ten.',
+    'How much time this really takes, in what order, and how to practise so that what you learn in week two is still there in week ten.',
   icon: 'clock',
   readingMinutes: 11,
   sections: [
@@ -411,7 +411,7 @@ const STUDY_PLAN: Guide = {
           caption: 'The reading time is the small part; the practice is the rest.',
           headers: ['Phase', 'Roughly', 'What you are doing'],
           rows: [
-            ['Foundations', 'weeks 1–2', 'Topics 01–04: why, memory, complexity, the maths you actually need'],
+            ['Foundations', 'weeks 1–2', 'Topics 01–04: why, memory, complexity, the maths you need'],
             ['Core structures', 'weeks 3–8', 'Topics 05–16: arrays through heaps, with problems after each'],
             ['Advanced', 'weeks 9–13', 'Topics 17–20: graphs, greedy, DP, range structures'],
             ['Consolidation', 'weeks 14+', 'Mixed practice with no topic label, timed, plus revision of everything earlier'],
@@ -431,11 +431,11 @@ const STUDY_PLAN: Guide = {
         {
           kind: 'steps',
           items: [
-            { title: '10 min — revise', text: 'Re-solve one problem you already solved days ago. From scratch, not from memory of the code.' },
-            { title: '25 min — learn', text: 'Read one section of a topic. Stop and draw the diagram yourself before looking at ours.' },
-            { title: '60 min — practise', text: 'Two or three problems on that topic. Brute force first, then optimise, then write down the shape.' },
-            { title: '10 min — record', text: 'One line per problem: the shape, and what gave it away. This is the part that compounds.' },
-            { title: '15 min — explain', text: 'Say one of the solutions out loud as if to another person. Out loud, in full sentences.' },
+            { title: '10 min: revise', text: 'Re-solve one problem you already solved days ago. From scratch, not from memory of the code.' },
+            { title: '25 min: learn', text: 'Read one section of a topic. Stop and draw the diagram yourself before looking at ours.' },
+            { title: '60 min: practise', text: 'Two or three problems on that topic. Brute force first, then optimise, then write down the shape.' },
+            { title: '10 min: record', text: 'One line per problem: the shape, and what gave it away. This is the part that adds up over time.' },
+            { title: '15 min: explain', text: 'Say one of the solutions out loud as if to another person. Out loud, in full sentences.' },
           ],
         },
         {
@@ -455,7 +455,7 @@ const STUDY_PLAN: Guide = {
         },
         {
           kind: 'diagram',
-          caption: 'Re-solve at increasing gaps. A problem you can still derive after 45 days is genuinely yours.',
+          caption: 'Re-solve at increasing gaps. A problem you can still derive after 45 days is truly yours.',
           art: `solve it
    |
    +-- 1 day  --> re-solve from scratch
@@ -472,7 +472,7 @@ const STUDY_PLAN: Guide = {
           kind: 'list',
           items: [
             'Keep a list of solved problems with the date. A spreadsheet is enough.',
-            'Each session, re-solve whatever is due — from the problem statement, not from your old code.',
+            'Each session, re-solve whatever is due, from the problem statement, not from your old code.',
             'If you cannot re-derive it, reset that problem to day one. That is information, not failure.',
             'Revising costs about ten minutes a day and roughly doubles what you retain.',
           ],
@@ -514,13 +514,13 @@ const STUDY_PLAN: Guide = {
           kind: 'callout',
           tone: 'why',
           title: 'Why mixed practice matters',
-          text: 'Solving ten window problems in a row means the window is given to you. In an interview nobody tells you the topic, so once a week take problems with the labels hidden — that is the only practice that trains recognition.',
+          text: 'Solving ten window problems in a row means the window is given to you. In an interview nobody tells you the topic, so once a week take problems with the labels hidden. That is the only practice that trains recognition.',
         },
       ],
     },
     {
       id: 'progress',
-      title: 'How to tell you are actually improving',
+      title: 'How to tell you are really improving',
       blocks: [
         {
           kind: 'para',
@@ -543,7 +543,7 @@ const STUDY_PLAN: Guide = {
         {
           kind: 'callout',
           tone: 'key',
-          text: 'The finish line is not "solved 500 problems". It is: given an unfamiliar problem, you can find the shape, choose a structure, reason about cost, implement it, explain it — and still remember it next month.',
+          text: 'The finish line is not "solved 500 problems". It is: given an unfamiliar problem, you can find the shape, choose a structure, reason about cost, implement it, explain it, and still remember it next month.',
         },
       ],
     },

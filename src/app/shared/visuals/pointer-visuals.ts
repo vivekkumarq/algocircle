@@ -56,7 +56,7 @@ export function runPairSum(values: number[], target: number): PairRun {
         hi,
         sum,
         verdict: 'low',
-        note: `${a} + ${b} = ${sum}, below ${target}. Even the largest value left (${b}) is not enough for ${a}, so every pair using ${a} is out — its whole row. Move lo right.`,
+        note: `${a} + ${b} = ${sum}, below ${target}. Even the largest value left (${b}) is not enough for ${a}, so every pair using ${a} is out (its whole row). Move lo right.`,
       });
       lo++;
     } else {
@@ -66,7 +66,7 @@ export function runPairSum(values: number[], target: number): PairRun {
         hi,
         sum,
         verdict: 'high',
-        note: `${a} + ${b} = ${sum}, above ${target}. Even the smallest value left (${a}) is too much for ${b}, so every pair using ${b} is out — its whole column. Move hi left.`,
+        note: `${a} + ${b} = ${sum}, above ${target}. Even the smallest value left (${a}) is too much for ${b}, so every pair using ${b} is out (its whole column). Move hi left.`,
       });
       hi--;
     }
@@ -177,7 +177,7 @@ export function runPairSum(values: number[], target: number): PairRun {
             }
           </div>
           <p class="viz-matrix-cap">
-            Every possible pair. Each move wipes out a whole row or column — that is why one pass is
+            Every possible pair. Each move wipes out a whole row or column. That is why one pass is
             enough.
           </p>
         </div>
@@ -340,7 +340,7 @@ export class VizReadWrite {
           read,
           write,
           wrote: -1,
-          note: `${a[read]} equals the last kept value. Skip it — only read moves.`,
+          note: `${a[read]} equals the last kept value. Skip it: only read moves.`,
         });
       }
     }
@@ -463,7 +463,7 @@ export class VizDutchFlag {
           mid,
           hi: hi - 1,
           swapped: [mid, hi],
-          note: `a[mid] is 2: swap it to hi and shrink hi. mid stays — the value that arrived is still unchecked.`,
+          note: `a[mid] is 2: swap it to hi and shrink hi. mid stays, because the value that arrived is still unchecked.`,
         });
         hi--;
       }
@@ -766,7 +766,7 @@ export class VizFastSlow {
         met: slow === fast,
         note:
           slow === fast
-            ? `They meet at node ${slow}. A list without a cycle would have let fast fall off the end — so there is a cycle.`
+            ? `They meet at node ${slow}. A list without a cycle would have let fast fall off the end, so there is a cycle.`
             : `slow → ${slow}, fast → ${fast}. Inside the loop, fast closes the gap by exactly one node per round, so it cannot jump over slow.`,
       });
     } while (slow !== fast);
@@ -790,7 +790,7 @@ export class VizFastSlow {
         met: head === meet,
         note:
           head === meet
-            ? `They meet at node ${head} — exactly where the cycle starts. The tail length equals the distance from the meeting point to the entry.`
+            ? `They meet at node ${head}, right where the cycle starts. The tail length equals the distance from the meeting point to the entry.`
             : `head → ${head}, meeting pointer → ${meet}.`,
       });
     }
@@ -872,7 +872,7 @@ export class VizSieve {
         struck: new Set(struck),
         hits,
         done: false,
-        note: `${p} is prime. Cross out its multiples starting at ${p}×${p} = ${p * p} — smaller multiples were already crossed by a smaller prime. ${hits.length} new.`,
+        note: `${p} is prime. Cross out its multiples starting at ${p}×${p} = ${p * p}. Smaller multiples were already crossed by a smaller prime. ${hits.length} new.`,
       });
     }
     const count = this.numbers.filter((n) => n > 1 && !struck.has(n)).length;
@@ -1010,7 +1010,7 @@ export class VizUnionFind {
         frames.push({
           parent: [...parent],
           path: [...pa, ...pb],
-          note: `union(${a}, ${b}): both reach root ${ra}. Already in the same group — this edge would make a cycle.`,
+          note: `union(${a}, ${b}): both reach root ${ra}. Already in the same group, so this edge would make a cycle.`,
         });
         return;
       }

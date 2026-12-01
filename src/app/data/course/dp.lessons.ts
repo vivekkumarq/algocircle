@@ -12,7 +12,7 @@ const KNAPSACK_01: CourseLesson = {
       kind: 'callout',
       tone: 'note',
       title: 'In plain words',
-      text: 'You have a bag that holds `C` units of weight and a pile of items, each with a weight and a value. Every item is a single yes/no decision — there is only one of it. Maximise the value you carry.',
+      text: 'You have a bag that holds `C` units of weight and a pile of items, each with a weight and a value. Every item is a single yes/no decision, because there is only one of it. Maximise the value you carry.',
     },
     {
       kind: 'visual',
@@ -27,7 +27,7 @@ const KNAPSACK_01: CourseLesson = {
     {
       kind: 'callout',
       tone: 'key',
-      text: '`best[i][c] = max(best[i-1][c], value[i] + best[i-1][c - weight[i]])` — skip the item, or take it and pay its weight. The second option only exists when `weight[i] <= c`.',
+      text: '`best[i][c] = max(best[i-1][c], value[i] + best[i-1][c - weight[i]])`: skip the item, or take it and pay its weight. The second option only exists when `weight[i] <= c`.',
     },
     {
       kind: 'diagram',
@@ -84,7 +84,7 @@ answer 9 = items 2 and 3 (weights 3 + 4, values 4 + 5)`,
     { kind: 'heading', text: 'Squeezing it to one row' },
     {
       kind: 'para',
-      text: 'Row `i` only reads row `i - 1`, so one array suffices — but the direction matters. Iterate the capacity **downwards**. Going upwards would let an item be used twice, because the cell you read would already have been updated in this same round.',
+      text: 'Row `i` only reads row `i - 1`, so one array is enough, but the direction matters. Iterate the capacity **downwards**. Going upwards would let an item be used twice, because the cell you read would already have been updated in this same round.',
     },
     {
       kind: 'code',
@@ -119,7 +119,7 @@ answer 9 = items 2 and 3 (weights 3 + 4, values 4 + 5)`,
       title: 'Why the loop direction is the whole lesson',
       text: 'Downwards = each item at most once (0/1). Upwards = unlimited copies. That one character is the entire difference between the two classic knapsacks, and it is the detail interviewers probe.',
     },
-    { kind: 'heading', text: 'Recognising it in disguise' },
+    { kind: 'heading', text: 'Recognising it under other names' },
     {
       kind: 'table',
       caption: 'All of these are the same table with a different combine step.',
@@ -136,7 +136,7 @@ answer 9 = items 2 and 3 (weights 3 + 4, values 4 + 5)`,
     {
       kind: 'code',
       language: 'python',
-      caption: 'Subset sum — the boolean knapsack, and the one that appears most often.',
+      caption: 'Subset sum: the boolean knapsack, and the one that appears most often.',
       source: `def can_partition(nums: list[int]) -> bool:
     total = sum(nums)
     if total % 2:
@@ -193,13 +193,13 @@ answer 9 = items 2 and 3 (weights 3 + 4, values 4 + 5)`,
       kind: 'callout',
       tone: 'trap',
       title: 'Where people go wrong',
-      text: 'Calling `O(n · C)` polynomial. It is **pseudo-polynomial** — `C` is a value, not an input size, so a capacity of a billion is hopeless even with ten items. If the capacity is huge and `n` is small, the intended solution is meet-in-the-middle or a search, not this table.',
+      text: 'Calling `O(n · C)` polynomial. It is **pseudo-polynomial**: `C` is a value, not an input size, so a capacity of a billion is hopeless even with ten items. If the capacity is huge and `n` is small, the intended solution is meet-in-the-middle or a search, not this table.',
     },
     {
       kind: 'check',
       question: 'Why must the one-row capacity loop run downwards for 0/1?',
       answer:
-        'Because `best[c - weight]` must still hold the value from *before* this item was considered. Iterating upwards overwrites the smaller capacities first, so the item gets counted again — which is exactly the unbounded knapsack, and wrong here.',
+        'Because `best[c - weight]` must still hold the value from *before* this item was considered. Iterating upwards overwrites the smaller capacities first, so the item gets counted again. That is the unbounded knapsack, and wrong here.',
     },
   ],
 };
@@ -207,7 +207,7 @@ answer 9 = items 2 and 3 (weights 3 + 4, values 4 + 5)`,
 const KNAPSACK_UNBOUNDED: CourseLesson = {
   slug: 'knapsack-unbounded',
   title: 'Unbounded knapsack',
-  tagline: 'Unlimited copies of each item — one loop direction apart from the 0/1 version.',
+  tagline: 'Unlimited copies of each item. Only the loop direction differs from the 0/1 version.',
   topic: 'dynamic-programming',
   minutes: 13,
   practice: ['coin-change', 'climbing-stairs'],
@@ -221,7 +221,7 @@ const KNAPSACK_UNBOUNDED: CourseLesson = {
     {
       kind: 'callout',
       tone: 'key',
-      text: 'Flip the capacity loop to run **upwards** and the 0/1 solution becomes the unbounded one. Reading an already-updated cell is no longer a bug — it is the feature, because it means the item was reused.',
+      text: 'Flip the capacity loop to run **upwards** and the 0/1 solution becomes the unbounded one. Reading an already-updated cell is no longer a bug. It is what you want, because it means the item was reused.',
     },
     {
       kind: 'code',
@@ -292,7 +292,7 @@ const KNAPSACK_UNBOUNDED: CourseLesson = {
     { kind: 'heading', text: 'Counting ways: the loop order changes the question' },
     {
       kind: 'para',
-      text: 'This is the subtlest point in all of introductory DP, and it is worth slowing down for. To count **combinations** — where `1+2` and `2+1` are the same — put the item loop on the outside. To count **permutations**, where order matters, put the amount loop on the outside.',
+      text: 'This is the trickiest point in beginner DP, so take it slowly. To count **combinations** (where `1+2` and `2+1` are the same), put the item loop on the outside. To count **permutations**, where order matters, put the amount loop on the outside.',
     },
     {
       kind: 'code',
@@ -318,7 +318,7 @@ def count_permutations(coins: list[int], amount: int) -> int:
       kind: 'callout',
       tone: 'why',
       title: 'Why the nesting decides it',
-      text: 'With coins outside, every solution is built in a fixed coin order — smallest coin index first — so each multiset is counted exactly once. With the amount outside, any coin may be the last one added, so each *ordering* is counted separately.',
+      text: 'With coins outside, every solution is built in a fixed coin order (smallest coin index first), so each multiset is counted only once. With the amount outside, any coin may be the last one added, so each *ordering* is counted separately.',
     },
     {
       kind: 'diagram',
@@ -341,19 +341,19 @@ permutations (amount outside)     1+1+1, 1+2, 2+1        -> 3`,
     },
     {
       kind: 'para',
-      text: 'A note on greed: taking the largest coin first works for real currency and fails in general. With coins `{1, 3, 4}` and amount `6`, greedy gives `4 + 1 + 1` — three coins — while the table finds `3 + 3`. Unless a problem states its denominations are canonical, use the DP.',
+      text: 'A note on greed: taking the largest coin first works for real currency and fails in general. With coins `{1, 3, 4}` and amount `6`, greedy gives `4 + 1 + 1` (three coins) while the table finds `3 + 3`. Unless a problem states its denominations are canonical, use the DP.',
     },
     {
       kind: 'callout',
       tone: 'trap',
       title: 'Where people go wrong',
-      text: 'Using `Integer.MAX_VALUE` as the sentinel and then computing `1 + fewest[...]`, which overflows to a negative number and silently wins the `min`. Use `amount + 1` instead — it is unreachable but safe to add to.',
+      text: 'Using `Integer.MAX_VALUE` as the sentinel and then computing `1 + fewest[...]`, which overflows to a negative number and wins the `min` without any error. Use `amount + 1` instead: it can never be reached but is safe to add to.',
     },
     {
       kind: 'check',
-      question: 'Climbing stairs with steps of 1 or 2 — which knapsack is it, and which count?',
+      question: 'Climbing stairs with steps of 1 or 2: which knapsack is it, and which count?',
       answer:
-        'Unbounded, counting **permutations**: taking a 1 then a 2 is a different way of climbing from a 2 then a 1. So the amount loop goes on the outside — and the recurrence collapses to Fibonacci.',
+        'Unbounded, counting **permutations**: taking a 1 then a 2 is a different way of climbing from a 2 then a 1. So the amount loop goes on the outside, and the recurrence turns into Fibonacci.',
     },
   ],
 };
@@ -509,7 +509,7 @@ diagonal moves are matches; the path is the answer`,
         ['Edit distance', 'minimise; three moves cost 1 each'],
         ['Minimum deletions to make strings equal', '`m + n - 2 · lcs`'],
         ['Shortest common supersequence', '`m + n - lcs`'],
-        ['Is one string a subsequence of the other?', 'greedy two pointers — no table needed'],
+        ['Is one string a subsequence of the other?', 'greedy two pointers, no table needed'],
         ['Longest palindromic subsequence', 'LCS of the string and its reverse'],
         ['Longest increasing subsequence', 'LCS with the sorted distinct values'],
       ],
@@ -518,7 +518,7 @@ diagonal moves are matches; the path is the answer`,
       kind: 'callout',
       tone: 'why',
       title: 'Why LIS deserves its own method',
-      text: 'LCS-with-sorted-values solves LIS in `O(n^2)`, which is fine for small inputs. But LIS has a `O(n log n)` solution — keep the smallest possible tail for each length and binary search the insertion point — and that is the one to reach for when `n` is large.',
+      text: 'LCS-with-sorted-values solves LIS in `O(n^2)`, which is fine for small inputs. But LIS has an `O(n log n)` solution: keep the smallest possible tail for each length and binary search the insertion point. Use that one when `n` is large.',
     },
     {
       kind: 'code',
@@ -549,7 +549,7 @@ def length_of_lis(nums: list[int]) -> int:
       kind: 'check',
       question: 'Why does the space-optimised version keep two rows rather than one?',
       answer:
-        'Because a match reads the diagonal `lcs[i-1][j-1]` — the previous row at the previous column. With a single row that value has already been overwritten, so you either keep two rows or stash the diagonal in a temporary variable before overwriting.',
+        'Because a match reads the diagonal `lcs[i-1][j-1]`: the previous row at the previous column. With a single row that value has already been overwritten, so you either keep two rows or stash the diagonal in a temporary variable before overwriting.',
     },
   ],
 };
@@ -566,7 +566,7 @@ const PALINDROMES: CourseLesson = {
       kind: 'callout',
       tone: 'note',
       title: 'In plain words',
-      text: 'A palindrome reads the same both ways, so every one of them has a **centre**. There are only `2n - 1` possible centres — each character, and each gap between two characters — so try them all and grow outwards while the characters match.',
+      text: 'A palindrome reads the same both ways, so every one of them has a **centre**. There are only `2n - 1` possible centres (each character, and each gap between two characters), so try them all and grow outwards while the characters match.',
     },
     {
       kind: 'visual',
@@ -576,7 +576,7 @@ const PALINDROMES: CourseLesson = {
     { kind: 'heading', text: 'Expand around centre' },
     {
       kind: 'para',
-      text: 'Two centres per index handles both lengths: `(i, i)` for odd palindromes and `(i, i + 1)` for even ones. `O(n^2)` time, `O(1)` space, and short enough to write correctly under pressure — which is why it beats the "clever" DP table in an interview.',
+      text: 'Two centres per index handles both lengths: `(i, i)` for odd palindromes and `(i, i + 1)` for even ones. `O(n^2)` time, `O(1)` space, and short enough to write correctly under pressure. That is why it beats the fancier DP table in an interview.',
     },
     {
       kind: 'code',
@@ -622,7 +622,7 @@ const PALINDROMES: CourseLesson = {
     { kind: 'heading', text: 'Counting palindromic substrings' },
     {
       kind: 'para',
-      text: 'The same loop answers "how many palindromic substrings are there?" — every successful expansion *is* one, so count instead of measuring. No extra thinking required, which is the mark of a pattern worth owning.',
+      text: 'The same loop answers "how many palindromic substrings are there?". Every successful expansion *is* one, so count instead of measuring. No extra thinking needed, which is what makes it a pattern worth knowing well.',
     },
     {
       kind: 'code',
@@ -642,7 +642,7 @@ const PALINDROMES: CourseLesson = {
     { kind: 'heading', text: 'The interval DP table' },
     {
       kind: 'para',
-      text: 'When you need more than the longest one — partitioning the string, or the longest palindromic *subsequence* — build a table over intervals. `isPalindrome[i][j]` is true when the ends match and the inside is already known to be a palindrome, so fill it by increasing length.',
+      text: 'When you need more than the longest one (partitioning the string, or the longest palindromic *subsequence*), build a table over intervals. `isPalindrome[i][j]` is true when the ends match and the inside is already known to be a palindrome, so fill it by increasing length.',
     },
     {
       kind: 'code',
@@ -685,12 +685,12 @@ const PALINDROMES: CourseLesson = {
     {
       kind: 'callout',
       tone: 'key',
-      text: 'Fill interval tables by **increasing length**, not by row. `isPalindrome[i][j]` depends on `isPalindrome[i+1][j-1]`, a shorter interval, so any order that completes shorter intervals first works — and length order is the one that obviously does.',
+      text: 'Fill interval tables by **increasing length**, not by row. `isPalindrome[i][j]` depends on `isPalindrome[i+1][j-1]`, a shorter interval, so any order that completes shorter intervals first works, and length order is the clearest one.',
     },
     { kind: 'heading', text: 'Longest palindromic subsequence' },
     {
       kind: 'para',
-      text: 'Not contiguous this time, so centres do not help. There is a neat reduction: a palindromic subsequence of `s` is exactly a common subsequence of `s` and its reverse. So the answer is `LCS(s, reverse(s))` — no new algorithm at all.',
+      text: 'Not contiguous this time, so centres do not help. There is a nice shortcut: a palindromic subsequence of `s` is the same as a common subsequence of `s` and its reverse. So the answer is `LCS(s, reverse(s))`, with no new algorithm at all.',
     },
     {
       kind: 'code',
@@ -719,13 +719,13 @@ const PALINDROMES: CourseLesson = {
       kind: 'callout',
       tone: 'trap',
       title: 'Where people go wrong',
-      text: 'Only checking odd centres, so `"abba"` comes back as `"a"`. Every expand-around-centre loop needs both `(i, i)` and `(i, i + 1)` — and an even-length test case is the fastest way to catch the omission.',
+      text: 'Only checking odd centres, so `"abba"` comes back as `"a"`. Every expand-around-centre loop needs both `(i, i)` and `(i, i + 1)`, and an even-length test case is the fastest way to catch the mistake.',
     },
     {
       kind: 'check',
       question: 'Why does expand-around-centre need no extra memory when the DP table needs O(n^2)?',
       answer:
-        'Because it answers only one question — the longest — and can forget every centre as soon as it finishes. The table stores the answer for *every* interval, which is what problems like "fewest palindromic cuts" need to look up repeatedly.',
+        'Because it answers only one question (the longest) and can forget every centre as soon as it finishes. The table stores the answer for *every* interval, which is what problems like "fewest palindromic cuts" need to look up repeatedly.',
     },
   ],
 };

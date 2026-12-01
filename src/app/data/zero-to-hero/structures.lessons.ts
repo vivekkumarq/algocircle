@@ -134,7 +134,7 @@ def merge_brute(intervals: list[list[int]]) -> list[list[int]]:
         ['`[15, 18]`', '`[8, 10]`', '15 > 10, no', '`[1, 6]`, `[8, 10]`, `[15, 18]`'],
       ],
     },
-    trap: 'Setting the group\'s end to the new interval\'s end instead of the **larger** of the two. With `[1, 10]` followed by `[2, 3]`, that shrinks the group to `[1, 3]` and silently loses `4..10`. Always `max(groupEnd, end)`.',
+    trap: 'Setting the group\'s end to the new interval\'s end instead of the **larger** of the two. With `[1, 10]` followed by `[2, 3]`, that shrinks the group to `[1, 3]` and loses `4..10` without any error. Always `max(groupEnd, end)`.',
     signals: [
       'Intervals, meetings, bookings, time ranges.',
       '"Overlapping", "merge", "free time", "how many rooms".',
@@ -806,7 +806,7 @@ def course_order(n: int, pairs: list[list[int]]) -> list[int]:
         ['3', '0, 0, 0, 0', '—', '0, 1, 2, 3'],
       ],
     },
-    trap: 'Reading `[a, b]` the wrong way round. Here it means "b before a", so `b`\'s waiters get `a`, and `a`\'s count goes up. Reversed arrows produce an order that looks fine and is completely wrong. Draw one pair from the example as an arrow before writing code. Also keep the final `order.size() == n` check, or a cycle silently returns a partial order.',
+    trap: 'Reading `[a, b]` the wrong way round. Here it means "b before a", so `b`\'s waiters get `a`, and `a`\'s count goes up. Reversed arrows produce an order that looks fine and is completely wrong. Draw one pair from the example as an arrow before writing code. Also keep the final `order.size() == n` check, or a cycle quietly gives you a partial order.',
     signals: [
       'Tasks with **prerequisites**, build steps, install order.',
       '"Is it possible to finish all the courses?" (a cycle in a directed graph).',

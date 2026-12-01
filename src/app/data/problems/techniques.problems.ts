@@ -13,7 +13,7 @@ export const TECHNIQUE_PROBLEMS: WorkedProblem[] = [
     hints: [
       'Sorting makes the sum monotonic as you move a pointer.',
       'Fix one element, then the rest is a two-sum on a sorted suffix.',
-      'Duplicates are the real difficulty — where exactly do you skip them?',
+      'Duplicates are the hard part. Where do you skip them?',
       'Skip repeats at the anchor, and on both sides only after recording a hit.',
     ],
     bruteForce: { idea: 'Three nested loops, then deduplicate the results with a set.', complexity: 'O(n³)' },
@@ -64,7 +64,7 @@ export const TECHNIQUE_PROBLEMS: WorkedProblem[] = [
     hints: [
       'The area is the shorter wall times the distance between them.',
       'Start at the widest pair. Which side can you safely move?',
-      'Moving the taller wall inward can never help — why?',
+      'Moving the taller wall inward can never help. Why?',
     ],
     bruteForce: { idea: 'Try every pair of walls and compute the area.', complexity: 'O(n²)' },
     optimal: {
@@ -216,7 +216,7 @@ private void swap(int[] a, int i, int j) {
     return bestLen == Integer.MAX_VALUE ? "" : s.substring(bestStart, bestStart + bestLen);
 }`,
     },
-    insight: 'Comparing counts with `==` rather than `>=` is what keeps `formed` accurate — it increments exactly once per requirement.',
+    insight: 'Comparing counts with `==` rather than `>=` is what keeps `formed` accurate: it goes up only once per requirement.',
   },
   {
     slug: 'at-most-k-distinct',
@@ -253,7 +253,7 @@ private void swap(int[] a, int i, int j) {
     return best;
 }`,
     },
-    insight: 'Counting subarrays with **exactly** k distinct is `atMost(k) - atMost(k-1)` — "exactly" is not a monotone window rule on its own.',
+    insight: 'Counting subarrays with **exactly** k distinct is `atMost(k) - atMost(k-1)`, because "exactly" is not a monotone window rule on its own.',
   },
   {
     slug: 'max-in-each-window',
@@ -289,7 +289,7 @@ private void swap(int[] a, int i, int j) {
     return out;
 }`,
     },
-    insight: 'A smaller, older value leaves the window no later than a larger, newer one — so it can never be the maximum again and is safe to discard permanently.',
+    insight: 'A smaller, older value leaves the window no later than a larger, newer one. So it can never be the maximum again, and it is safe to drop for good.',
   },
   {
     slug: 'min-size-subarray-sum',
@@ -300,7 +300,7 @@ private void swap(int[] a, int i, int j) {
     statement: 'Given an array of positive integers, find the length of the shortest contiguous run whose sum is at least `S`. Return 0 if none exists.',
     example: { input: 'a = [2,3,1,2,4,3], S = 7', output: '2', note: '[4, 3]' },
     hints: [
-      'All values are positive — what does that guarantee about the sum as the window grows?',
+      'All values are positive. What does that guarantee about the sum as the window grows?',
       'Grow until valid, then shrink while still valid.',
       'For "shortest", record the length before removing an element.',
     ],
@@ -375,13 +375,13 @@ private int lowerBound(int[] a, int target) {
     statement: 'A sorted array of distinct values has been rotated at an unknown point. Find a target in logarithmic time.',
     example: { input: 'a = [4,5,6,7,0,1,2], target = 0', output: '4' },
     hints: [
-      'The array is not monotonic overall — but look at the two halves.',
+      'The array is not monotonic overall, but look at the two halves.',
       'At any split, at least one half is still sorted.',
       'Decide which half is sorted, then whether the target lies inside it.',
     ],
     bruteForce: { idea: 'Scan every element from left to right until the target turns up.', complexity: 'O(n)' },
     optimal: {
-      idea: 'Compare `a[lo]` with `a[mid]` to identify the sorted half, then test whether the target falls inside that half — if so search it, otherwise search the other.',
+      idea: 'Compare `a[lo]` with `a[mid]` to identify the sorted half, then test whether the target falls inside that half. If so search it, otherwise search the other.',
       complexity: 'O(log n) time, O(1) space',
       language: 'java',
       code: `int search(int[] a, int target) {
@@ -420,7 +420,7 @@ private int lowerBound(int[] a, int target) {
     ],
     bruteForce: { idea: 'Try every capacity from the largest package up to the total weight.', complexity: 'O(total · n)' },
     optimal: {
-      idea: 'Binary search the capacity. Feasibility is monotone — extra room never hurts — so the first capacity that works is the answer.',
+      idea: 'Binary search the capacity. Feasibility is monotone (extra room never hurts), so the first capacity that works is the answer.',
       complexity: 'O(n log(total)) time, O(1) space',
       language: 'java',
       code: `int shipWithinDays(int[] weights, int days) {
@@ -452,7 +452,7 @@ private int daysNeeded(int[] weights, int capacity) {
     return days;
 }`,
     },
-    insight: 'The lower bound must be the largest single package, not zero — a capacity that cannot carry one package is not merely slow, it is impossible.',
+    insight: 'The lower bound must be the largest single package, not zero. A capacity that cannot carry one package is not just slow, it is impossible.',
   },
   {
     slug: 'median-two-sorted',
@@ -515,7 +515,7 @@ private int daysNeeded(int[] weights, int capacity) {
     statement: 'Find the kth largest value in an unsorted array.',
     example: { input: 'a = [3,2,1,5,6,4], k = 2', output: '5' },
     hints: [
-      'Sorting gives it immediately — but is the whole order needed?',
+      'Sorting gives it straight away, but is the whole order needed?',
       'A heap of size k keeps only what still matters.',
       'Partitioning discards one side entirely.',
     ],
@@ -572,7 +572,7 @@ private void swap(int[] a, int i, int j) {
     ],
     bruteForce: { idea: 'Repeatedly scan for any overlapping pair and merge, until no pair overlaps.', complexity: 'O(n²) or worse' },
     optimal: {
-      idea: 'Sort by start. Then each interval either extends the last merged block or begins a new one — a single forward pass.',
+      idea: 'Sort by start. Then each interval either extends the last merged block or begins a new one, in a single forward pass.',
       complexity: 'O(n log n) time',
       language: 'java',
       code: `int[][] merge(int[][] intervals) {
@@ -598,7 +598,7 @@ private void swap(int[] a, int i, int j) {
     topic: 'sorting',
     pattern: 'divide-and-conquer',
     difficulty: 'Hard',
-    statement: 'Count the pairs `(i, j)` with `i < j` and `a[i] > a[j]` — a measure of how unsorted the array is.',
+    statement: 'Count the pairs `(i, j)` with `i < j` and `a[i] > a[j]`. It measures how unsorted the array is.',
     example: { input: '[2, 4, 1, 3, 5]', output: '3', note: '(2,1), (4,1), (4,3)' },
     hints: [
       'Checking every pair is quadratic.',
@@ -649,8 +649,8 @@ private long sortAndCount(int[] a, int[] buffer, int lo, int hi) {
     statement: 'Arrange an array of non-negative integers so that concatenating them produces the largest possible number.',
     example: { input: '[3, 30, 34, 5, 9]', output: '"9534330"' },
     hints: [
-      'Sorting numerically gives the wrong answer — check 3 and 30.',
-      'What actually matters is which order produces the bigger concatenation.',
+      'Sorting numerically gives the wrong answer. Try 3 and 30.',
+      'What really matters is which order produces the bigger concatenation.',
       'Compare `a + b` against `b + a` as strings.',
       'What if the input is all zeroes?',
     ],
@@ -669,6 +669,6 @@ private long sortAndCount(int[] a, int[] buffer, int lo, int hi) {
     return String.join("", parts);
 }`,
     },
-    insight: 'When the natural ordering is wrong, the fix is usually a comparator that encodes the real question — here, "which order reads larger".',
+    insight: 'When the natural ordering is wrong, the fix is usually a comparator that encodes the real question. Here that is "which order reads larger".',
   },
 ];

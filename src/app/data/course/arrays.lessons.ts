@@ -4,7 +4,7 @@ const KADANE: CourseLesson = {
   slug: 'kadanes-algorithm',
   title: "Kadane's algorithm",
   tagline:
-    'The maximum sum you can get from a contiguous run — in one pass, by asking a single question at every element.',
+    'The maximum sum you can get from a contiguous run, in one pass, by asking a single question at every element.',
   topic: 'dynamic-programming',
   minutes: 12,
   practice: ['max-subarray-sum', 'product-except-self', 'jump-game-ii'],
@@ -52,7 +52,7 @@ best   -2    1    1    4    4    5    6    6    6`,
       items: [
         {
           title: 'Start with the first element',
-          text: 'Set both `running` and `best` to `nums[0]`. Starting at zero is the classic bug — it breaks on an array that is entirely negative.',
+          text: 'Set both `running` and `best` to `nums[0]`. Starting at zero is the usual bug. It breaks on an array that is entirely negative.',
         },
         {
           title: 'At each later element, choose',
@@ -64,7 +64,7 @@ best   -2    1    1    4    4    5    6    6    6`,
         },
         {
           title: 'Return best',
-          text: 'Not `running` — the run you are holding at the end is rarely the winner.',
+          text: 'Not `running`. The run you are holding at the end is rarely the winner.',
         },
       ],
     },
@@ -162,7 +162,7 @@ best   -2    1    1    4    4    5    6    6    6`,
       kind: 'callout',
       tone: 'trap',
       title: 'Where people go wrong',
-      text: 'Initialising `best = 0`. On `[-3, -1, -7]` that returns `0`, which is not a subarray sum at all unless the problem allows an empty block — read the statement, and if empty is allowed, say so explicitly in your code rather than by accident.',
+      text: 'Initialising `best = 0`. On `[-3, -1, -7]` that returns `0`, which is not a subarray sum at all unless the problem allows an empty block. Read the statement, and if empty is allowed, say so explicitly in your code rather than by accident.',
     },
     {
       kind: 'para',
@@ -179,7 +179,7 @@ best   -2    1    1    4    4    5    6    6    6`,
 
 const SLIDING_WINDOW_FIXED: CourseLesson = {
   slug: 'sliding-window-fixed',
-  title: 'Sliding window — fixed size',
+  title: 'Sliding window: fixed size',
   tagline: 'Every window of length k, in one pass, by adding one element and dropping one.',
   topic: 'sliding-window',
   minutes: 11,
@@ -237,7 +237,7 @@ const SLIDING_WINDOW_FIXED: CourseLesson = {
     { kind: 'heading', text: 'When the answer is not a sum' },
     {
       kind: 'para',
-      text: 'A sum is easy to undo: subtract. A maximum is not — if the element leaving was the maximum, you have no idea what the new maximum is. That is why "maximum in every window of size k" needs a structure that can give up its largest element cheaply.',
+      text: 'A sum is easy to undo: subtract. A maximum is not. If the element leaving was the maximum, you have no idea what the new maximum is. That is why "maximum in every window of size k" needs a structure that can give up its largest element cheaply.',
     },
     {
       kind: 'para',
@@ -260,7 +260,7 @@ i=7  7 beats all, clear    deque [7]        max = 7`,
     {
       kind: 'code',
       language: 'java',
-      caption: 'Maximum of every window, O(n) total — each index is pushed and popped once.',
+      caption: 'Maximum of every window, O(n) total: each index is pushed and popped once.',
       source: `int[] maxInEachWindow(int[] nums, int k) {
     Deque<Integer> deque = new ArrayDeque<>();   // indices, values decreasing
     int[] out = new int[nums.length - k + 1];
@@ -322,14 +322,14 @@ def max_in_each_window(nums: list[int], k: int) -> list[int]:
       kind: 'check',
       question: 'Why is the deque solution O(n) when it contains two inner while loops?',
       answer:
-        'Because every index enters the deque exactly once and leaves exactly once. The inner loops can be long on a single step, but across the whole run they do at most `2n` operations in total — the classic amortised argument.',
+        'Because every index enters the deque exactly once and leaves once. The inner loops can be long on a single step, but across the whole run they do at most `2n` operations in total. That is the standard amortised argument.',
     },
   ],
 };
 
 const SLIDING_WINDOW_VARIABLE: CourseLesson = {
   slug: 'sliding-window-variable',
-  title: 'Sliding window — variable size',
+  title: 'Sliding window: variable size',
   tagline: 'Grow while you can, shrink while you must. The template behind dozens of problems.',
   topic: 'sliding-window',
   minutes: 13,
@@ -344,7 +344,7 @@ const SLIDING_WINDOW_VARIABLE: CourseLesson = {
       kind: 'callout',
       tone: 'note',
       title: 'In plain words',
-      text: 'The window has no fixed length. The right edge always moves forward. The left edge moves forward **only when the window has become invalid** — and because neither edge ever goes backwards, the whole scan is linear even though it looks nested.',
+      text: 'The window has no fixed length. The right edge always moves forward. The left edge moves forward **only when the window has become invalid**. And because neither edge ever goes backwards, the whole scan is linear even though it looks nested.',
     },
     { kind: 'heading', text: 'The one template' },
     {
@@ -369,12 +369,12 @@ for right in 0 .. n-1:
     {
       kind: 'callout',
       tone: 'key',
-      text: 'For a **longest** answer, record *after* the shrink loop — the window is valid there. For a **shortest** answer, the shrink loop is where the valid windows are, so record *inside* it, just before moving the left edge.',
+      text: 'For a **longest** answer, record *after* the shrink loop, where the window is valid. For a **shortest** answer, the shrink loop is where the valid windows are, so record *inside* it, just before moving the left edge.',
     },
     {
       kind: 'visual',
       name: 'sliding-window',
-      caption: 'Right edge in, left edge out — the two edges only ever move forward.',
+      caption: 'Right edge in, left edge out. The two edges only ever move forward.',
     },
     { kind: 'heading', text: 'Longest: no repeated characters' },
     {
@@ -421,7 +421,7 @@ for right in 0 .. n-1:
     { kind: 'heading', text: 'Shortest: smallest subarray with sum at least target' },
     {
       kind: 'para',
-      text: 'Here the window is *valid* once the sum reaches the target, and the interesting windows are the small ones — so shrink greedily and record the length each time before stepping the left edge.',
+      text: 'Here the window is *valid* once the sum reaches the target, and the interesting windows are the small ones, so shrink greedily and record the length each time before stepping the left edge.',
     },
     {
       kind: 'code',
@@ -496,7 +496,7 @@ for right in 0 .. n-1:
 const TWO_POINTERS: CourseLesson = {
   slug: 'two-pointers',
   title: 'Two pointers',
-  tagline: 'Two indices, each moving in one direction only — and an O(n^2) search collapses to O(n).',
+  tagline: 'Two indices, each moving in one direction only, and an O(n^2) search drops to O(n).',
   topic: 'two-pointers',
   minutes: 12,
   practice: ['three-sum', 'container-most-water', 'sort-colours', 'trapping-rain-water'],
@@ -515,7 +515,7 @@ const TWO_POINTERS: CourseLesson = {
     { kind: 'heading', text: 'Why a step is safe' },
     {
       kind: 'para',
-      text: 'This is the part worth being able to say out loud, because it is the proof. Suppose you are looking for a pair summing to `target` in a sorted array, and `nums[left] + nums[right] < target`. Then `nums[left]` paired with *anything* at or below `right` is also too small — `nums[right]` was the largest partner available. So no pair starting at `left` can work, and discarding `left` loses nothing.',
+      text: 'Be ready to say this part out loud, because it is the proof. Suppose you are looking for a pair summing to `target` in a sorted array, and `nums[left] + nums[right] < target`. Then `nums[left]` paired with *anything* at or below `right` is also too small, because `nums[right]` was the largest partner available. So no pair starting at `left` can work, and discarding `left` loses nothing.',
     },
     {
       kind: 'callout',
@@ -573,7 +573,7 @@ const TWO_POINTERS: CourseLesson = {
           title: 'Same direction, read and write',
           points: [
             '`read` scans, `write` marks where the next keeper goes',
-            'Nothing is sorted — you are filtering in place',
+            'Nothing is sorted: you are filtering in place',
             'Remove duplicates, move zeroes, partition',
           ],
         },
@@ -698,7 +698,7 @@ const TWO_POINTERS: CourseLesson = {
       kind: 'check',
       question: 'Container of most water is not sorted, yet two pointers work. Why?',
       answer:
-        'The monotone quantity is the width, not the values. Width only shrinks as the pointers close in, so the only way a later pair can beat the current one is with a taller line — which means moving the *shorter* of the two lines is always the safe step.',
+        'The monotone quantity is the width, not the values. Width only shrinks as the pointers close in, so the only way a later pair can beat the current one is with a taller line. So moving the *shorter* of the two lines is always the safe step.',
     },
   ],
 };
@@ -766,12 +766,12 @@ def range_sum(prefix: list[int], i: int, j: int) -> int:
     { kind: 'heading', text: 'The real power: counting subarrays' },
     {
       kind: 'para',
-      text: 'The version that wins interviews is not range queries — it is this. A subarray `(i, j]` sums to `k` exactly when `prefix[j] - prefix[i] = k`, which rearranges to `prefix[i] = prefix[j] - k`. So scan once, and at each `j` ask a hash map how many earlier prefixes had the value `prefix[j] - k`.',
+      text: 'The version that comes up most in interviews is not range queries. It is this one. A subarray `(i, j]` sums to `k` only when `prefix[j] - prefix[i] = k`, which rearranges to `prefix[i] = prefix[j] - k`. So scan once, and at each `j` ask a hash map how many earlier prefixes had the value `prefix[j] - k`.',
     },
     {
       kind: 'code',
       language: 'java',
-      caption: 'Count subarrays summing to k — works with negatives, where a window cannot.',
+      caption: 'Count subarrays summing to k. Works with negatives, where a window cannot.',
       source: `int subarraysSumK(int[] nums, int k) {
     Map<Integer, Integer> seen = new HashMap<>();
     seen.put(0, 1);                     // the empty prefix, so full prefixes count
@@ -817,11 +817,11 @@ at prefix 14 we want 7   -> seen twice  -> two subarrays end here`,
     {
       kind: 'list',
       items: [
-        '**Prefix XOR** — the same identity with XOR, since XOR is its own inverse: `xor(i..j) = pre[j+1] ^ pre[i]`.',
-        '**Prefix product** — works until a zero appears; "product except self" uses a prefix pass and a suffix pass instead, avoiding division entirely.',
-        '**Prefix counts** — one table per character gives "how many vowels in this range" in constant time.',
-        '**2D prefix sums** — four lookups give the sum of any rectangle: `D - B - C + A`.',
-        '**Difference arrays** — the inverse trick. To add `v` across many ranges, record `+v` at the start and `-v` past the end, then take one prefix pass at the end.',
+        '**Prefix XOR**: the same identity with XOR, since XOR is its own inverse: `xor(i..j) = pre[j+1] ^ pre[i]`.',
+        '**Prefix product**: works until a zero appears; "product except self" uses a prefix pass and a suffix pass instead, avoiding division entirely.',
+        '**Prefix counts**: one table per character gives "how many vowels in this range" in constant time.',
+        '**2D prefix sums**: four lookups give the sum of any rectangle: `D - B - C + A`.',
+        '**Difference arrays**: the reverse idea. To add `v` across many ranges, record `+v` at the start and `-v` past the end, then take one prefix pass at the end.',
       ],
     },
     {
@@ -868,7 +868,7 @@ at prefix 14 we want 7   -> seen twice  -> two subarrays end here`,
       kind: 'callout',
       tone: 'trap',
       title: 'Where people go wrong',
-      text: 'Forgetting `seen.put(0, 1)` in the counting version. Without it you miss every subarray that starts at index 0 — and the bug is invisible on half the test cases, which makes it worse.',
+      text: 'Forgetting `seen.put(0, 1)` in the counting version. Without it you miss every subarray that starts at index 0, and the bug does not show on half the test cases, which makes it worse.',
     },
     {
       kind: 'callout',
@@ -880,7 +880,7 @@ at prefix 14 we want 7   -> seen twice  -> two subarrays end here`,
       kind: 'check',
       question: 'Why does the counting trick handle negative numbers when a sliding window does not?',
       answer:
-        'A window relies on the sum growing as the window grows. With negatives that is false, so there is no rule for when to shrink. The prefix identity makes no monotonicity assumption at all — it is pure arithmetic on values you have already seen.',
+        'A window relies on the sum growing as the window grows. With negatives that is false, so there is no rule for when to shrink. The prefix identity makes no monotonicity assumption at all. It is plain arithmetic on values you have already seen.',
     },
   ],
 };

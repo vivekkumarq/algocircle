@@ -33,7 +33,7 @@ export const ARRAY_PROBLEMS: WorkedProblem[] = [
     return best;
 }`,
     },
-    insight: 'Starting `best` at 0 silently returns 0 for an all-negative array. Starting both variables at `a[0]` handles it without a special case.',
+    insight: 'Starting `best` at 0 returns 0 for an all-negative array. Starting both variables at `a[0]` handles it without a special case.',
   },
   {
     slug: 'subarray-sum-k',
@@ -158,7 +158,7 @@ private void reverse(int[] a, int lo, int hi) {
       'The word "contiguous" points at a window.',
       'What single condition can break the window when a character arrives?',
       'Only the newly added character can cause a duplicate.',
-      'Where should the answer be recorded — before or after shrinking?',
+      'Where should the answer be recorded: before or after shrinking?',
     ],
     bruteForce: { idea: 'Check every substring for uniqueness with a set.', complexity: 'O(n²) or worse' },
     optimal: {
@@ -193,7 +193,7 @@ private void reverse(int[] a, int lo, int hi) {
     hints: [
       'Comparing every pair is quadratic. What would let you bucket them instead?',
       'Find one value that every member of a group produces and no outsider does.',
-      'Sorting the letters works — is there something cheaper?',
+      'Sorting the letters works. Is there something cheaper?',
     ],
     bruteForce: { idea: 'Compare every pair of words for anagram-ness and union the matches.', complexity: 'O(n² · k)' },
     optimal: {
@@ -298,7 +298,7 @@ private boolean isPalindrome(String s, int lo, int hi) {
     return true;
 }`,
     },
-    insight: 'The branch happens at most once, so the two extra checks are linear in total — not quadratic as they first appear.',
+    insight: 'The branch happens at most once, so the two extra checks are linear in total, not quadratic as they first look.',
   },
 
   // ------------------------------------------------------------------- hashing
@@ -345,7 +345,7 @@ private boolean isPalindrome(String s, int lo, int hi) {
     hints: [
       'Sorting gives O(n log n). The requirement rules it out.',
       'Put everything in a set so membership is instant.',
-      'Only start counting from the beginning of a run — how do you recognise one?',
+      'Only start counting from the beginning of a run. How do you recognise one?',
     ],
     bruteForce: { idea: 'Sort and scan for the longest consecutive stretch.', complexity: 'O(n log n)' },
     optimal: {
@@ -425,10 +425,10 @@ private boolean isPalindrome(String s, int lo, int hi) {
       'A set per row, per column and per box.',
       'How do you map a cell to its box index?',
     ],
-    bruteForce: { idea: 'Scan each row, then each column, then each box separately, three times over the board.', complexity: 'O(1) — the board is fixed, but the code is three times longer' },
+    bruteForce: { idea: 'Scan each row, then each column, then each box separately, three times over the board.', complexity: 'O(1), since the board is fixed, but the code is three times longer' },
     optimal: {
       idea: 'One pass, three arrays of sets. The box index is `(row / 3) * 3 + col / 3`, which is the only non-obvious line.',
-      complexity: 'O(1) for a 9×9 board — O(n²) in general',
+      complexity: 'O(1) for a 9×9 board, O(n²) in general',
       language: 'java',
       code: `boolean isValidSudoku(char[][] board) {
     Set<Character>[] rows = new HashSet[9];

@@ -24,12 +24,12 @@ export const ADVANCED_COURSE: Course = {
   shortName: 'Advanced Algorithms',
   tagline: 'The techniques that turn a correct solution into an optimal one.',
   description:
-    'Twenty-two techniques, each one lesson: what it is for, why it is correct, the code in Java and Python, the cost, the trap, and the problems that drill it. Work through it after the core topics — every lesson assumes you already know the data structure it uses.',
+    'Twenty-two techniques, each one lesson: what it is for, why it is correct, the code in Java and Python, the cost, the trap, and the problems that drill it. Work through it after the core topics, because every lesson assumes you already know the data structure it uses.',
   topicLabel: 'Assumes',
   aside: { label: 'Core topics first', link: '/learn' },
   finish: { label: 'Finished the course', title: 'Work the Core List', link: '/list/core-75' },
   footnote:
-    'Every lesson states the technique, why it is correct, what it costs, and the mistake people make — then sends you straight to problems that need it. Read them in order, or jump to the one blocking you.',
+    'Every lesson states the technique, why it is correct, what it costs, and the mistake people make, then sends you straight to problems that need it. Read them in order, or jump to the one blocking you.',
   sections: [
     {
       name: 'Arrays',
@@ -58,7 +58,7 @@ export const ADVANCED_COURSE: Course = {
     },
     {
       name: 'Backtracking',
-      blurb: 'Searching a decision tree: choose, recurse, undo — and prune before you descend.',
+      blurb: 'Searching a decision tree: choose, recurse, undo, and prune before you go deeper.',
       lessons: BACKTRACKING_LESSONS,
     },
     {
@@ -68,7 +68,7 @@ export const ADVANCED_COURSE: Course = {
     },
     {
       name: 'Dynamic programming',
-      blurb: 'The two tables — capacity and two-string — that most DP problems reduce to.',
+      blurb: 'The two tables (capacity and two-string) that most DP problems come down to.',
       lessons: DP_LESSONS,
     },
   ],

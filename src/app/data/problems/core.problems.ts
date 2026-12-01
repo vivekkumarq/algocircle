@@ -15,7 +15,7 @@ export const CORE_PROBLEMS: WorkedProblem[] = [
       'XOR is its own inverse: `x ^ y ^ y` gives back `x`.',
       'What happens if both names refer to the same storage?',
     ],
-    bruteForce: { idea: 'Use a temporary variable. Perfectly fine in real code — the puzzle is the constraint.', complexity: 'O(1)' },
+    bruteForce: { idea: 'Use a temporary variable. Perfectly fine in real code. The puzzle is the constraint.', complexity: 'O(1)' },
     optimal: {
       idea: 'XOR three times. Each step keeps enough information to recover both values, because XOR cancels on repetition.',
       complexity: 'O(1) time, O(1) space',
@@ -28,7 +28,7 @@ export const CORE_PROBLEMS: WorkedProblem[] = [
     a[i] = a[i] ^ a[j];          // (a^b)^a == b
 }`,
     },
-    insight: 'It breaks when both sides are the same variable — `a ^ a` is zero, wiping the value. That edge case is the actual point of the question.',
+    insight: 'It breaks when both sides are the same variable: `a ^ a` is zero, which wipes the value. That edge case is the real point of the question.',
   },
   {
     slug: 'count-digits',
@@ -77,7 +77,7 @@ export const CORE_PROBLEMS: WorkedProblem[] = [
     ],
     bruteForce: { idea: 'Build a new array by reading the original backwards, then copy it back.', complexity: 'O(n) time, O(n) space' },
     optimal: {
-      idea: 'Swap the two ends and move inward. Stopping at the midpoint is enough — a middle element in an odd-length array stays where it is.',
+      idea: 'Swap the two ends and move inward. Stopping at the midpoint is enough. A middle element in an odd-length array stays where it is.',
       complexity: 'O(n) time, O(1) space',
       language: 'java',
       code: `void reverse(int[] a) {
@@ -101,7 +101,7 @@ export const CORE_PROBLEMS: WorkedProblem[] = [
     topic: 'foundations',
     pattern: 'hashing',
     difficulty: 'Easy',
-    statement: 'Given a short nested loop, state exactly what it prints and how many times the body executes — before running it.',
+    statement: 'Given a short nested loop, say what it prints and how many times the body runs, before running it.',
     example: { input: 'for i in 0..3: for j in i..3: print(i, j)', output: '10 lines', note: '4 + 3 + 2 + 1' },
     hints: [
       'How many times does the inner loop run for each value of the outer one?',
@@ -119,7 +119,7 @@ i = 2 -> 2
 i = 3 -> 1
 total  = 4+3+2+1 = 10 = n(n+1)/2`,
     },
-    insight: 'Hand-tracing is not a beginner crutch — it is how you cost a loop without running it, and it is the same skill as complexity analysis.',
+    insight: 'Hand-tracing is not just for beginners. It is how you cost a loop without running it, and it is the same skill as complexity analysis.',
   },
 
   // ---------------------------------------------------------------- complexity
@@ -157,13 +157,13 @@ i = 1; while i < n: i *= 2            -> O(log n)`,
     statement: 'A dynamic array sometimes allocates a bigger block and copies everything. Explain why an append is still described as constant time.',
     example: { input: 'n appends into an empty list', output: 'fewer than 2n copies in total' },
     hints: [
-      'How often does a resize actually happen?',
+      'How often does a resize really happen?',
       'Write down the sizes at which copying occurs.',
       'Sum that series.',
     ],
     bruteForce: { idea: 'Claim it is O(n) because of the copy. That is the worst case of one operation, not the cost per operation.', complexity: 'O(n) worst single op' },
     optimal: {
-      idea: 'Capacity doubles, so copies happen at 1, 2, 4, 8 … and total `1 + 2 + 4 + … < 2n` across `n` appends. Spread over `n` operations that is constant each — the amortised cost.',
+      idea: 'Capacity doubles, so copies happen at 1, 2, 4, 8 … and total `1 + 2 + 4 + … < 2n` across `n` appends. Spread over `n` operations that is constant each. That is the amortised cost.',
       complexity: 'O(1) amortised',
       language: 'text',
       code: `appends:   1  2  3  4  5  6  7  8
@@ -226,7 +226,7 @@ T(n) = 2T(n/2) + O(n)   -> O(n log n)   merge sort
 T(n) = T(n-1) + O(n)    -> O(n^2)       selection sort
 T(n) = 2T(n-1) + O(1)   -> O(2^n)       naive Fibonacci`,
     },
-    insight: 'If the tree shows the same subproblem more than once, you have not found the complexity — you have found the memoisation.',
+    insight: 'If the tree shows the same subproblem more than once, you have not found the complexity yet. You have found where to memoise.',
   },
 
   // --------------------------------------------------------------- mathematics
@@ -303,7 +303,7 @@ private int gcd(int a, int b) {
     return count;
 }`,
     },
-    insight: 'Starting the inner loop at `p * p` rather than `2p` is not a micro-optimisation — it is why the total work collapses to nearly linear.',
+    insight: 'Starting the inner loop at `p * p` rather than `2p` is not a tiny tweak. It is why the total work drops to nearly linear.',
   },
   {
     slug: 'power-mod',
@@ -318,7 +318,7 @@ private int gcd(int a, int b) {
       '`a^b = (a^(b/2))²`, with one extra factor when `b` is odd.',
       'Which bits of `b` decide what gets multiplied in?',
     ],
-    bruteForce: { idea: 'Multiply in a loop `b` times, taking the modulus each step.', complexity: 'O(b) — impossible' },
+    bruteForce: { idea: 'Multiply in a loop `b` times, taking the modulus each step.', complexity: 'O(b), far too slow' },
     optimal: {
       idea: 'Binary exponentiation: square the base repeatedly and multiply into the result wherever a bit of the exponent is set. That is one step per bit.',
       complexity: 'O(log b) time, O(1) space',

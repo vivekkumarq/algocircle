@@ -55,10 +55,10 @@ step 3  fast.next is null -> stop, slow is the middle`,
       tone: 'key',
       text: 'Which middle you land on depends on the start. Starting both at `head` gives the **second** middle of an even list; starting `fast = head.next` gives the **first**. Merge sort on a list needs the first, or the recursion never shrinks.',
     },
-    { kind: 'heading', text: "Detecting a cycle — Floyd's algorithm" },
+    { kind: 'heading', text: "Detecting a cycle: Floyd's algorithm" },
     {
       kind: 'para',
-      text: 'If there is no cycle, `fast` falls off the end. If there is one, both pointers end up inside it, and the gap between them closes by one node per step — so they must eventually meet. No hash set, no extra memory.',
+      text: 'If there is no cycle, `fast` falls off the end. If there is one, both pointers end up inside it, and the gap between them closes by one node per step, so at some point they must meet. No hash set, no extra memory.',
     },
     {
       kind: 'code',
@@ -92,7 +92,7 @@ step 3  fast.next is null -> stop, slow is the middle`,
     { kind: 'heading', text: 'Finding where the cycle starts' },
     {
       kind: 'para',
-      text: 'This is the part that looks like magic, so here is the arithmetic. Let the tail before the loop be `a` nodes long and let them meet `b` nodes into the loop, with the loop length `L`. The slow pointer has walked `a + b`; the fast one has walked twice that, `2a + 2b`, and is at the same place, so `2a + 2b = a + b + kL` for some whole number of laps `k`. That gives `a + b = kL`, so `a = kL - b`.',
+      text: 'This part can look like a trick, so here is the arithmetic. Let the tail before the loop be `a` nodes long and let them meet `b` nodes into the loop, with the loop length `L`. The slow pointer has walked `a + b`; the fast one has walked twice that, `2a + 2b`, and is at the same place, so `2a + 2b = a + b + kL` for some whole number of laps `k`. That gives `a + b = kL`, so `a = kL - b`.',
     },
     {
       kind: 'callout',
@@ -155,7 +155,7 @@ a = kL - b, so walking a from head and L-b from M both land on S`,
         ['Middle of a list', 'Fast reaches the end as slow reaches the middle'],
         ['Cycle detection', 'Fast laps slow inside the loop'],
         ['Cycle entry node', 'Reset one pointer to the head after they meet'],
-        ['Happy number', 'The digit-square map is a linked list in disguise'],
+        ['Happy number', 'The digit-square map is really a linked list'],
         ['Palindrome list', 'Find the middle, reverse the second half, compare'],
         ['Reorder list', 'Find the middle, reverse, then weave the halves'],
       ],
@@ -164,13 +164,13 @@ a = kL - b, so walking a from head and L-b from M both land on S`,
       kind: 'callout',
       tone: 'trap',
       title: 'Where people go wrong',
-      text: 'Testing `fast.next != null` before `fast != null`. The order matters — the second check dereferences `fast`, so a null check must come first, and the `&&` must short-circuit.',
+      text: 'Testing `fast.next != null` before `fast != null`. The order matters: the second check dereferences `fast`, so a null check must come first, and the `&&` must short-circuit.',
     },
     {
       kind: 'check',
       question: 'Why must the fast pointer meet the slow one rather than skipping past it forever?',
       answer:
-        'Once both are inside the loop, the gap between them shrinks by exactly one node per step, because fast gains one net node per step. A gap that decreases by one each step must hit zero — it cannot jump over it.',
+        'Once both are inside the loop, the gap between them shrinks by one node per step, because fast gains one node per step. A gap that drops by one each step must hit zero. It cannot jump over it.',
     },
   ],
 };
@@ -187,7 +187,7 @@ export const TRIE: CourseLesson = {
       kind: 'callout',
       tone: 'note',
       title: 'In plain words',
-      text: 'Store words by sharing their beginnings. "car", "card" and "care" all walk the same `c -> a -> r` path and only then split. Looking a word up costs one step per letter — it does not matter whether the trie holds ten words or ten million.',
+      text: 'Store words by sharing their beginnings. "car", "card" and "care" all walk the same `c -> a -> r` path and only then split. Looking a word up costs one step per letter. It does not matter whether the trie holds ten words or ten million.',
     },
     {
       kind: 'diagram',
@@ -299,7 +299,7 @@ class Trie:
     {
       kind: 'callout',
       tone: 'key',
-      text: 'A hash set matches a trie on exact lookup and beats it on memory. Reach for a trie when the question is about **prefixes** — autocomplete, "is this a valid prefix so far", or walking a board one letter at a time.',
+      text: 'A hash set matches a trie on exact lookup and beats it on memory. Reach for a trie when the question is about **prefixes**: autocomplete, "is this a valid prefix so far", or walking a board one letter at a time.',
     },
     { kind: 'heading', text: 'Why it is the backbone of word-search problems' },
     {
@@ -309,7 +309,7 @@ class Trie:
     {
       kind: 'code',
       language: 'java',
-      caption: 'Wildcard matching, where `.` stands for any letter — the recursion fans out only where it must.',
+      caption: 'Wildcard matching, where `.` stands for any letter. The recursion only branches where it has to.',
       source: `boolean searchWithDots(TrieNode node, String word, int i) {
     if (node == null) return false;
     if (i == word.length()) return node.isWord;
@@ -342,7 +342,7 @@ class Trie:
       kind: 'callout',
       tone: 'trap',
       title: 'Where people go wrong',
-      text: 'Treating "the path exists" as "the word exists". Inserting `card` creates a node at `car` too — without the `isWord` flag, `search("car")` would wrongly return true.',
+      text: 'Treating "the path exists" as "the word exists". Inserting `card` creates a node at `car` too. Without the `isWord` flag, `search("car")` would wrongly return true.',
     },
     {
       kind: 'check',
@@ -356,7 +356,7 @@ class Trie:
 export const UNION_FIND: CourseLesson = {
   slug: 'union-find',
   title: 'Union-Find (disjoint set union)',
-  tagline: 'Two operations — "are these connected?" and "connect them" — both effectively constant time.',
+  tagline: 'Two operations, "are these connected?" and "connect them", both close to constant time.',
   topic: 'advanced',
   minutes: 14,
   practice: ['number-of-islands', 'course-schedule'],
@@ -394,14 +394,14 @@ union(1,2)     0____            4
       kind: 'list',
       ordered: true,
       items: [
-        '**Union by size (or rank)** — always hang the smaller tree under the bigger one, so depth grows as slowly as possible.',
-        '**Path compression** — on the way back from a `find`, point every node visited straight at the root, so the next lookup is one hop.',
+        '**Union by size (or rank)**: always hang the smaller tree under the bigger one, so depth grows as slowly as possible.',
+        '**Path compression**: on the way back from a `find`, point every node visited straight at the root, so the next lookup is one hop.',
       ],
     },
     {
       kind: 'callout',
       tone: 'key',
-      text: 'With both, `m` operations on `n` elements cost `O(m · α(n))`, where `α` is the inverse Ackermann function. It is below 5 for any input that fits in the universe, so treat it as constant — but say "almost constant", because it technically is not.',
+      text: 'With both, `m` operations on `n` elements cost `O(m · α(n))`, where `α` is the inverse Ackermann function. It is below 5 for any input that fits in the universe, so treat it as constant. But say "almost constant", because strictly it is not.',
     },
     {
       kind: 'code',
@@ -495,7 +495,7 @@ union(1,2)     0____            4
             'The whole graph is known up front',
             'You need the actual path, or distances',
             'Anything that must visit nodes in a particular order',
-            'Directed-graph questions — DSU ignores direction',
+            'Directed-graph questions: DSU ignores direction',
           ],
         },
       ],
@@ -508,13 +508,13 @@ union(1,2)     0____            4
       kind: 'callout',
       tone: 'trap',
       title: 'Where people go wrong',
-      text: 'Writing `parent[b] = a` instead of `parent[find(b)] = find(a)`. Joining the *elements* rather than their roots silently splits groups, and the bug only shows up several unions later.',
+      text: 'Writing `parent[b] = a` instead of `parent[find(b)] = find(a)`. Joining the *elements* rather than their roots splits groups without any error, and the bug only shows up several unions later.',
     },
     {
       kind: 'check',
       question: 'Why does union by size matter if path compression already flattens the tree?',
       answer:
-        'Compression only flattens the path you actually walked. Without union by size an adversarial sequence can build a deep tree before you ever query it, so the first few finds are expensive. Together the two give the near-constant bound; either alone is worse.',
+        'Compression only flattens the path you walked. Without union by size an adversarial sequence can build a deep tree before you ever query it, so the first few finds are expensive. Together the two give the near-constant bound; either alone is worse.',
     },
   ],
 };
@@ -522,7 +522,7 @@ union(1,2)     0____            4
 export const SEGMENT_TREE: CourseLesson = {
   slug: 'segment-tree',
   title: 'Segment tree',
-  tagline: 'Range queries and point updates, both in O(log n) — what prefix sums cannot do once the data changes.',
+  tagline: 'Range queries and point updates, both in O(log n). Prefix sums cannot do that once the data changes.',
   topic: 'advanced',
   minutes: 15,
   practice: ['range-sum-mutable', 'count-inversions'],
@@ -546,7 +546,7 @@ export const SEGMENT_TREE: CourseLesson = {
   [0] 2  [1] 5        [3] 4  [4] 9
 
 query(1..4) = [1] 5 + [2..2] 1 + [3..4] 13 = 19`,
-      caption: 'Any range decomposes into O(log n) whole nodes — never more.',
+      caption: 'Any range decomposes into O(log n) whole nodes, never more.',
     },
     { kind: 'heading', text: 'The array layout' },
     {
@@ -657,19 +657,19 @@ query(1..4) = [1] 5 + [2..2] 1 + [3..4] 13 = 19`,
     },
     {
       kind: 'para',
-      text: 'If all you need is prefix sums with updates, a **Fenwick tree** is ten lines and faster in practice. Reach for a segment tree when the operation is not invertible — minimum, maximum, GCD — or when you need lazy propagation for range updates.',
+      text: 'If all you need is prefix sums with updates, a **Fenwick tree** is ten lines and faster in practice. Reach for a segment tree when the operation cannot be undone (minimum, maximum, GCD), or when you need lazy propagation for range updates.',
     },
     {
       kind: 'callout',
       tone: 'trap',
       title: 'Where people go wrong',
-      text: 'Sizing the array as `2n`. It overflows for any `n` that is not a power of two; use `4n` and stop thinking about it. The other classic is returning `0` as the identity for a **minimum** tree — it must be `+infinity`.',
+      text: 'Sizing the array as `2n`. It overflows for any `n` that is not a power of two; use `4n` and stop worrying about it. The other common mistake is returning `0` as the identity for a **minimum** tree. It must be `+infinity`.',
     },
     {
       kind: 'check',
       question: 'Why is a query guaranteed to touch only O(log n) nodes?',
       answer:
-        'At each level of the tree at most two nodes are partially covered by the query range — one at each end. Everything between them is fully covered and stops the recursion immediately. With `log n` levels and at most two live nodes per level, the work is logarithmic.',
+        'At each level of the tree at most two nodes are partly covered by the query range, one at each end. Everything between them is fully covered and stops the recursion immediately. With `log n` levels and at most two live nodes per level, the work is logarithmic.',
     },
   ],
 };
@@ -677,7 +677,7 @@ query(1..4) = [1] 5 + [2..2] 1 + [3..4] 13 = 19`,
 export const ITERATIVE_DFS: CourseLesson = {
   slug: 'iterative-dfs',
   title: 'Iterative DFS',
-  tagline: 'The same traversal without recursion — an explicit stack, and no stack-overflow on deep input.',
+  tagline: 'The same traversal without recursion: an explicit stack, and no stack overflow on deep input.',
   topic: 'trees',
   minutes: 12,
   practice: ['validate-bst', 'serialise-tree', 'number-of-islands'],
@@ -686,7 +686,7 @@ export const ITERATIVE_DFS: CourseLesson = {
       kind: 'callout',
       tone: 'note',
       title: 'In plain words',
-      text: 'Recursion is using a stack — the language just hides it. Write the stack yourself and you get the same traversal, with no depth limit and full control over when each node is *finished*.',
+      text: 'Recursion is using a stack. The language just hides it. Write the stack yourself and you get the same traversal, with no depth limit and full control over when each node is *finished*.',
     },
     {
       kind: 'visual',
@@ -783,12 +783,12 @@ export const ITERATIVE_DFS: CourseLesson = {
     {
       kind: 'callout',
       tone: 'key',
-      text: 'Inorder on a binary search tree visits the values in sorted order. That single fact solves "validate a BST", "kth smallest" and "find the closest value" — and the iterative version lets you stop early, which the recursive one cannot do cleanly.',
+      text: 'Inorder on a binary search tree visits the values in sorted order. That one fact solves "validate a BST", "kth smallest" and "find the closest value", and the iterative version lets you stop early, which the recursive one cannot do cleanly.',
     },
     { kind: 'heading', text: 'Postorder, and the general pattern' },
     {
       kind: 'para',
-      text: 'Postorder is the awkward one: a node can only be recorded after both subtrees. Two ways out. The quick trick is to do a *reversed* preorder — root, right, left — and reverse the result. The general way is the **colour** or **visited-flag** stack, which extends to any traversal where a node needs work both on the way down and on the way up.',
+      text: 'Postorder is the awkward one: a node can only be recorded after both subtrees. Two ways out. The quick way is to do a *reversed* preorder (root, right, left) and reverse the result. The general way is the **colour** or **visited-flag** stack, which extends to any traversal where a node needs work both on the way down and on the way up.',
     },
     {
       kind: 'code',
@@ -818,8 +818,8 @@ export const ITERATIVE_DFS: CourseLesson = {
       rows: [
         ['Lines of code', 'fewer', 'more'],
         ['Depth limit', 'the call stack (~10^4 frames in Python)', 'only heap memory'],
-        ['Early exit', 'awkward — needs a flag or an exception', 'just `break`'],
-        ['Resumable / streaming', 'no', 'yes — the stack is yours to keep'],
+        ['Early exit', 'awkward: needs a flag or an exception', 'just `break`'],
+        ['Resumable / streaming', 'no', 'yes, the stack is yours to keep'],
         ['What interviewers ask for', 'usually fine', 'asked as the follow-up'],
       ],
     },
@@ -827,7 +827,7 @@ export const ITERATIVE_DFS: CourseLesson = {
       kind: 'callout',
       tone: 'trap',
       title: 'Where people go wrong',
-      text: 'Marking a grid cell as visited when you *pop* it instead of when you *push* it. The same cell gets pushed by several neighbours first, and the stack fills with duplicates — on a large grid that is the difference between passing and running out of memory.',
+      text: 'Marking a grid cell as visited when you *pop* it instead of when you *push* it. The same cell gets pushed by several neighbours first, and the stack fills with duplicates. On a large grid that is the difference between passing and running out of memory.',
     },
     {
       kind: 'check',
@@ -841,7 +841,7 @@ export const ITERATIVE_DFS: CourseLesson = {
 export const TWO_HEAPS: CourseLesson = {
   slug: 'two-heaps',
   title: 'Two heaps',
-  tagline: 'A max-heap for the small half, a min-heap for the big half — and the median is always at the tips.',
+  tagline: 'A max-heap for the small half, a min-heap for the big half, and the median is always on top of one of them.',
   topic: 'heaps',
   minutes: 12,
   practice: ['running-median', 'sliding-window-median', 'k-closest-points'],
@@ -850,7 +850,7 @@ export const TWO_HEAPS: CourseLesson = {
       kind: 'callout',
       tone: 'note',
       title: 'In plain words',
-      text: 'Split the numbers into a lower half and an upper half. Keep the lower half in a **max-heap** so its largest is on top, and the upper half in a **min-heap** so its smallest is on top. The median is one of those two tips — no sorting, and each new number costs `O(log n)`.',
+      text: 'Split the numbers into a lower half and an upper half. Keep the lower half in a **max-heap** so its largest is on top, and the upper half in a **min-heap** so its smallest is on top. The median is one of those two tops. No sorting, and each new number costs `O(log n)`.',
     },
     {
       kind: 'visual',
@@ -873,8 +873,8 @@ odd count -> median = 7, the top of the larger heap`,
       kind: 'list',
       ordered: true,
       items: [
-        '**Order** — every value in `lower` is at most every value in `upper`.',
-        '**Balance** — the sizes differ by at most one, with the extra element kept in an agreed heap (here, `lower`).',
+        '**Order**: every value in `lower` is at most every value in `upper`.',
+        '**Balance**: the sizes differ by at most one, with the extra element kept in an agreed heap (here, `lower`).',
       ],
     },
     {
@@ -925,7 +925,7 @@ class MedianStream:
     {
       kind: 'callout',
       tone: 'key',
-      text: "Python's `heapq` is a min-heap only. Push `-value` to fake a max-heap, and remember to negate again on the way out — forgetting the second negation is the single most common bug in this pattern.",
+      text: "Python's `heapq` is a min-heap only. Push `-value` to fake a max-heap, and remember to negate again on the way out. Forgetting the second negation is the most common bug in this pattern.",
     },
     { kind: 'heading', text: 'Beyond the median' },
     {
@@ -947,7 +947,7 @@ class MedianStream:
       kind: 'callout',
       tone: 'trap',
       title: 'Where people go wrong',
-      text: 'Pushing straight into whichever heap looks right. Push into `lower` first and then shuffle across — it is the only way to guarantee the order invariant when the new value belongs in the other half.',
+      text: 'Pushing straight into whichever heap looks right. Push into `lower` first and then move one across. It is the only way to guarantee the order invariant when the new value belongs in the other half.',
     },
     {
       kind: 'check',

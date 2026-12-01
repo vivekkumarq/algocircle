@@ -140,7 +140,7 @@ export class VizDpTable {
               row: i,
               col: j,
               from: [[i - 1, j - 1]],
-              note: `'${this.a[i - 1]}' matches '${this.b[j - 1]}', so nothing to pay — copy the diagonal: ${grid[i][j]}.`,
+              note: `'${this.a[i - 1]}' matches '${this.b[j - 1]}', so nothing to pay. Copy the diagonal: ${grid[i][j]}.`,
             });
           } else {
             grid[i][j] = 1 + Math.min(grid[i - 1][j - 1], grid[i - 1][j], grid[i][j - 1]);
@@ -249,7 +249,7 @@ export class VizPalindrome {
       }
 
       while (lo >= 0 && hi < n && this.letters[lo] === this.letters[hi]) {
-        frames.push({ lo, hi, best: false, note: `${kind}: "${this.letters.slice(lo, hi + 1).join('')}" is a palindrome — try widening it.` });
+        frames.push({ lo, hi, best: false, note: `${kind}: "${this.letters.slice(lo, hi + 1).join('')}" is a palindrome. Try widening it.` });
         lo--;
         hi++;
       }
@@ -419,7 +419,7 @@ export class VizStringMatch {
         frames.push({ shift: i - j, matched: j, hit: false, note: `Mismatch after ${previous} matched. The prefix table says ${j} of them are still valid, so slide the pattern instead of restarting.` });
       } else {
         i++;
-        frames.push({ shift: i, matched: 0, hit: false, note: 'Mismatch on the first character — advance the text by one.' });
+        frames.push({ shift: i, matched: 0, hit: false, note: 'Mismatch on the first character. Move the text along by one.' });
       }
     }
 
@@ -539,7 +539,7 @@ export class VizIntervalGreedy {
       considering: -1,
       taken: [...taken],
       rejected: [...rejected],
-      note: `${taken.length} intervals kept. No other choice does better — swapping any of them for a later finisher can only reduce the room left.`,
+      note: `${taken.length} intervals kept. No other choice does better: swapping any of them for a later finisher can only reduce the room left.`,
     });
 
     return frames;
@@ -614,14 +614,14 @@ export class VizMergeIntervals {
         frames.push({
           considering: interval.id,
           merged: merged.map((m) => [...m] as [number, number]),
-          note: `[${interval.start}, ${interval.end}] starts before the current block ends — extend it to ${last[1]}.`,
+          note: `[${interval.start}, ${interval.end}] starts before the current block ends. Extend it to ${last[1]}.`,
         });
       } else {
         merged.push([interval.start, interval.end]);
         frames.push({
           considering: interval.id,
           merged: merged.map((m) => [...m] as [number, number]),
-          note: `[${interval.start}, ${interval.end}] starts after the last block ended — begin a new block.`,
+          note: `[${interval.start}, ${interval.end}] starts after the last block ended. Begin a new block.`,
         });
       }
     }

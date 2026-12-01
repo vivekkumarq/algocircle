@@ -96,7 +96,7 @@ private void sink(char[][] grid, int r, int c) {
     return placed == n ? order : new int[0];   // fewer than n means a cycle
 }`,
     },
-    insight: 'The final size check is not bookkeeping — it is the cycle detector. Courses that never reach in-degree zero are stuck in a loop.',
+    insight: 'The final size check is not just bookkeeping. It is the cycle detector. Courses that never reach in-degree zero are stuck in a loop.',
   },
   {
     slug: 'network-delay',
@@ -164,7 +164,7 @@ private void sink(char[][] grid, int r, int c) {
     hints: [
       'Nothing here looks like a graph. What would a vertex be?',
       'What connects two vertices?',
-      'Every edge costs the same — which algorithm does that suggest?',
+      'Every edge costs the same. Which algorithm does that suggest?',
       'Comparing every pair of words is expensive; can you bucket them instead?',
     ],
     bruteForce: { idea: 'Explore every transformation sequence with DFS and keep the shortest.', complexity: 'exponential' },
@@ -219,7 +219,7 @@ private void sink(char[][] grid, int r, int c) {
     hints: [
       'Minimising removals is the same as maximising what you keep.',
       'Which interval should you always keep first?',
-      'Sort by end, not by start — why?',
+      'Sort by end, not by start. Why?',
     ],
     bruteForce: { idea: 'Try every subset and check whether it is conflict-free.', complexity: 'O(2ⁿ)' },
     optimal: {
@@ -279,7 +279,7 @@ private void sink(char[][] grid, int r, int c) {
     return total >= 0 ? start : -1;
 }`,
     },
-    insight: 'Each station in the failed stretch would begin with even less fuel than the one before, so skipping all of them at once is safe — that is what makes it linear.',
+    insight: 'Each station in the failed stretch would begin with even less fuel than the one before, so skipping all of them at once is safe. That is what makes it linear.',
   },
   {
     slug: 'jump-game-ii',
@@ -351,7 +351,7 @@ private void sink(char[][] grid, int r, int c) {
     return sizes;
 }`,
     },
-    insight: 'Precomputing last occurrences turns a lookahead problem into a single forward scan — the same move as recording heights before a histogram sweep.',
+    insight: 'Precomputing last occurrences turns a lookahead problem into a single forward scan, the same move as recording heights before a histogram sweep.',
   },
 
   // ------------------------------------------------------- dynamic programming
@@ -366,7 +366,7 @@ private void sink(char[][] grid, int r, int c) {
     hints: [
       'From where can you arrive at step n?',
       'The answer for n is built from two smaller answers.',
-      'How far back does the recurrence actually look?',
+      'How far back does the recurrence look?',
     ],
     bruteForce: { idea: 'Recurse on both choices with no caching.', complexity: 'O(2ⁿ)' },
     optimal: {
@@ -395,7 +395,7 @@ private void sink(char[][] grid, int r, int c) {
     statement: 'Given coin denominations in unlimited supply, find the fewest coins that sum to a target, or report that it is impossible.',
     example: { input: 'coins = [1,5,9], amount = 15', output: '3', note: '5+5+5; greedy would take 9+5+1' },
     hints: [
-      'Greedy fails here — find a case where it does.',
+      'Greedy fails here. Find a case where it does.',
       'What is the state? What is the smallest thing you could decide?',
       'Coins can be reused, so what does the inner loop direction mean?',
       'How do you represent "impossible" without breaking the min?',
@@ -418,7 +418,7 @@ private void sink(char[][] grid, int r, int c) {
     return fewest[amount] > amount ? -1 : fewest[amount];
 }`,
     },
-    insight: 'For the **number of ways** instead, loop coins on the outside — otherwise permutations are counted as separate combinations. That ordering is the classic trap.',
+    insight: 'For the **number of ways** instead, loop coins on the outside. Otherwise permutations are counted as separate combinations. That ordering is the usual trap.',
   },
   {
     slug: 'edit-distance',
@@ -431,7 +431,7 @@ private void sink(char[][] grid, int r, int c) {
     hints: [
       'The state involves a position in each string.',
       'If the two current characters match, what does that cost?',
-      'If not, you have exactly three options — which cells do they come from?',
+      'If not, you have three options. Which cells do they come from?',
     ],
     bruteForce: { idea: 'Recurse on all three operations at every mismatch.', complexity: 'O(3^(n+m))' },
     optimal: {
@@ -505,7 +505,7 @@ private int lowerBound(List<Integer> tails, int value) {
     return lo;
 }`,
     },
-    insight: '`tails` is not itself a valid subsequence — only its length is meaningful. Keeping the smallest tail leaves the most room for future values, the same reasoning as greedy interval selection.',
+    insight: '`tails` is not itself a valid subsequence. Only its length means anything. Keeping the smallest tail leaves the most room for future values, the same reasoning as greedy interval selection.',
   },
 
   // ----------------------------------------------------------------- advanced
@@ -577,8 +577,8 @@ private int lowerBound(List<Integer> tails, int value) {
     statement: 'Support two operations on an array: update a single value, and return the sum of a range. Both must be fast under many operations.',
     example: { input: 'update(1, 5) then sumRange(0, 2)', output: 'the updated total' },
     hints: [
-      'A prefix-sum array gives O(1) queries — what does an update cost?',
-      'A plain scan gives O(1) updates — what does a query cost?',
+      'A prefix-sum array gives O(1) queries. What does an update cost?',
+      'A plain scan gives O(1) updates. What does a query cost?',
       'You need something logarithmic for both.',
     ],
     bruteForce: { idea: 'Rebuild the prefix array after every update.', complexity: 'O(n) per update' },
@@ -677,7 +677,7 @@ private void insert(Node root, int value) {
     }
 }`,
     },
-    insight: 'Greedy works here because a higher bit outweighs every lower bit combined — so taking the opposite branch whenever possible can never be beaten later.',
+    insight: 'Greedy works here because a higher bit outweighs every lower bit combined, so taking the opposite branch whenever possible can never be beaten later.',
   },
   {
     slug: 'sliding-window-median',
@@ -690,7 +690,7 @@ private void insert(Node root, int value) {
     hints: [
       'The running-median two-heap trick gives the median in O(1).',
       'But a window also has to remove an element that is not at a root.',
-      'Standard heaps cannot delete an arbitrary element cheaply — what can you do instead?',
+      'Standard heaps cannot delete an arbitrary element cheaply. What can you do instead?',
     ],
     bruteForce: { idea: 'Sort each window and take the middle.', complexity: 'O(n · k log k)' },
     optimal: {

@@ -16,7 +16,7 @@ export const STRUCTURE_PROBLEMS: WorkedProblem[] = [
       'What must you do to the working list after recursing?',
       'Are you storing the list, or a copy of it?',
     ],
-    bruteForce: { idea: 'There is no slower correct approach — all 2ⁿ subsets must be produced. The question is whether the enumeration is clean.', complexity: 'O(2ⁿ · n)' },
+    bruteForce: { idea: 'There is no slower correct approach: all 2ⁿ subsets must be produced. The question is whether the enumeration is clean.', complexity: 'O(2ⁿ · n)' },
     optimal: {
       idea: 'Include-or-exclude recursion at each index, undoing the inclusion on the way back. For small `n` the bitmask loop does the same thing iteratively.',
       complexity: 'O(2ⁿ · n) time, O(n) depth',
@@ -40,7 +40,7 @@ private void walk(int[] a, int i, List<Integer> current, List<List<Integer>> out
     current.remove(current.size() - 1);        // undo — this is the backtrack
 }`,
     },
-    insight: 'Adding `current` instead of a copy makes every entry in the output the same object — and therefore all empty at the end.',
+    insight: 'Adding `current` instead of a copy makes every entry in the output the same object, so they are all empty at the end.',
   },
   {
     slug: 'permutations',
@@ -85,7 +85,7 @@ private void walk(int[] a, boolean[] used, List<Integer> current, List<List<Inte
     }
 }`,
     },
-    insight: 'With duplicate inputs, sort first and skip `a[i] == a[i-1]` when the previous copy is unused — that suppresses identical branches at the same depth.',
+    insight: 'With duplicate inputs, sort first and skip `a[i] == a[i-1]` when the previous copy is unused. That skips identical branches at the same depth.',
   },
   {
     slug: 'combination-sum',
@@ -285,7 +285,7 @@ private int place(int row, int n, boolean[] cols, boolean[] diag1, boolean[] dia
     return dummy.next;
 }`,
     },
-    insight: 'Merging pairwise in rounds gives the same O(n log k) with no heap at all — worth offering as an alternative.',
+    insight: 'Merging pairwise in rounds gives the same O(n log k) with no heap at all. Worth offering as an alternative.',
   },
   {
     slug: 'lru-cache',
@@ -379,7 +379,7 @@ private int place(int row, int n, boolean[] cols, boolean[] diag1, boolean[] dia
     statement: 'Decide whether a string of brackets is correctly nested and closed, with three bracket types.',
     example: { input: '"{[()]}"', output: 'true' },
     hints: [
-      'Which bracket must be closed first — the oldest or the newest?',
+      'Which bracket must be closed first: the oldest or the newest?',
       'That ordering is exactly one data structure.',
       'Two failure cases exist, not one.',
     ],
@@ -672,7 +672,7 @@ private TreeNode read(Deque<String> tokens) {
     return node;
 }`,
     },
-    insight: 'Preorder plus inorder also works and needs no markers — but index the inorder positions in a map first, or the rebuild is quadratic.',
+    insight: 'Preorder plus inorder also works and needs no markers, but index the inorder positions in a map first, or the rebuild is quadratic.',
   },
 
   // -------------------------------------------------------------------- heaps
@@ -795,7 +795,7 @@ private int distance(int[] p) {
     return time;
 }`,
     },
-    insight: 'There is a closed form too — the answer is driven entirely by the most frequent task and how many types tie with it. Worth mentioning as a follow-up.',
+    insight: 'There is a closed form too: the answer depends only on the most frequent task and how many types tie with it. Worth mentioning as a follow-up.',
   },
   {
     slug: 'meeting-rooms',

@@ -20,7 +20,7 @@ export const HOW_TO_THINK: CourseLesson = {
     { kind: 'heading', text: 'Why your mind goes blank' },
     {
       kind: 'para',
-      text: 'You read a problem, try to *see* the code, and nothing comes. That is normal, because nobody sees the code first. Experienced programmers solve a tiny example by hand, notice what they did, and then write that down in a programming language. They just do it so fast it looks like magic.',
+      text: 'You read a problem, try to *see* the code, and nothing comes. That is normal, because nobody sees the code first. Experienced programmers solve a tiny example by hand, notice what they did, and then write that down in a programming language. They just do it so fast you do not notice.',
     },
     {
       kind: 'para',

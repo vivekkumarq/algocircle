@@ -48,7 +48,7 @@ const TWO_POINTERS: CourseLesson = {
     rule:
       'Look at the smallest and largest remaining numbers: if their sum is too small, drop the smallest; if it is too big, drop the largest; if it is equal, you are done.',
     brute: {
-      idea: 'Try every pair: each number with every number after it. It ignores the fact that the array is sorted, which is exactly why it is slow.',
+      idea: 'Try every pair: each number with every number after it. It ignores the fact that the array is sorted, which is why it is slow.',
       java: `int[] pairSumBrute(int[] nums, int target) {
     // Every first number...
     for (int i = 0; i < nums.length; i++) {
@@ -452,7 +452,7 @@ prefix     0    3    4    8    9   14   23
         ['`(4, 4)`', '`prefix[5]` = 14', '`prefix[4]` = 9', '5'],
       ],
     },
-    trap: 'Off by one between the two arrays: with `prefix` one longer than `nums`, the sum of `l..r` is `prefix[r + 1] - prefix[l]`. Writing `prefix[r] - prefix[l]` silently drops `nums[r]`. In Java, also use `long` when the totals can pass about 2 billion.',
+    trap: 'Off by one between the two arrays: with `prefix` one longer than `nums`, the sum of `l..r` is `prefix[r + 1] - prefix[l]`. Writing `prefix[r] - prefix[l]` drops `nums[r]` without any error. In Java, also use `long` when the totals can pass about 2 billion.',
     signals: [
       '**Many** range-sum questions on an array that does not change.',
       '"Sum of the elements between `i` and `j`."',

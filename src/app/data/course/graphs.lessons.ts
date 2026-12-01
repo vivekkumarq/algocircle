@@ -3,7 +3,7 @@ import { CourseLesson } from './course.model';
 const DIJKSTRA: CourseLesson = {
   slug: 'dijkstra',
   title: "Dijkstra's algorithm",
-  tagline: 'Shortest paths when edges have weights — BFS with a priority queue instead of a plain one.',
+  tagline: 'Shortest paths when edges have weights: BFS with a priority queue instead of a plain one.',
   topic: 'graphs',
   minutes: 15,
   practice: ['network-delay', 'word-ladder', 'number-of-islands'],
@@ -12,7 +12,7 @@ const DIJKSTRA: CourseLesson = {
       kind: 'callout',
       tone: 'note',
       title: 'In plain words',
-      text: 'BFS finds shortest paths when every edge costs 1, because it visits nodes in order of distance. With different weights that order breaks — so replace the queue with a **priority queue** keyed on distance, and you are always expanding the nearest unfinished node.',
+      text: 'BFS finds shortest paths when every edge costs 1, because it visits nodes in order of distance. With different weights that order breaks, so replace the queue with a **priority queue** keyed on distance, and you are always expanding the nearest unfinished node.',
     },
     {
       kind: 'visual',
@@ -27,7 +27,7 @@ const DIJKSTRA: CourseLesson = {
     {
       kind: 'callout',
       tone: 'key',
-      text: 'That argument uses "non-negative" twice. Dijkstra is wrong on graphs with negative edges — and not just slow, actually wrong. Use Bellman-Ford there.',
+      text: 'That argument uses "non-negative" twice. Dijkstra is wrong on graphs with negative edges. Not just slow, but wrong. Use Bellman-Ford there.',
     },
     {
       kind: 'diagram',
@@ -148,15 +148,15 @@ def dijkstra(graph: dict[int, list[tuple[int, int]]], source: int) -> dict[int, 
       kind: 'callout',
       tone: 'trap',
       title: 'Where people go wrong',
-      text: 'Marking a node visited when you *push* it rather than when you *pop* it. A node can be pushed several times with decreasing distances, and locking in the first one gives a wrong answer that looks plausible.',
+      text: 'Marking a node visited when you *push* it rather than when you *pop* it. A node can be pushed several times with decreasing distances, and locking in the first one gives a wrong answer that looks right.',
     },
     {
       kind: 'para',
-      text: 'Two variations appear constantly in dressed-up form. **Minimum effort path** replaces `d + weight` with `max(d, weight)`; **maximum probability path** replaces the sum with a product and the min-heap with a max-heap. The skeleton never changes — only the way two path costs combine.',
+      text: 'Two variations come up all the time under other names. **Minimum effort path** replaces `d + weight` with `max(d, weight)`; **maximum probability path** replaces the sum with a product and the min-heap with a max-heap. The skeleton never changes. Only the way two path costs combine does.',
     },
     {
       kind: 'check',
-      question: 'Why is the stale-entry check `if (d > dist[node]) continue;` enough — why no visited set?',
+      question: 'Why is the stale-entry check `if (d > dist[node]) continue;` enough? Why no visited set?',
       answer:
         'Because `dist[node]` is only ever lowered. The first time a node is popped, its distance matches `dist[node]` and is final; every later pop of the same node carries a larger `d` and is skipped. The array is doing the visited set work.',
     },
@@ -196,12 +196,12 @@ start at A
     { kind: 'heading', text: 'Why greedy works here' },
     {
       kind: 'para',
-      text: 'This is the **cut property**. Split the nodes into those inside the tree and those outside; the cheapest edge crossing that split must be in some minimum spanning tree. If a tree left it out, adding it would create a cycle containing a heavier crossing edge — remove that one instead and the total goes down, contradicting minimality.',
+      text: 'This is the **cut property**. Split the nodes into those inside the tree and those outside; the cheapest edge crossing that split must be in some minimum spanning tree. If a tree left it out, adding it would create a cycle containing a heavier crossing edge. Remove that one instead and the total goes down, contradicting minimality.',
     },
     {
       kind: 'callout',
       tone: 'key',
-      text: 'Prim is Dijkstra with one line changed. Dijkstra keys the heap on *distance from the source*; Prim keys it on *distance from the tree* — it never adds the accumulated path cost.',
+      text: 'Prim is Dijkstra with one line changed. Dijkstra keys the heap on *distance from the source*; Prim keys it on *distance from the tree*. It never adds the accumulated path cost.',
     },
     {
       kind: 'code',
@@ -258,7 +258,7 @@ def minimum_spanning_tree(graph: dict[int, list[tuple[int, int]]]) -> int:
     },
     {
       kind: 'para',
-      text: 'On a **dense** graph — the "connect all points, every pair has a distance" problems — the heap is not worth it. With `O(V^2)` edges the plain array version is both simpler and faster: keep a `minCost` array, and each round pick the cheapest unvisited node by scanning it.',
+      text: 'On a **dense** graph (the "connect all points, every pair has a distance" problems) the heap is not worth it. With `O(V^2)` edges the plain array version is both simpler and faster: keep a `minCost` array, and each round pick the cheapest unvisited node by scanning it.',
     },
     {
       kind: 'table',
@@ -273,13 +273,13 @@ def minimum_spanning_tree(graph: dict[int, list[tuple[int, int]]]) -> int:
       kind: 'callout',
       tone: 'trap',
       title: 'Where people go wrong',
-      text: 'Adding the accumulated distance, turning Prim into Dijkstra. The spanning tree cares only about the weight of the edge you are adding — if your totals come out too large, that is almost always the cause.',
+      text: 'Adding the accumulated distance, turning Prim into Dijkstra. The spanning tree cares only about the weight of the edge you are adding. If your totals come out too large, that is almost always the cause.',
     },
     {
       kind: 'check',
       question: 'How do you notice the graph is disconnected?',
       answer:
-        'Count the nodes you actually add. If the heap empties before the count reaches `V`, the rest of the graph was unreachable and no spanning tree exists.',
+        'Count the nodes you really add. If the heap empties before the count reaches `V`, the rest of the graph was unreachable and no spanning tree exists.',
     },
   ],
 };
@@ -365,7 +365,7 @@ C-E 7   same component        -> would close a cycle`,
           title: "Prefer Prim",
           points: [
             'The input is an adjacency list, or points in a plane',
-            'The graph is dense — Prim avoids sorting E edges',
+            'The graph is dense: Prim avoids sorting E edges',
             'You want to grow from a particular starting node',
             'Edges are generated lazily rather than listed',
           ],
@@ -379,13 +379,13 @@ C-E 7   same component        -> would close a cycle`,
     },
     {
       kind: 'para',
-      text: 'Two close relatives of the same loop: stop early after `k` takes and you have the cheapest way to reduce the graph to `k` components — the standard clustering trick. And reverse the sort to get the *maximum* spanning tree, which shows up in "widest path" problems.',
+      text: 'Two close relatives of the same loop: stop early after `k` takes and you have the cheapest way to reduce the graph to `k` components. That is the standard clustering method. And reverse the sort to get the *maximum* spanning tree, which shows up in "widest path" problems.',
     },
     {
       kind: 'callout',
       tone: 'trap',
       title: 'Where people go wrong',
-      text: 'Sorting the edges but then testing connectivity with a plain `visited` array. Visited tells you a node has been seen, not which component it is in — two separate fragments both look "visited" and you end up with a forest.',
+      text: 'Sorting the edges but then testing connectivity with a plain `visited` array. Visited tells you a node has been seen, not which component it is in. Two separate fragments both look "visited" and you end up with a forest.',
     },
     {
       kind: 'check',
@@ -399,7 +399,7 @@ C-E 7   same component        -> would close a cycle`,
 const TOPOLOGICAL_SORT: CourseLesson = {
   slug: 'topological-sort',
   title: 'Topological sort',
-  tagline: 'An order that respects every dependency — and a cycle detector for free.',
+  tagline: 'An order that respects every dependency, plus a cycle check at no extra cost.',
   topic: 'graphs',
   minutes: 13,
   practice: ['course-schedule', 'word-ladder'],
@@ -408,7 +408,7 @@ const TOPOLOGICAL_SORT: CourseLesson = {
       kind: 'callout',
       tone: 'note',
       title: 'In plain words',
-      text: 'Given tasks where some must come before others, produce an order that breaks no rule. It exists exactly when the dependency graph has **no cycle** — which is why the same algorithm answers "can this be scheduled at all?".',
+      text: 'Given tasks where some must come before others, produce an order that breaks no rule. It exists only when the dependency graph has **no cycle**, which is why the same algorithm answers "can this be scheduled at all?".',
     },
     {
       kind: 'diagram',
@@ -423,7 +423,7 @@ one valid order: intro, arrays, hashing, sorting, graphs, bsearch`,
     { kind: 'heading', text: "Kahn's algorithm: count what is blocking you" },
     {
       kind: 'para',
-      text: 'For each node count its **in-degree** — how many prerequisites it still has. Everything at zero can start now, so put those in a queue. Taking a node out and finishing it removes one prerequisite from each of its successors; any that drops to zero joins the queue.',
+      text: 'For each node count its **in-degree**: how many prerequisites it still has. Everything at zero can start now, so put those in a queue. Taking a node out and finishing it removes one prerequisite from each of its successors; any that drops to zero joins the queue.',
     },
     {
       kind: 'code',
@@ -488,7 +488,7 @@ def topological_order(n: int, edges: list[tuple[int, int]]) -> list[int]:
     {
       kind: 'callout',
       tone: 'key',
-      text: 'The cycle test is the length check at the end. If fewer than `n` nodes came out, the ones left all still have a prerequisite — and a set of nodes each waiting on another is exactly a cycle.',
+      text: 'The cycle test is the length check at the end. If fewer than `n` nodes came out, the ones left all still have a prerequisite, and a set of nodes each waiting on another is a cycle.',
     },
     { kind: 'heading', text: 'The DFS version' },
     {
@@ -531,9 +531,9 @@ def topological_order(n: int, edges: list[tuple[int, int]]) -> list[int]:
       rows: [
         ['Cycle detection', 'count the output', 'three-colour states'],
         ['Natural output order', 'forwards', 'reversed at the end'],
-        ['Deep graphs', 'safe — no recursion', 'can overflow the call stack'],
+        ['Deep graphs', 'safe, no recursion', 'can overflow the call stack'],
         ['Lexicographically smallest order', 'use a priority queue', 'not straightforward'],
-        ['Level-by-level grouping', 'easy — process the queue in rounds', 'awkward'],
+        ['Level-by-level grouping', 'easy: process the queue in rounds', 'awkward'],
       ],
     },
     {

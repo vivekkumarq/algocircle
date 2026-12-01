@@ -11,7 +11,7 @@ const withMarks = ['21', '70', '85', '92', '?', '?'];
 const full = ['21', '70', '85', '92', 'true', '?'];
 
 export const WALK: Walk = {
-  title: 'Where does a variable actually live?',
+  title: 'Where does a variable live?',
   intro: 'Memory is a long row of numbered boxes. Follow a few lines of code and watch which boxes they fill.',
   stats: ['Boxes in use', 'Last step cost'],
   learn: [

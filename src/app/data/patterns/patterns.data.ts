@@ -29,9 +29,9 @@ export const PATTERNS: Pattern[] = [
     name: 'Two Pointers',
     tagline: 'Two indices moving under a rule that never rewinds.',
     signals: ['sorted input', 'pair or triplet with a target', 'compare from both ends', 'in-place removal or partition'],
-    idea: 'Each move must eliminate candidates permanently. On sorted data, if the sum at the two ends is too small, the left value cannot pair with anything smaller — so it is discarded forever, and one pass suffices.',
+    idea: 'Each move must rule out candidates for good. On sorted data, if the sum at the two ends is too small, the left value cannot pair with anything smaller, so it is dropped for good and one pass is enough.',
     realWorld:
-      'Merging two already-sorted lists — contacts from your phone and your email, or two sorted database index scans in a merge join — walks one pointer down each and always advances the smaller. Neither pointer ever goes back.',
+      'Merging two already sorted lists (contacts from your phone and your email, or two sorted database index scans in a merge join) walks one pointer down each and always advances the smaller. Neither pointer ever goes back.',
     template: `lo, hi = 0, n - 1
 while lo < hi:
     s = a[lo] + a[hi]
@@ -71,7 +71,7 @@ for right in 0 .. n-1:
     signals: ['many range sum queries', 'subarray sums', 'immutable array', 'count subarrays with property'],
     idea: 'Precompute running totals with `prefix[0] = 0`. A range is then the difference of two prefixes. Paired with a hash map it also counts subarrays matching a condition in one pass.',
     realWorld:
-      'Banking apps answer "how much did I spend between two dates" from running daily totals, and image-processing libraries use summed-area tables — prefix sums in 2D — to blur or detect faces with a constant cost per region.',
+      'Banking apps answer "how much did I spend between two dates" from running daily totals, and image-processing libraries use summed-area tables (prefix sums in 2D) to blur or detect faces with a constant cost per region.',
     template: `prefix[0] = 0
 for i in 0 .. n-1: prefix[i+1] = prefix[i] + a[i]
 
@@ -147,7 +147,7 @@ for c in s: count[c - 'a'] += 1
     signals: ['sorted array', 'find first or last occurrence', 'insertion point', 'rotated sorted array'],
     idea: 'The requirement is monotonicity, not sortedness: the answer to "left or right?" must be consistent everywhere. One half-open template finds the boundary between false and true; every variant is a different condition.',
     realWorld:
-      '`git bisect` finds the commit that introduced a bug in about ten tests among a thousand commits, and database B-tree indexes find a row among millions in a handful of steps — both by halving.',
+      '`git bisect` finds the commit that introduced a bug in about ten tests among a thousand commits, and database B-tree indexes find a row among millions in a handful of steps. Both work by halving.',
     template: `lo, hi = 0, n            # hi exclusive
 while lo < hi:
     mid = lo + (hi - lo) // 2
@@ -165,9 +165,9 @@ return lo                    # first index where condition holds`,
     name: 'Binary Search on the Answer',
     tagline: 'Search the answer itself, not the array.',
     signals: ['minimise the maximum', 'maximise the minimum', 'smallest capacity, speed or number of days', 'can it be done within X'],
-    idea: 'When the answer is a number in a known range and feasibility is monotone — if X works then X+1 works — binary search the boundary. The feasibility check is usually a simple greedy scan.',
+    idea: 'When the answer is a number in a known range and feasibility is monotone (if X works then X+1 works), binary search the boundary. The feasibility check is usually a simple greedy scan.',
     realWorld:
-      'Capacity planning — the smallest number of servers, or the lowest video bitrate, that still meets a target — is often found by testing a candidate and halving the range, because "good enough at X" implies "good enough at anything larger".',
+      'Capacity planning (the smallest number of servers, or the lowest video bitrate, that still meets a target) is often found by testing a candidate and halving the range, because "good enough at X" implies "good enough at anything larger".',
     template: `lo, hi = smallest_possible, largest_possible
 while lo < hi:
     mid = lo + (hi - lo) // 2
@@ -175,7 +175,7 @@ while lo < hi:
     else: lo = mid + 1
 return lo`,
     variations: ['Capacity, speed or time as the searched value', 'Floating-point with a fixed iteration count', 'Counting with a staircase walk inside feasible()'],
-    mistakes: ['A feasibility check that is not actually monotone', 'Bounds that exclude the true answer', 'Forgetting that feasible() itself costs O(n)'],
+    mistakes: ['A feasibility check that is not really monotone', 'Bounds that exclude the true answer', 'Forgetting that feasible() itself costs O(n)'],
     complexity: 'O(n log(range))',
     topic: 'binary-search',
     frequency: 'High',
@@ -185,7 +185,7 @@ return lo`,
     name: 'Fast & Slow Pointers',
     tagline: 'Two walkers at different speeds.',
     signals: ['linked list cycle', 'find the middle', 'nth node from the end', 'happy number'],
-    idea: 'Inside a cycle the gap between a one-step and a two-step walker changes by exactly one each round, so it cannot skip zero — they must meet. Resetting one to the head then finds the cycle entry.',
+    idea: 'Inside a cycle the gap between a one-step and a two-step walker changes by one each round, so it cannot skip zero. They must meet. Resetting one to the head then finds the cycle entry.',
     realWorld:
       'Floyd\'s tortoise-and-hare detects loops in any "follow the next pointer" process without extra memory; Pollard\'s rho factorisation uses it to find repeats in a pseudo-random number sequence.',
     template: `slow = fast = head
@@ -205,9 +205,9 @@ return False`,
     name: 'In-place Reversal',
     tagline: 'Flip links or elements without extra memory.',
     signals: ['reverse a list or a section of it', 'reorder in place', 'rotate by k', 'O(1) space required'],
-    idea: 'Three pointers — what came before, where you are, what comes next — move in lockstep, flipping one link per step. On arrays, three reversals achieve a rotation.',
+    idea: 'Three pointers (what came before, where you are, what comes next) move together, flipping one link per step. On arrays, three reversals achieve a rotation.',
     realWorld:
-      'Garbage collectors walk deep object graphs without a stack by reversing pointers on the way down and restoring them on the way up (the Deutsch-Schorr-Waite technique) — in-place reversal applied to live memory.',
+      'Garbage collectors walk deep object graphs without a stack by reversing pointers on the way down and restoring them on the way up (the Deutsch-Schorr-Waite technique). It is in-place reversal used on live memory.',
     template: `previous, current = None, head
 while current:
     ahead = current.next
@@ -246,7 +246,7 @@ for i in 0 .. n-1:
     signals: ['maximum in each window of size K', 'sliding window extremes', 'shortest subarray with sum at least K'],
     idea: 'Keep indices in decreasing order of value. A smaller, older value can never be the maximum again while a larger, newer one is in the window, so it is dropped forever. The front is always the answer.',
     realWorld:
-      'A smartwatch showing your highest heart rate over the last ten minutes, updated every second, needs a sliding-window maximum that costs almost nothing per update — exactly what the monotonic deque provides.',
+      'A smartwatch showing your highest heart rate over the last ten minutes, updated every second, needs a sliding-window maximum that costs almost nothing per update. That is what the monotonic deque gives you.',
     template: `deque = []
 for i in 0 .. n-1:
     while deque and a[deque[-1]] <= a[i]: deque.pop()
@@ -303,7 +303,7 @@ for value in stream:
     name: 'Breadth-First Search',
     tagline: 'Explore in rings of increasing distance.',
     signals: ['shortest path, unweighted', 'fewest steps or moves', 'level by level', 'spreading from several sources'],
-    idea: 'The first time BFS reaches a vertex it has used the fewest possible edges. That is only true when every edge costs the same — with weights, Dijkstra replaces it.',
+    idea: 'The first time BFS reaches a vertex it has used the fewest possible edges. That is only true when every edge costs the same. With weights, use Dijkstra instead.',
     realWorld:
       '"2nd- and 3rd-degree connections" on LinkedIn are BFS distances from you, and a GPS on a grid of equal-cost streets, a game character finding the shortest path on a tile map, and web crawlers all explore breadth-first.',
     template: `queue = [start]; dist[start] = 0
@@ -343,9 +343,9 @@ while queue:
     name: 'Topological Sort',
     tagline: 'Order a DAG so every edge points forward.',
     signals: ['prerequisites', 'build or task order', 'can all be finished', 'dependency resolution'],
-    idea: 'Repeatedly take a vertex with no remaining incoming edges. If fewer than V vertices come out, the leftovers are stuck in a cycle — so the algorithm is also the cycle detector.',
+    idea: 'Repeatedly take a vertex with no remaining incoming edges. If fewer than V vertices come out, the leftovers are stuck in a cycle, so the algorithm is also the cycle detector.',
     realWorld:
-      'Package managers install dependencies before the packages that need them, build tools like Make compile files in dependency order, and spreadsheets recalculate cells in topological order — reporting a "circular reference" when there is none.',
+      'Package managers install dependencies before the packages that need them, build tools like Make compile files in dependency order, and spreadsheets recalculate cells in topological order, reporting a "circular reference" when no such order exists.',
     template: `queue = [v for v in vertices if indegree[v] == 0]
 while queue:
     node = queue.popleft(); order.append(node)
@@ -381,7 +381,7 @@ def union(a, b):
     parent[rb] = ra; size[ra] += size[rb]
     return True`,
     variations: ['Counting components as you merge', 'Kruskal for minimum spanning trees', 'Union by rank instead of size', 'Detecting the edge that creates a cycle'],
-    mistakes: ['Skipping path compression and degrading to a linked list', 'Assuming it can split groups — it cannot'],
+    mistakes: ['Skipping path compression and degrading to a linked list', 'Assuming it can split groups. It cannot'],
     complexity: 'Near O(1) amortised per operation',
     topic: 'graphs',
     frequency: 'Medium',
@@ -393,7 +393,7 @@ def union(a, b):
     signals: ['all combinations or permutations', 'generate every valid arrangement', 'N-Queens, Sudoku, word search', 'small n with an exponential answer'],
     idea: 'Recursion over partial solutions. Making a choice, recursing, then undoing it keeps one mutable state for the whole search. Pruning is what decides whether it finishes.',
     realWorld:
-      'Sudoku solvers, timetable and exam schedulers, and puzzle generators try a choice, go deeper, and undo it the moment a constraint breaks — the pruning is what makes them finish.',
+      'Sudoku solvers, timetable and exam schedulers, and puzzle generators try a choice, go deeper, and undo it as soon as a rule breaks. The pruning is what lets them finish.',
     template: `def backtrack(state):
     if complete(state): record(copy(state)); return
     for choice in candidates(state):
@@ -414,7 +414,7 @@ def union(a, b):
     signals: ['count the number of ways', 'minimum or maximum over choices', 'the same subproblem recurs', 'take it or skip it'],
     idea: 'Name the state, write the transition, fix the order. Memoisation caches the recursion; tabulation replays it in dependency order without the call stack. Most failures are a state that carries too little information.',
     realWorld:
-      'Spell-check suggestions rank words by edit distance, `git diff` is built on the longest common subsequence of two files\' lines, and DNA aligners score matches between genetic sequences — all tables of sub-answers reused many times.',
+      'Spell-check suggestions rank words by edit distance, `git diff` is built on the longest common subsequence of two files\' lines, and DNA aligners score matches between genetic sequences. All of them are tables of sub-answers reused many times.',
     template: `def solve(i, cap):
     if i == n or cap == 0: return 0
     if (i, cap) in memo: return memo[(i, cap)]
@@ -431,9 +431,9 @@ def union(a, b):
   {
     slug: 'greedy',
     name: 'Greedy',
-    tagline: 'Take the locally best choice — and prove it is safe.',
+    tagline: 'Take the locally best choice, and prove it is safe.',
     signals: ['maximum number of non-overlapping things', 'minimum removals', 'fractions or divisible items allowed', 'schedule or assign'],
-    idea: 'Greedy needs the greedy choice property: some optimal solution contains the choice you are making. The exchange argument proves it — swap your choice into any optimal solution and show it is no worse.',
+    idea: 'Greedy needs the greedy choice property: some optimal solution contains the choice you are making. The exchange argument proves it: swap your choice into any optimal solution and show it is no worse.',
     realWorld:
       'Huffman coding in ZIP, JPEG and MP3 repeatedly merges the two rarest symbols and is provably optimal; a cashier giving change takes the largest coin that fits. Both work only because the problem has the greedy-choice property.',
     template: `items.sort(key=the_right_key)

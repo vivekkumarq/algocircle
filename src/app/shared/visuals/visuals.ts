@@ -168,7 +168,7 @@ export class VizBinarySearch {
         frames.push({ lo, hi, mid, found: false, note: `a[${mid}] = ${value}, larger than ${this.target}. Everything to the right can be discarded.` });
         hi = mid - 1;
       }
-      frames.push({ lo, hi, mid: -1, found: false, note: `Search space is now indices ${lo} to ${hi} — ${hi - lo + 1} values left.` });
+      frames.push({ lo, hi, mid: -1, found: false, note: `Search space is now indices ${lo} to ${hi}: ${hi - lo + 1} values left.` });
     }
 
     return frames;
@@ -322,8 +322,8 @@ export class VizTwoPointers {
   template: `
     <figure class="viz">
       <svg viewBox="0 0 320 150" role="img" aria-label="A stack returns the newest item, a queue the oldest">
-        <text x="80" y="14" class="viz-caption">STACK — last in, first out</text>
-        <text x="240" y="14" class="viz-caption">QUEUE — first in, first out</text>
+        <text x="80" y="14" class="viz-caption">STACK: last in, first out</text>
+        <text x="240" y="14" class="viz-caption">QUEUE: first in, first out</text>
 
         @for (item of stack(); track item.id) {
           <g>
@@ -458,7 +458,7 @@ export class VizLinkedReverse {
     { current: 1, note: 'Save the next node, point 1 backwards at null, advance.' },
     { current: 2, note: 'Point 2 back at 1.' },
     { current: 3, note: 'Point 3 back at 2.' },
-    { current: 4, note: 'Point 4 back at 3. current is null, so previous — node 4 — is the new head.' },
+    { current: 4, note: 'Point 4 back at 3. current is null, so previous (node 4) is the new head.' },
   ];
 
   protected readonly player = createStepPlayer(() => this.frames.length);
@@ -753,8 +753,8 @@ export class VizGraphTraversal {
           edge: this.edgeKey(node, next),
           note:
             mode === 'bfs'
-              ? `${label(next)} has not been reached yet — add it to the back of the queue.`
-              : `${label(next)} has not been reached yet — push it onto the stack.`,
+              ? `${label(next)} has not been reached yet. Add it to the back of the queue.`
+              : `${label(next)} has not been reached yet. Push it onto the stack.`,
         });
       }
     }
@@ -850,7 +850,7 @@ export class VizHeap {
   private build(): { values: number[]; moving: number; compare: number; note: string }[] {
     const values = [4, 9, 7, 15, 12, 11, 2];
     const frames = [
-      { values: [...values], moving: 6, compare: -1, note: 'Insert 2 at the end — the only place that keeps the tree complete.' },
+      { values: [...values], moving: 6, compare: -1, note: 'Insert 2 at the end, the only place that keeps the tree complete.' },
     ];
 
     let i = values.length - 1;
@@ -864,13 +864,13 @@ export class VizHeap {
         values: [...values],
         moving: i,
         compare: parent,
-        note: `${values[i]} is smaller than its parent ${values[parent]} — swap them.`,
+        note: `${values[i]} is smaller than its parent ${values[parent]}, so swap them.`,
       });
 
       [values[parent], values[i]] = [values[i], values[parent]];
       i = parent;
 
-      frames.push({ values: [...values], moving: i, compare: -1, note: `2 moves up one level. Only this path changed — everything else is untouched.` });
+      frames.push({ values: [...values], moving: i, compare: -1, note: `2 moves up one level. Only this path changed. Everything else stays as it was.` });
     }
 
     frames.push({ values: [...values], moving: i, compare: -1, note: `Heap property restored in ${swaps} swaps: at most the height of the tree.` });
@@ -934,7 +934,7 @@ export class VizHashBuckets {
     upTo: index,
     note:
       index === 2
-        ? `"owl" hashes to bucket 2, which already holds "cat". That is a collision — the bucket keeps a short chain.`
+        ? `"owl" hashes to bucket 2, which already holds "cat". That is a collision: the bucket keeps a short chain.`
         : `"${insert.key}" hashes to bucket ${insert.bucket}. Finding it later takes one step, not a scan.`,
   }));
 
@@ -1054,8 +1054,8 @@ export class VizSortingBars {
           </g>
         }
         <!-- Two lines: as one, the sentence was wider than the drawing. -->
-        <text x="160" y="154" class="viz-caption">highlighted calls are recomputed —</text>
-        <text x="160" y="168" class="viz-caption">caching them collapses the tree to a line</text>
+        <text x="160" y="154" class="viz-caption">highlighted calls are recomputed;</text>
+        <text x="160" y="168" class="viz-caption">caching them shrinks the tree to a line</text>
       </svg>
     </figure>
   `,
@@ -1149,7 +1149,7 @@ export class VizSlidingWindow {
       const length = right - left + 1;
       if (length > best) {
         best = length;
-        frames.push({ left, right, note: `Window is valid again and ${length} long — a new best.` });
+        frames.push({ left, right, note: `Window is valid again and ${length} long: a new best.` });
       }
     }
 

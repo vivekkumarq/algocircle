@@ -128,7 +128,7 @@ export const ALGORITHMS: AlgorithmEntry[] = [
     how: 'Scans the unsorted remainder for the smallest value and swaps it into place.',
     time: 'O(n²)',
     space: 'O(1)',
-    useWhen: 'Writes are expensive — it makes the fewest of any comparison sort.',
+    useWhen: 'Writes are expensive. It makes the fewest writes of any comparison sort.',
     topic: 'sorting',
   },
   {
@@ -168,7 +168,7 @@ export const ALGORITHMS: AlgorithmEntry[] = [
     how: 'Counts how many times each value appears, then writes them back in order.',
     time: 'O(n + k)',
     space: 'O(k)',
-    useWhen: 'The value range k is small and known — ages, letters, scores.',
+    useWhen: 'The value range k is small and known: ages, letters, scores.',
     topic: 'sorting',
   },
   {
@@ -198,7 +198,7 @@ export const ALGORITHMS: AlgorithmEntry[] = [
     how: 'Three pointers partition into "before", "unknown" and "after" regions.',
     time: 'O(n)',
     space: 'O(1)',
-    useWhen: 'Only three categories exist — zeroes/ones/twos, or partition around a pivot.',
+    useWhen: 'Only three categories exist: zeroes/ones/twos, or partition around a pivot.',
     topic: 'two-pointers',
   },
 
@@ -592,7 +592,7 @@ export const ALGORITHMS: AlgorithmEntry[] = [
     how: 'Repeatedly takes a vertex with no remaining incoming edges.',
     time: 'O(V + E)',
     space: 'O(V)',
-    useWhen: 'Course prerequisites, build order, task scheduling — and cycle detection.',
+    useWhen: 'Course prerequisites, build order, task scheduling, and cycle detection.',
     topic: 'graphs',
   },
   {
@@ -806,7 +806,7 @@ export const ALGORITHMS: AlgorithmEntry[] = [
     how: 'Uses an integer as the set of chosen elements and indexes the table by it.',
     time: 'O(2ⁿ × n)',
     space: 'O(2ⁿ)',
-    useWhen: 'n is around 20 or less — assignment, travelling salesman.',
+    useWhen: 'n is around 20 or less: assignment, travelling salesman.',
     topic: 'dynamic-programming',
   },
   {
@@ -823,7 +823,7 @@ export const ALGORITHMS: AlgorithmEntry[] = [
     name: 'Backtracking',
     category: 'Dynamic Programming',
     what: 'Enumerates every valid arrangement.',
-    how: 'Chooses, recurses, then undoes the choice — pruning branches that cannot work.',
+    how: 'Chooses, recurses, then undoes the choice, pruning branches that cannot work.',
     time: 'Exponential, far less after pruning',
     space: 'O(depth)',
     useWhen: 'Subsets, permutations, N-Queens, Sudoku, word search.',
