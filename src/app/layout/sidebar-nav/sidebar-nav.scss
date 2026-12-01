@@ -19,8 +19,10 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  gap: var(--space-2);
   margin: 0 0 var(--space-2);
-  font-size: 0.74rem;
+  white-space: nowrap;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
