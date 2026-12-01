@@ -660,6 +660,14 @@
 
 /* ---------- Typeface choice ---------- */
 
+/* The one web font: Manrope, bundled with the site (no third-party request) and
+   only downloaded once someone picks it. */
+[data-font='modern'] {
+  --font-body: 'Manrope Variable', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --line-height: 1.7;
+}
+
 [data-font='serif'] {
   --font-body: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, Cambria, 'Times New Roman',
     serif;
