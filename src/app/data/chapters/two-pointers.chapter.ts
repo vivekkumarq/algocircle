@@ -11,7 +11,7 @@ export const TWO_POINTERS: Chapter = {
   definition: {
     heading: 'What the two-pointer technique is',
     text:
-      '**Two pointers** is a scan that keeps two indices into the same sequence and moves each one forward at most once, so a search that looks like it needs every pair finishes in a single pass. It works only when moving a pointer changes the quantity you are testing in a predictable direction — usually created by sorting the data first.',
+      '**Two pointers** is a scan that keeps two indices into the same sequence and moves each one forward at most once, so a search that looks like it needs every pair finishes in a single pass. It works only when moving a pointer changes the quantity you are testing in a predictable direction, which you usually get by sorting the data first.',
   },
   summary:
     'Two positions moving through the data that never go backwards. A simple way to replace a loop inside a loop with one pass, and the idea that sliding windows grow out of.',
@@ -65,7 +65,7 @@ export const TWO_POINTERS: Chapter = {
           kind: 'callout',
           tone: 'real',
           text:
-            'Merging two sorted lists — your contacts from phone and email, say, each already alphabetical — is two pointers: take the smaller front item, advance that list, never look back. Every "merge" step in databases and sorting libraries is built on the same one-way movement.',
+            'Merging two sorted lists (say your contacts from phone and email, each already alphabetical) is two pointers: take the smaller front item, advance that list, never look back. Every "merge" step in databases and sorting libraries is built on the same one-way movement.',
         },
       ],
     },
@@ -92,7 +92,7 @@ export const TWO_POINTERS: Chapter = {
           cases: [
             {
               when: 'sum == target',
-              then: 'Found — return `(lo, hi)`',
+              then: 'Found: return `(lo, hi)`',
             },
             {
               when: 'sum < target',
@@ -103,7 +103,7 @@ export const TWO_POINTERS: Chapter = {
               then: 'Need smaller: `hi--`',
             },
           ],
-          exit: 'Pointers met — no pair exists',
+          exit: 'Pointers met: no pair exists',
         },
         {
           kind: 'code',
@@ -136,7 +136,7 @@ while lo < hi:
           kind: 'callout',
           tone: 'why',
           title: 'Why moving a pointer is safe',
-          text: 'If `a[lo] + a[hi] < target`, then `a[lo]` paired with anything at or below `hi` is also too small — because everything below `hi` is smaller still. So `a[lo]` cannot be part of any solution and can be discarded forever. That argument, not the code, is what an interviewer wants to hear.',
+          text: 'If `a[lo] + a[hi] < target`, then `a[lo]` paired with anything at or below `hi` is also too small, because everything below `hi` is even smaller. So `a[lo]` cannot be part of any solution and can be dropped for good. An interviewer wants to hear that reason, not just the code.',
         },
         {
           kind: 'diagram',
@@ -253,14 +253,14 @@ for i in range(len(a) - 2):
         {
           kind: 'callout',
           tone: 'trap',
-          title: 'Duplicates are the whole difficulty',
-          text: 'The two-pointer part is easy; producing each distinct triplet exactly once is where solutions break. Skip repeated values at the anchor **and** after recording a hit, and only after the hit — skipping before it drops valid triplets.',
+          title: 'Duplicates are the hard part',
+          text: 'The two-pointer part is easy. Producing each distinct triplet only once is where solutions break. Skip repeated values at the anchor **and** after recording a hit, and only after the hit. Skipping before it loses valid triplets.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'Picking three items that together hit a delivery-fee threshold, or three weights that balance a load, is the same fix-one-then-two-point search. Recommendation "bundle" features face exactly this shape, usually with a price-sorted list.',
+            'Picking three items that together hit a delivery-fee threshold, or three weights that balance a load, is the same fix-one-then-two-point search. Recommendation "bundle" features have the same shape, usually with a price-sorted list.',
         },
       ],
     },
@@ -407,13 +407,13 @@ while mid <= high:
           kind: 'callout',
           tone: 'trap',
           title: 'Why `mid` does not advance on a 2',
-          text: 'The value swapped in from the right has not been examined yet. Advancing past it skips an element and produces a wrong order — this is the single most common bug in this algorithm.',
+          text: 'The value swapped in from the right has not been examined yet. Advancing past it skips an element and produces a wrong order. This is the most common bug in this algorithm.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'Quicksort — used for primitive arrays in Java\'s `Arrays.sort` and in C++\'s `std::sort` — rests on partitioning. The three-way version shown here is what stops it slowing to a crawl on data full of duplicates, like a column of order statuses with only three possible values.',
+            'Quicksort, used for primitive arrays in Java\'s `Arrays.sort` and in C++\'s `std::sort`, is built on partitioning. The three-way version shown here stops it from slowing right down on data full of duplicates, like a column of order statuses with only three possible values.',
         },
       ],
     },
@@ -423,7 +423,7 @@ while mid <= high:
       blocks: [
         {
           kind: 'para',
-          text: 'Two pointers over two arrays instead of one. This is the merge step of merge sort, and it appears on its own constantly.',
+          text: 'Two pointers over two arrays instead of one. This is the merge step of merge sort, and it comes up on its own all the time.',
         },
         {
           kind: 'visual',
@@ -552,11 +552,11 @@ return False`,
           kind: 'callout',
           tone: 'why',
           title: 'Why they must meet',
-          text: 'Inside a cycle the gap between them changes by exactly one each step, so it cannot jump over zero. If a cycle exists, the gap eventually becomes zero and they land on the same node.',
+          text: 'Inside a cycle the gap between them changes by one each step, so it cannot jump over zero. If a cycle exists, the gap eventually becomes zero and they land on the same node.',
         },
         {
           kind: 'para',
-          text: 'To find where the cycle starts, reset one pointer to the head after they meet and advance both one step at a time; they meet again at the entry point. The proof is a short piece of arithmetic on the distances, and it is worth deriving once so it stops looking like magic.',
+          text: 'To find where the cycle starts, reset one pointer to the head after they meet and advance both one step at a time; they meet again at the entry point. The proof is a short piece of arithmetic on the distances, and it is worth working through once so the result makes sense.',
         },
         {
           kind: 'table',
@@ -573,7 +573,7 @@ return False`,
           kind: 'callout',
           tone: 'real',
           text:
-            'Garbage collectors, dependency resolvers and web crawlers all have to notice when following links brings them back to somewhere they have already been. When memory is tight, the fast-and-slow trick detects that loop without storing every visited node.',
+            'Garbage collectors, dependency resolvers and web crawlers all have to notice when following links brings them back to somewhere they have already been. When memory is tight, the fast-and-slow method finds that loop without storing every visited node.',
         },
       ],
     },
@@ -601,12 +601,12 @@ return False`,
           kind: 'callout',
           tone: 'trap',
           title: 'When it does not apply',
-          text: 'Two pointers need a monotonic relation. With negative numbers and a product target, or when sorting destroys required index order, the elimination argument fails — and a hash map or a different structure is the right answer.',
+          text: 'Two pointers need a monotonic relation. With negative numbers and a product target, or when sorting destroys required index order, the elimination argument fails, and a hash map or a different structure is the right answer.',
         },
         {
           kind: 'para',
           text:
-            'The condition that actually has to hold is monotonicity: moving a pointer must change what you are measuring in a predictable direction, so that discarding one end can never throw away the answer. When the input is not sorted and nothing else is monotone, the technique does not apply — and sorting first, at `O(n log n)`, is often what makes it apply.',
+            'The condition that has to hold is monotonicity: moving a pointer must change what you are measuring in a predictable direction, so that discarding one end can never throw away the answer. When the input is not sorted and nothing else is monotone, the technique does not apply. Sorting first, at `O(n log n)`, is often what makes it work.',
         },
         {
           kind: 'check',
@@ -620,15 +620,15 @@ return False`,
           questions: [
             {
               ask: 'Is it a linked list (or “next index” chain) and you need a cycle, the middle, or the k-th from the end?',
-              yes: '**Fast and slow pointers** — one moves 1 step, the other 2.',
+              yes: '**Fast and slow pointers**: one moves 1 step, the other 2.',
             },
             {
               ask: 'Are you combining or comparing two sorted sequences?',
-              yes: '**One pointer per sequence** — advance the one with the smaller value.',
+              yes: '**One pointer per sequence**: advance the one with the smaller value.',
             },
             {
               ask: 'Is it sorted (or can you sort it), and you want a pair or triplet hitting a target?',
-              yes: '**Opposite ends** — `lo` from the left, `hi` from the right.',
+              yes: '**Opposite ends**: `lo` from the left, `hi` from the right.',
             },
             {
               ask: 'Must you filter, dedupe or compact it in place?',
@@ -636,11 +636,11 @@ return False`,
             },
             {
               ask: 'Must you split values into 2 or 3 groups in place?',
-              yes: '**Partition** — the Dutch national flag with `lo`, `mid`, `hi`.',
+              yes: '**Partition**: the Dutch national flag with `lo`, `mid`, `hi`.',
             },
             {
               ask: 'Do you want the best contiguous range meeting a condition?',
-              yes: '**Sliding window** — two same-direction pointers bounding a range (next topic).',
+              yes: '**Sliding window**: two pointers moving the same way, marking a range (next topic).',
             },
           ],
           otherwise: 'Not a two-pointer problem. For an unsorted pair search use a **hash map**; otherwise re-read the constraints.',
@@ -649,11 +649,11 @@ return False`,
     },
   ],
   keyTakeaways: [
-    'Each pointer move must eliminate candidates permanently — that argument is the technique.',
+    'Each pointer move must rule out candidates for good. That reasoning is the technique.',
     'Opposite ends need sorted data or symmetry; same direction needs a keep-condition.',
     'Triplets are an outer loop plus two pointers; duplicate handling is the hard part.',
     'The write pointer never passes the read pointer, which is why in-place work is safe.',
-    "Dutch national flag sorts three values in one pass — don't advance `mid` on a swap from the right.",
+    "Dutch national flag sorts three values in one pass. Don\'t advance `mid` on a swap from the right.",
     'Fast and slow pointers find cycles, middles and nth-from-end without knowing the length.',
     'Sorted input, pair or triplet targets, and `O(1)` space requirements are the signals.',
   ],

@@ -32,7 +32,7 @@ export const HASHING: Chapter = {
           kind: 'callout',
           tone: 'note',
           title: 'In plain words',
-          text: 'Instead of searching for something, you calculate where it must be and look straight there. That one change is what turns a huge number of slow solutions into fast ones.',
+          text: 'Instead of searching for something, you calculate where it must be and look straight there. That one change makes a lot of slow solutions fast.',
         },
         {
           kind: 'para',
@@ -76,7 +76,7 @@ buckets:
             },
             {
               title: 'Resize when it fills up',
-              text: 'When the load factor gets too high, allocate more buckets and rehash. This is amortised, exactly like a doubling array.',
+              text: 'When the load factor gets too high, allocate more buckets and rehash. The cost is amortised, the same as with an array that doubles in size.',
             },
           ],
         },
@@ -89,7 +89,7 @@ buckets:
         {
           kind: 'para',
           text:
-            'Hash tables are advertised as `O(1)`, and that is true on average but not always. Understanding where the average comes from is what stops you being surprised by the one problem where it does not hold.',
+            'Hash tables are advertised as `O(1)`, and that is true on average but not always. If you know where the average comes from, you will not be caught out by the problem where it does not hold.',
         },
         {
           kind: 'table',
@@ -104,13 +104,13 @@ buckets:
         {
           kind: 'para',
           text:
-            'A lookup does three things: compute the hash, jump to that bucket, and compare against whatever is already there. The first two are genuinely constant. The third is only constant if buckets stay short, which holds when the hash spreads keys evenly and the table grows as it fills. Break either assumption — a poor hash, or adversarial keys chosen to collide — and every key lands in one bucket, turning the lookup back into a linear scan.',
+            'A lookup does three things: compute the hash, jump to that bucket, and compare against whatever is already there. The first two always take constant time. The third is only constant if buckets stay short, which holds when the hash spreads keys evenly and the table grows as it fills. Break either one (a poor hash, or keys picked on purpose to collide) and every key lands in one bucket, turning the lookup back into a linear scan.',
         },
         {
           kind: 'callout',
           tone: 'trap',
           title: 'Say "average" out loud',
-          text: 'Claiming a hash map is `O(1)` without qualification is the answer interviewers push back on. It is `O(1)` **on average**, assuming a decent hash function; adversarial or badly distributed keys degrade it to linear.',
+          text: 'If you say a hash map is `O(1)` and stop there, expect the interviewer to push back. It is `O(1)` **on average**, assuming a decent hash function; adversarial or badly distributed keys degrade it to linear.',
         },
         {
           kind: 'compare',
@@ -119,7 +119,7 @@ buckets:
               title: 'Hash map',
               points: [
                 'Average `O(1)` lookup.',
-                'No ordering — iteration order is arbitrary.',
+                'No ordering: keys come back in no particular order.',
                 'Needs extra memory beyond the entries.',
                 'Cannot answer "next larger key".',
               ],
@@ -138,18 +138,18 @@ buckets:
         {
           kind: 'callout',
           tone: 'note',
-          text: 'If the value range is small and dense — letters, digits, ages, numbers up to a million — an array indexed by the value is faster and simpler than any hash map.',
+          text: 'If the values are small and packed close together (letters, digits, ages, numbers up to a million), an array indexed by the value is faster and simpler than any hash map.',
         },
         {
           kind: 'para',
           text:
-            'Two costs are easy to forget because they do not show up in the complexity. Hashing a long string reads the whole string, so the constant is proportional to key length rather than truly fixed. And a table that grows has to rehash everything into a bigger array — amortised away over many inserts, but a single insert can be slow, which matters if you care about latency rather than throughput.',
+            'Two costs are easy to forget because they do not show up in the complexity. Hashing a long string reads the whole string, so the constant is proportional to key length rather than fixed. And a table that grows has to move everything into a bigger array. Spread over many inserts that cost is small, but one unlucky insert can be slow, which matters if you care how long each single request takes.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'Hash flooding is a real attack, not a thought experiment. In 2011 researchers showed that a single web request carrying thousands of form fields crafted to share one hash bucket could tie up a server\'s CPU for minutes. Python, Ruby, Java and others responded by randomising or hardening their string hashes — the fix is aimed squarely at the "buckets stay short" assumption.',
+            'Hash flooding is a real attack. In 2011 researchers showed that a single web request carrying thousands of form fields crafted to share one hash bucket could tie up a server\'s CPU for minutes. Python, Ruby, Java and others fixed it by randomising or hardening their string hashes, which protects the "buckets stay short" assumption.',
         },
       ],
     },
@@ -159,7 +159,7 @@ buckets:
       blocks: [
         {
           kind: 'para',
-          text: 'This is the single most common use of hashing in interviews. Whenever you are searching for a **pair** that satisfies a relation, ask what the second element must be, and look that up instead of scanning for it.',
+          text: 'This is the most common use of hashing in interviews. Whenever you are searching for a **pair** that satisfies a relation, ask what the second element must be, and look that up instead of scanning for it.',
         },
         {
           kind: 'loop',
@@ -178,7 +178,7 @@ buckets:
             },
           ],
           exit: 'No pair adds up to the target',
-          caption: 'Each value asks “has my partner already gone past?” — one pass, `O(n)` time, `O(n)` space, no sorting needed.',
+          caption: 'Each value asks “has my partner already gone past?”. One pass, `O(n)` time, `O(n)` space, no sorting needed.',
         },
         {
           kind: 'figure',
@@ -190,7 +190,7 @@ buckets:
     <path class="dg-head" d="M0 0 L10 5 L0 10 z" />
   </marker>
 </defs>
-<text x="0" y="18" class="dg-s" text-anchor="start">Do not search for the partner — compute it, then look it up</text>
+<text x="0" y="18" class="dg-s" text-anchor="start">Do not search for the partner. Compute it, then look it up</text>
 <rect x="40" y="34" width="66" height="42" rx="4" class="dg-box" />
 <text x="73" y="59.5" class="dg-t" text-anchor="middle">2</text>
 <text x="73" y="90" class="dg-s" text-anchor="middle">0</text>
@@ -240,11 +240,11 @@ for i, value in enumerate(a):
           kind: 'callout',
           tone: 'why',
           title: 'Why the order of the two lines matters',
-          text: 'Checking before inserting guarantees the two indices are different. Inserting first lets a single element pair with itself when `target == 2 * a[i]`, which is a silent wrong answer rather than a crash.',
+          text: 'Checking before inserting guarantees the two indices are different. Inserting first lets a single element pair with itself when `target == 2 * a[i]`, and you get a wrong answer with no error.',
         },
         {
           kind: 'para',
-          text: 'The same shape appears constantly: "does a value with this property exist", "have I seen this before", "is there a duplicate within distance k". Turn the search into a lookup.',
+          text: 'The same shape comes up all the time: "does a value with this property exist", "have I seen this before", "is there a duplicate within distance k". Turn the search into a lookup.',
         },
         {
           kind: 'callout',
@@ -325,7 +325,7 @@ for value in a:
           kind: 'callout',
           tone: 'real',
           text:
-            'Your phone\'s photo app groups pictures into albums by date and place; an email client threads messages by a normalised subject line. In each case the design work is choosing the key — the day, the city, the subject with "Re:" stripped — so that things which belong together hash to the same bucket.',
+            'Your phone\'s photo app groups pictures into albums by date and place; an email client threads messages by a normalised subject line. In each case the real work is choosing the key (the day, the city, the subject with "Re:" removed) so that things which belong together hash to the same bucket.',
         },
       ],
     },
@@ -335,7 +335,7 @@ for value in a:
       blocks: [
         {
           kind: 'para',
-          text: 'Combining a running aggregate with a hash map is what makes many subarray problems linear. The pattern: as you scan, store every prefix value you have seen, and ask whether the prefix you need has occurred.',
+          text: 'A running total plus a hash map makes many subarray problems linear. The pattern: as you scan, store every prefix value you have seen, and ask whether the prefix you need has occurred.',
         },
         {
           kind: 'code',
@@ -397,27 +397,27 @@ for value in a:
       blocks: [
         {
           kind: 'para',
-          text: 'A hash map finds a key by hashing it and then testing equality. If those two are not consistent, lookups fail silently — the entry is in the table and you cannot find it.',
+          text: 'A hash map finds a key by hashing it and then testing equality. If those two are not consistent, lookups fail with no error: the entry is in the table but you cannot find it.',
         },
         {
           kind: 'list',
           items: [
             '**Equal objects must have equal hash codes.** The reverse is not required.',
             'Override `equals` and `hashCode` together in Java, `__eq__` and `__hash__` in Python, and supply a hash functor in C++.',
-            'Keys must be **immutable while in the map**. Mutating a key changes its bucket and orphans the entry.',
+            'Keys must be **immutable while in the map**. Changing a key moves it to another bucket, and the old entry can no longer be found.',
             'For a small composite key, a string like `row + "," + col` is fine; for hot loops, encode it as `row * cols + col`.',
           ],
         },
         {
           kind: 'callout',
           tone: 'trap',
-          text: 'In Java, arrays do not override `equals`, so `map.put(new int[]{1,2}, x)` can never be found again — two arrays with identical contents are different keys. Use a list, a string, or an encoded integer instead.',
+          text: 'In Java, arrays do not override `equals`, so `map.put(new int[]{1,2}, x)` can never be found again: two arrays with the same contents are different keys. Use a list, a string, or an encoded integer instead.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'Caching the result of an expensive price calculation by a `(productId, region, currency)` key only works if two equal keys hash equally. Forget to define equality on that key object and every request is a cache miss — the cache quietly fills with duplicates and the service is exactly as slow as with no cache at all.',
+            'Caching the result of an expensive price calculation by a `(productId, region, currency)` key only works if two equal keys hash equally. Forget to define equality on that key object and every request misses the cache. The cache fills up with duplicates and the service is just as slow as with no cache.',
         },
       ],
     },
@@ -428,28 +428,28 @@ for value in a:
         {
           kind: 'para',
           text:
-            'A hash map is the right answer often enough that reaching for it becomes a reflex, and that reflex is worth interrupting. A hash destroys order: it can tell you whether a key is present, but never what is nearest, what comes next, or what falls in a range. Any question phrased in those terms wants a sorted structure or a tree instead.',
+            'A hash map is right so often that you start reaching for it without thinking. Stop and check first. A hash throws away order: it can tell you whether a key is present, but never what is nearest, what comes next, or what falls in a range. Any question phrased in those terms wants a sorted structure or a tree instead.',
         },
         {
           kind: 'list',
           items: [
-            'You need **sorted order** or range queries — use a tree map or sort.',
-            'You need the **smallest or largest** repeatedly — use a heap.',
-            'The keys are small dense integers — use an array.',
-            'You need prefix lookups over strings — use a trie.',
-            'Memory is tight — a hash map carries real per-entry overhead.',
-            'The problem demands a guaranteed worst case — hashing gives you an average.',
+            'You need **sorted order** or range queries. Use a tree map or sort.',
+            'You need the **smallest or largest** again and again. Use a heap.',
+            'The keys are small integers packed close together. Use an array.',
+            'You need prefix lookups over strings. Use a trie.',
+            'Memory is tight. A hash map uses extra memory for every entry.',
+            'The problem demands a guaranteed worst case. Hashing only gives you an average.',
           ],
         },
         {
           kind: 'callout',
           tone: 'key',
-          text: 'The instinct worth building: when you catch yourself writing a nested loop to find something, stop and ask what key would let you look it up instead. That question turns `O(n^2)` into `O(n)` more often than any other in this course.',
+          text: 'A good habit: when you catch yourself writing a nested loop to find something, stop and ask what key would let you look it up instead. That question turns `O(n^2)` into `O(n)` more often than any other in this course.',
         },
         {
           kind: 'para',
           text:
-            'The other case is when a plain array would do. If the keys are small integers or letters from a fixed alphabet, an array indexed directly by the key is faster, uses less memory and never collides — the subtraction `c - a` is a perfect hash function that costs nothing.',
+            'The other case is when a plain array would do. If the keys are small integers or letters from a fixed alphabet, an array indexed directly by the key is faster, uses less memory and never collides. The subtraction `c - a` works as a perfect hash that costs nothing.',
         },
         {
           kind: 'decide',
@@ -462,7 +462,7 @@ for value in a:
             },
             {
               ask: 'Are the keys small integers in a known range?',
-              yes: 'A plain **array** indexed by key — faster and simpler.',
+              yes: 'A plain **array** indexed by key. Faster and simpler.',
             },
             {
               ask: 'Do you need lookups by prefix of a string?',
@@ -473,16 +473,16 @@ for value in a:
               yes: 'A **Bloom filter**.',
             },
           ],
-          otherwise: '**Hash map / hash set** — `O(1)` average insert, lookup and delete.',
+          otherwise: '**Hash map / hash set**: `O(1)` average insert, lookup and delete.',
         },
       ],
     },
   ],
   keyTakeaways: [
     'A hash table computes where a key belongs instead of searching for it.',
-    'Lookup is `O(1)` on average and `O(n)` in the worst case — say which you mean.',
+    'Lookup is `O(1)` on average and `O(n)` in the worst case. Say which one you mean.',
     'Complement lookup replaces the search for a pair with a single map query.',
-    'Frequency maps unlock majority, uniqueness, top-K and window problems.',
+    'Frequency maps solve majority, uniqueness, top-K and window problems.',
     'Grouping is about finding a canonical key that equivalent items share.',
     'Running aggregate plus a hash map is the standard linear subarray technique.',
     'Custom keys need consistent equality and hashing, and must not mutate while stored.',

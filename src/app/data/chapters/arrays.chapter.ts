@@ -11,7 +11,7 @@ export const ARRAYS: Chapter = {
   definition: {
     heading: 'What an array is',
     text:
-      'An **array** is a fixed-size row of equally sized slots laid next to each other in memory, numbered from zero. Because the slots are equal and adjacent, the machine computes the address of any element with one multiplication — so reading `a[i]` costs the same whether `i` is 0 or a million. That single property is what every array technique in this topic trades on.',
+      'An **array** is a fixed-size row of equally sized slots laid next to each other in memory, numbered from zero. Because the slots are equal and adjacent, the machine computes the address of any element with one multiplication. So reading `a[i]` costs the same whether `i` is 0 or a million. Every array technique in this topic depends on that one fact.',
   },
   summary:
     'The structure most others are built on. Reading by index, working in place, and simple tricks like prefix sums that turn a loop inside a loop into one pass.',
@@ -26,7 +26,7 @@ export const ARRAYS: Chapter = {
   sections: [
     {
       id: 'what-an-array-is',
-      title: 'What an array buys you, and what it costs',
+      title: 'What an array gives you, and what it costs',
       blocks: [
         {
           kind: 'callout',
@@ -36,7 +36,7 @@ export const ARRAYS: Chapter = {
         },
         {
           kind: 'para',
-          text: 'An array is a contiguous block of equally sized slots. Because the slots are equal and adjacent, the machine can compute the address of any element with one multiplication — which is why `a[i]` costs the same whether `i` is 0 or 999,999.',
+          text: 'An array is a contiguous block of equally sized slots. Because the slots are equal and adjacent, the machine can compute the address of any element with one multiplication. That is why `a[i]` costs the same whether `i` is 0 or 999,999.',
         },
         {
           kind: 'visual',
@@ -62,19 +62,19 @@ export const ARRAYS: Chapter = {
         {
           kind: 'callout',
           tone: 'key',
-          text: 'Arrays are fast to read anywhere and slow to reshape anywhere but the end. When a problem needs frequent insertion in the middle, that is a signal to reach for a different structure — or to rethink the order you process things in.',
+          text: 'Arrays are fast to read anywhere and slow to reshape anywhere but the end. When a problem needs frequent insertion in the middle, that is a sign to use a different structure, or to change the order you process things in.',
         },
         {
           kind: 'callout',
           tone: 'note',
-          title: 'Cache locality, the hidden constant',
-          text: 'Memory is fetched in blocks. Walking an array in order means the next element is usually already in cache, so array iteration is several times faster than following pointers, even when both are `O(n)`. This is why an array-backed structure often beats a theoretically equal linked one.',
+          title: 'Cache locality, the cost you do not see',
+          text: 'Memory is fetched in blocks. Walking an array in order means the next element is usually already in cache, so array iteration is several times faster than following pointers, even when both are `O(n)`. This is why an array-based structure often beats a linked one with the same Big-O.',
         },
       ],
     },
     {
       id: 'traversal',
-      title: 'Traversal patterns worth having in your fingers',
+      title: 'Traversal patterns to know by heart',
       blocks: [
         {
           kind: 'code',
@@ -99,7 +99,7 @@ while lo < hi:
           kind: 'figure',
           height: 196,
           label: 'Forward, backward and two-ended traversals of the same array',
-          caption: 'Choosing the direction is often the whole trick.',
+          caption: 'Choosing the direction is often all it takes.',
           body: `<defs>
   <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path class="dg-head" d="M0 0 L10 5 L0 10 z" />
@@ -136,7 +136,7 @@ while lo < hi:
         },
         {
           kind: 'para',
-          text: 'Reaching for a backward pass is a genuine technique, not a curiosity. Any question of the form "for each position, something about everything to its right" becomes linear when you sweep from the right and carry a running value.',
+          text: 'A backward pass is a real technique that comes up often. Any question of the form "for each position, something about everything to its right" becomes linear when you sweep from the right and carry a running value.',
         },
         {
           kind: 'code',
@@ -234,7 +234,7 @@ for read in range(len(a)):
           kind: 'callout',
           tone: 'why',
           title: 'Why this is safe',
-          text: '`write` never overtakes `read`, so you only ever write to a slot you have already consumed. That invariant is the whole proof, and it is worth stating out loud in an interview.',
+          text: '`write` never overtakes `read`, so you only ever write to a slot you have already consumed. That invariant is the whole proof, so say it out loud in an interview.',
         },
         {
           kind: 'para',
@@ -305,7 +305,7 @@ sum of a[1..4] = prefix[5] - prefix[1] = 14 - 3 = 11`,
         },
         {
           kind: 'heading',
-          text: 'The pairing that unlocks harder problems',
+          text: 'The pairing that solves harder problems',
         },
         {
           kind: 'para',
@@ -446,7 +446,7 @@ applied:  -   +5   +5   +5    -    -`,
             },
             {
               title: 'Write it as a choice',
-              text: '`endingHere = max(a[i], endingHere + a[i])`. Extending is worth it only when what came before was not a net loss.',
+              text: '`endingHere = max(a[i], endingHere + a[i])`. Extending only helps when what came before adds up to more than zero.',
             },
             {
               title: 'Keep the global best',
@@ -480,7 +480,7 @@ return best`,
           kind: 'callout',
           tone: 'trap',
           title: 'All-negative input',
-          text: 'Initialising `best = 0` silently returns 0 when every value is negative, which is wrong unless the empty subarray is allowed. Start both variables at `a[0]` and the case handles itself.',
+          text: 'Starting with `best = 0` returns 0 when every value is negative, which is wrong unless the empty subarray is allowed. Start both variables at `a[0]` and the case handles itself.',
         },
         {
           kind: 'callout',
@@ -501,7 +501,7 @@ return best`,
       blocks: [
         {
           kind: 'para',
-          text: 'When values come from a small known range — lowercase letters, digits, ages, values up to `10^5` — an array indexed by the value itself beats a hash map on both speed and memory.',
+          text: 'When values come from a small known range (lowercase letters, digits, ages, values up to `10^5`), an array indexed by the value itself beats a hash map on both speed and memory.',
         },
         {
           kind: 'figure',
@@ -577,7 +577,7 @@ return all(c == 0 for c in count)
         {
           kind: 'para',
           text:
-            "The trick is `c - 'a'`, which maps a letter onto 0..25. The same offset idea handles digits (`c - '0'`), and shifting by a minimum handles values that can be negative.",
+            "The key is `c - 'a'`, which maps a letter onto 0..25. The same offset idea handles digits (`c - '0'`), and shifting by a minimum handles values that can be negative.",
         },
         {
           kind: 'callout',
@@ -620,7 +620,7 @@ not a subarray because 1 and 3 are not adjacent`,
           kind: 'callout',
           tone: 'real',
           text:
-            'A "longest streak of daily logins" is a subarray question — the days must be consecutive. "Longest sequence of steadily improving scores" is a subsequence — gaps are allowed. "Which items fit in the budget" is a subset. Product analytics asks all three, and each needs a different technique.',
+            'A "longest streak of daily logins" is a subarray question, because the days must be consecutive. "Longest sequence of steadily improving scores" is a subsequence, because gaps are allowed. "Which items fit in the budget" is a subset. Product analytics asks all three, and each needs a different technique.',
         },
       ],
     },
@@ -659,13 +659,13 @@ reverse all   [4][5][6][7][1][2][3]   rotated left by 3`,
         {
           kind: 'callout',
           tone: 'trap',
-          text: 'Take `k %= n` first. A rotation by exactly `n` is the identity, and skipping the modulo is the fastest way to an index-out-of-bounds on the very first hidden test.',
+          text: 'Take `k %= n` first. A rotation by `n` changes nothing, and if you skip the modulo you will hit an index-out-of-bounds on the first hidden test.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'A circular log buffer, a rotating banner of adverts, or a round-robin list of servers are all rotations. Load balancers usually avoid moving any data at all by keeping an index that wraps with `% n` — rotation in `O(1)` by never physically rotating.',
+            'A circular log buffer, a rotating banner of adverts, or a round-robin list of servers are all rotations. Load balancers usually avoid moving any data at all by keeping an index that wraps with `% n`. That is rotation in `O(1)`, without moving anything.',
         },
       ],
     },
@@ -680,7 +680,7 @@ reverse all   [4][5][6][7][1][2][3]   rotated left by 3`,
         {
           kind: 'code',
           language: 'pseudocode',
-          caption: 'Flattening, and the moves you will use constantly',
+          caption: 'Flattening, and the moves you will use all the time',
           source: `index = row * cols + col
 row   = index / cols
 col   = index % cols
@@ -695,7 +695,7 @@ for d in 0 .. 3:
         },
         {
           kind: 'para',
-          text: 'That direction-array idiom is worth internalising now: it reappears in flood fill, island counting and every grid BFS in the graphs chapter.',
+          text: 'Learn that direction-array idiom now. It comes back in flood fill, island counting and every grid BFS in the graphs chapter.',
         },
         {
           kind: 'heading',
@@ -741,7 +741,7 @@ target = whole - (A+B) - (A+C) + A`,
           kind: 'callout',
           tone: 'real',
           text:
-            'A photo is a matrix of pixels, and a filter like "blur" visits each pixel\'s neighbours using exactly the direction-array idiom above. Spreadsheets, game boards and the tiles of a map are matrices too, addressed by row and column.',
+            'A photo is a matrix of pixels, and a filter like "blur" visits each pixel\'s neighbours using the same direction-array idiom as above. Spreadsheets, game boards and the tiles of a map are matrices too, addressed by row and column.',
         },
       ],
     },
@@ -758,7 +758,7 @@ target = whole - (A+B) - (A+C) + A`,
           kind: 'list',
           ordered: true,
           items: [
-            'Is the input **sorted**, or would sorting help? Sorting unlocks two pointers and binary search.',
+            'Is the input **sorted**, or would sorting help? Sorting makes two pointers and binary search possible.',
             'Does the problem say **contiguous**? Think sliding window or prefix sums.',
             'Are there **many range queries**? Prefix sums. **Many range updates**? Difference array.',
             'Am I recomputing something across iterations? Carry it as a running value instead.',
@@ -771,7 +771,7 @@ target = whole - (A+B) - (A+C) + A`,
         {
           kind: 'callout',
           tone: 'key',
-          text: 'Nearly every linear array technique is the same insight in different clothing: **stop recomputing what you already knew one step ago**. Prefix sums, Kadane, sliding windows and running maxima are all that sentence.',
+          text: 'Nearly every linear array technique is the same idea in a different form: **stop recomputing what you already knew one step ago**. Prefix sums, Kadane, sliding windows and running maxima are all that sentence.',
         },
         {
           kind: 'decide',
@@ -780,15 +780,15 @@ target = whole - (A+B) - (A+C) + A`,
           questions: [
             {
               ask: 'Are there many questions about the sum of a range?',
-              yes: '**Prefix sums** — `O(1)` per query after one pass.',
+              yes: '**Prefix sums**: `O(1)` per query after one pass.',
             },
             {
               ask: 'Are there many updates that add to a whole range?',
-              yes: '**Difference array** — `O(1)` per update, one pass at the end.',
+              yes: '**Difference array**: `O(1)` per update, one pass at the end.',
             },
             {
               ask: 'Do you want the best contiguous subarray?',
-              yes: '**Kadane** — extend or restart.',
+              yes: '**Kadane**: extend or restart.',
             },
             {
               ask: 'Are you counting values from a small known range?',
@@ -796,7 +796,7 @@ target = whole - (A+B) - (A+C) + A`,
             },
             {
               ask: 'Do you need to rotate or reverse in place?',
-              yes: '**The reversal trick** — three reversals.',
+              yes: '**The reversal trick**: three reversals.',
             },
           ],
           otherwise: 'A plain **traversal** first. If it is too slow, look at Two Pointers, Sliding Window and Hashing.',

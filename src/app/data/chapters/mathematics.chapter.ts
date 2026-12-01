@@ -9,9 +9,9 @@ export const MATHEMATICS: Chapter = {
   stage: 'mathematics',
   readingMinutes: 26,
   definition: {
-    heading: 'What maths you actually need',
+    heading: 'What maths you need',
     text:
-      'Not a maths course — four small tools that keep reappearing: **counting** (how many arrangements exist), **modular arithmetic** (remainders, for hashing and for keeping numbers from overflowing), **prime factorisation and GCD** (the arithmetic behind divisibility questions), and **logarithms** (the reason halving something repeatedly is fast). Everything here exists because an algorithm elsewhere in the course needs it.',
+      'This is not a maths course. It covers four small tools that keep coming up: **counting** (how many arrangements exist), **modular arithmetic** (remainders, for hashing and for keeping numbers from overflowing), **prime factorisation and GCD** (the arithmetic behind divisibility questions), and **logarithms** (the reason halving something repeatedly is fast). Everything here exists because an algorithm elsewhere in the course needs it.',
   },
   summary:
     'The bits of maths that keep coming up: GCD, primes, remainders (mod), counting arrangements and a few bit tricks. Each one can replace a slow brute-force loop.',
@@ -32,7 +32,7 @@ export const MATHEMATICS: Chapter = {
           kind: 'callout',
           tone: 'note',
           title: 'In plain words',
-          text: 'A handful of school-level maths facts that turn slow loops into one-line formulas. You do not need advanced maths for interviews; you need these specific few things, and they come up constantly.',
+          text: 'A handful of school-level maths facts that turn slow loops into one-line formulas. You do not need advanced maths for interviews; you need these few things, and they come up a lot.',
         },
         {
           kind: 'para',
@@ -70,7 +70,7 @@ while d * d <= n:
         {
           kind: 'callout',
           tone: 'trap',
-          text: 'Write the loop condition as `(long) d * d <= n`, not `d <= Math.sqrt(n)`. The square root returns a floating-point value, and rounding at the boundary silently drops a divisor.',
+          text: 'Write the loop condition as `(long) d * d <= n`, not `d <= Math.sqrt(n)`. The square root returns a floating-point value, and rounding at the boundary can drop a divisor without any error.',
         },
         {
           kind: 'diagram',
@@ -87,7 +87,7 @@ while d * d <= n:
           kind: 'callout',
           tone: 'real',
           text:
-            'Grid layouts are a divisibility problem. Splitting 24 product cards into equal rows means finding the divisors of 24 — rows of 2, 3, 4, 6, 8 or 12 — which is why so many design grids use 12 or 24 columns: those numbers divide in many ways.',
+            'Grid layouts are a divisibility problem. Splitting 24 product cards into equal rows means finding the divisors of 24 (rows of 2, 3, 4, 6, 8 or 12). That is why so many design grids use 12 or 24 columns: those numbers divide in many ways.',
         },
       ],
     },
@@ -110,7 +110,7 @@ while d * d <= n:
               then: 'Replace the pair: `(a, b) = (b, a mod b)`',
             },
           ],
-          exit: '`gcd = a` — and `lcm = a / gcd × b`',
+          exit: '`gcd = a`, and `lcm = a / gcd × b`',
           caption: 'Each step at least halves the larger number every two rounds, so it takes `O(log min(a, b))` steps.',
         },
         {
@@ -153,7 +153,7 @@ gcd( 6,  0) -> 6`,
           items: [
             '`gcd(a, 0) = a`, which is the base case and also the identity you use when folding an array.',
             '`gcd(a, b) * lcm(a, b) = a * b`, which is where the LCM formula comes from.',
-            'GCD of a whole array: fold it — `g = gcd(g, x)` for each element.',
+            'GCD of a whole array: fold it with `g = gcd(g, x)` for each element.',
             'Two numbers are **coprime** when their GCD is 1.',
           ],
         },
@@ -281,7 +281,7 @@ if n > 1:
       blocks: [
         {
           kind: 'para',
-          text: 'Problems ask for answers "modulo 10^9 + 7" because exact answers overflow long before the input is large. Taking the modulus at every step keeps values small, and the arithmetic still works — for addition, subtraction and multiplication.',
+          text: 'Problems ask for answers "modulo 10^9 + 7" because exact answers overflow long before the input is large. Taking the modulus at every step keeps values small, and the arithmetic still works for addition, subtraction and multiplication.',
         },
         {
           kind: 'table',
@@ -290,7 +290,7 @@ if n > 1:
             ['Addition', '`(a + b) % m = ((a % m) + (b % m)) % m`'],
             ['Subtraction', '`(a - b) % m = ((a % m) - (b % m) + m) % m`'],
             ['Multiplication', '`(a * b) % m = ((a % m) * (b % m)) % m`'],
-            ['Division', 'not direct — multiply by the modular inverse'],
+            ['Division', 'not directly: multiply by the modular inverse'],
           ],
         },
         {
@@ -334,7 +334,7 @@ if n > 1:
               then: '`base = base × base`, `e = e / 2`',
             },
           ],
-          exit: 'Return `result` — only `O(log n)` multiplications.',
+          exit: 'Return `result`. Only `O(log n)` multiplications.',
         },
         {
           kind: 'code',
@@ -382,7 +382,7 @@ bit 3 (1): multiply by 3^8
         },
         {
           kind: 'para',
-          text: 'For a **prime** modulus `m`, Fermat\'s little theorem gives the modular inverse directly: `a^(m-2) mod m` behaves as division by `a`. That is what turns factorial-based combinatorics into modular arithmetic.',
+          text: 'For a **prime** modulus `m`, Fermat\'s little theorem gives the modular inverse directly: `a^(m-2) mod m` behaves as division by `a`. That is how factorial-based counting works under a modulus.',
         },
         {
           kind: 'code',
@@ -452,13 +452,13 @@ for i in range(n + 1):
         {
           kind: 'check',
           question: 'Why does `2^n` count subsets?',
-          answer: 'Each of the `n` elements is independently either in the subset or out of it, giving two choices per element and `2 * 2 * ... * 2 = 2^n` combinations. This is also why bitmasks and subsets go together: an `n`-bit number is exactly one subset.',
+          answer: 'Each of the `n` elements is independently either in the subset or out of it, giving two choices per element and `2 * 2 * ... * 2 = 2^n` combinations. This is also why bitmasks and subsets go together: each `n`-bit number stands for one subset.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'A 4-digit PIN has `10^4 = 10,000` possibilities, which is why banks lock the card after a few wrong guesses. A 6-number lottery drawn from 49 has `C(49, 6)` — nearly 14 million — combinations, and that one binomial coefficient is the entire reason the odds are so bad.',
+            'A 4-digit PIN has `10^4 = 10,000` possibilities, which is why banks lock the card after a few wrong guesses. A 6-number lottery drawn from 49 has `C(49, 6)`, nearly 14 million, combinations. That one binomial coefficient is the reason the odds are so bad.',
         },
       ],
     },
@@ -489,7 +489,7 @@ for i in range(n + 1):
           kind: 'callout',
           tone: 'real',
           text:
-            'Doubling your user base from one million to two million adds just one more step to a binary search or one more level to a balanced index. That is why well-indexed databases stay fast as they grow, and the decibel and Richter scales use logs for the same reason: to make enormous ranges manageable.',
+            'Doubling your user base from one million to two million adds just one more step to a binary search or one more level to a balanced index. That is why well-indexed databases stay fast as they grow, and the decibel and Richter scales use logs for the same reason: to make huge ranges easy to work with.',
         },
       ],
     },
@@ -499,7 +499,7 @@ for i in range(n + 1):
       blocks: [
         {
           kind: 'para',
-          text: 'Numbers are binary underneath, and reading them that way makes some problems trivial.',
+          text: 'Numbers are binary underneath, and reading them that way makes some problems easy.',
         },
         {
           kind: 'table',
@@ -526,17 +526,17 @@ for i in range(n + 1):
           kind: 'callout',
           tone: 'real',
           text:
-            'Linux file permissions are bits: `chmod 755` is read-write-execute for the owner (`111`), read-execute for everyone else (`101`). Feature flags, network subnet masks and the permission sets in many apps are stored the same way — one integer, one bit per yes-or-no.',
+            'Linux file permissions are bits: `chmod 755` is read-write-execute for the owner (`111`), read-execute for everyone else (`101`). Feature flags, network subnet masks and the permission sets in many apps are stored the same way: one integer, one bit per yes-or-no.',
         },
       ],
     },
     {
       id: 'xor',
-      title: 'XOR: the operator worth knowing properly',
+      title: 'XOR: an operator to know well',
       blocks: [
         {
           kind: 'para',
-          text: 'XOR returns 1 when exactly one input is 1. Four properties make it a problem-solving tool rather than a curiosity.',
+          text: 'XOR returns 1 when exactly one input is 1. Four properties make it useful for solving problems.',
         },
         {
           kind: 'figure',
@@ -581,13 +581,13 @@ for i in range(n + 1):
 <text x="420" y="88" class="dg-m" text-anchor="start">x ^ 0 = x</text>
 <text x="420" y="116" class="dg-s" text-anchor="start">order does not matter</text>
 <text x="420" y="140" class="dg-s" text-anchor="start">so every pair vanishes</text>
-<text x="0" y="196" class="dg-s" text-anchor="start">one differing bit gives a 1 — that is the whole definition</text>`,
+<text x="0" y="196" class="dg-s" text-anchor="start">one differing bit gives a 1: that is the whole definition</text>`,
         },
         {
           kind: 'list',
           items: [
-            '`a ^ a = 0` — a value cancels itself.',
-            '`a ^ 0 = a` — zero is the identity.',
+            '`a ^ a = 0`: a value cancels itself.',
+            '`a ^ 0 = a`: zero changes nothing.',
             'It is **commutative and associative**, so order does not matter.',
             'It is its own inverse: `a ^ b ^ b = a`.',
           ],
@@ -610,7 +610,7 @@ return reduce(xor, a, 0)   # pairs cancel, the lone value survives`,
         },
         {
           kind: 'para',
-          text: 'The same cancellation gives you the missing number in `0..n`, swapping two variables without a temporary, and prefix XOR for subarray questions — `xor[l..r] = prefix[r] ^ prefix[l-1]`, exactly like prefix sums.',
+          text: 'The same cancellation gives you the missing number in `0..n`, swapping two variables without a temporary, and prefix XOR for subarray questions: `xor[l..r] = prefix[r] ^ prefix[l-1]`, just like prefix sums.',
         },
         {
           kind: 'check',
@@ -621,7 +621,7 @@ return reduce(xor, a, 0)   # pairs cancel, the lone value survives`,
           kind: 'callout',
           tone: 'real',
           text:
-            'RAID 5 storage keeps a parity block that is the XOR of the data blocks beside it. When one disk dies, XOR-ing the survivors with the parity rebuilds the missing data exactly — the same cancellation that finds the one missing number in an array.',
+            'RAID 5 storage keeps a parity block that is the XOR of the data blocks beside it. When one disk dies, XOR-ing the survivors with the parity rebuilds the missing data. It is the same cancellation that finds the one missing number in an array.',
         },
         {
           kind: 'decide',
@@ -630,7 +630,7 @@ return reduce(xor, a, 0)   # pairs cancel, the lone value survives`,
           questions: [
             {
               ask: 'Must the answer be given modulo 10⁹ + 7?',
-              yes: '**Modular arithmetic** — reduce after every `+` and `×`.',
+              yes: '**Modular arithmetic**: reduce after every `+` and `×`.',
             },
             {
               ask: 'Do you need `aⁿ` for a huge `n`, or a division under a modulus?',
@@ -638,7 +638,7 @@ return reduce(xor, a, 0)   # pairs cancel, the lone value survives`,
             },
             {
               ask: 'Are you counting arrangements or choices?',
-              yes: '**Combinatorics** — precompute factorials for `nCr`.',
+              yes: '**Combinatorics**: precompute factorials for `nCr`.',
             },
             {
               ask: 'Many primality checks, or factoring many numbers up to `N`?',
@@ -653,7 +653,7 @@ return reduce(xor, a, 0)   # pairs cancel, the lone value survives`,
               yes: '**XOR** and bit tricks.',
             },
           ],
-          otherwise: 'Plain arithmetic — but check for overflow and use 64-bit integers.',
+          otherwise: 'Plain arithmetic, but check for overflow and use 64-bit integers.',
         },
       ],
     },
@@ -663,7 +663,7 @@ return reduce(xor, a, 0)   # pairs cancel, the lone value survives`,
     'Euclid computes GCD in logarithmic time; LCM follows from `gcd * lcm = a * b`.',
     'Sieve once to answer many prime questions; store smallest prime factors to factorise fast.',
     'Under a modulus, take the remainder at every step, fix negative remainders, and multiply in 64-bit.',
-    'Binary exponentiation gives large powers in `O(log b)` — and the modular inverse for a prime modulus.',
+    'Binary exponentiation gives large powers in `O(log b)`, and the modular inverse for a prime modulus.',
     "`C(n,r) = C(n-1,r-1) + C(n-1,r)` is both Pascal's triangle and your first recurrence.",
     'A logarithm counts halvings, which is why it appears in every divide-and-conquer cost.',
     'XOR cancels duplicates, is order independent, and is its own inverse.',

@@ -32,13 +32,13 @@ export const COMPLEXITY: Chapter = {
           kind: 'callout',
           tone: 'note',
           title: 'In plain words',
-          text: 'This chapter teaches you to work out, before running anything, whether your code will finish in a second or in three hours. You are not measuring time — you are counting roughly how many steps it takes as the input gets bigger.',
+          text: 'This chapter teaches you to work out, before running anything, whether your code will finish in a second or in three hours. You are not measuring time. You are counting roughly how many steps it takes as the input gets bigger.',
         },
         {
           kind: 'figure',
           height: 188,
           label: 'Seconds compared with a count of steps as a measure of cost',
-          caption: 'This is why the whole subject counts operations instead of timing them.',
+          caption: 'So we count operations instead of timing them.',
           body: `<defs>
   <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path class="dg-head" d="M0 0 L10 5 L0 10 z" />
@@ -76,7 +76,7 @@ total = 2n + 2`,
         },
         {
           kind: 'para',
-          text: 'We then throw away the `2` and the `+2`, and call this `O(n)`. That is not laziness — the next section explains why the discarded parts genuinely cannot matter.',
+          text: 'We then throw away the `2` and the `+2`, and call this `O(n)`. That is not laziness. The next section explains why the parts we drop cannot matter.',
         },
       ],
     },
@@ -109,18 +109,18 @@ total = 2n + 2`,
           kind: 'callout',
           tone: 'why',
           title: 'Why constants are dropped',
-          text: 'Constants depend on the machine, the language and the compiler — exactly the things we are trying to abstract away. Growth rate does not. Between `1000n` and `n^2`, the quadratic wins as soon as `n > 1000`, and inputs cross that line all the time.',
+          text: 'Constants depend on the machine, the language and the compiler, which are the things we want to ignore. Growth rate does not. Between `1000n` and `n^2`, the quadratic wins as soon as `n > 1000`, and inputs cross that line all the time.',
         },
       ],
     },
     {
       id: 'growth-rates',
-      title: 'The growth rates you will actually meet',
+      title: 'The growth rates you will meet',
       blocks: [
         {
           kind: 'para',
           text:
-            'There are only about seven growth rates you will meet in practice, and the gaps between them are far larger than they look written down. Doubling the input barely touches a logarithmic algorithm, doubles a linear one, quadruples a quadratic one, and squares the running time of an exponential one.',
+            'There are only about seven growth rates you will meet in practice, and the gaps between them are much bigger than they look on paper. Doubling the input barely touches a logarithmic algorithm, doubles a linear one, quadruples a quadratic one, and squares the running time of an exponential one.',
         },
         {
           kind: 'table',
@@ -140,7 +140,7 @@ total = 2n + 2`,
         {
           kind: 'para',
           text:
-            'The practical lesson is that constant factors almost never decide anything. An `O(n log n)` algorithm written carelessly in a slow language will beat a beautifully tuned `O(n^2)` one long before the input gets interesting. Choose the class first; optimise the constant only when the class is already right.',
+            'So constant factors almost never decide anything. A sloppy `O(n log n)` algorithm in a slow language will beat a carefully tuned `O(n^2)` one well before the input gets big. Choose the class first; optimise the constant only when the class is already right.',
         },
         {
           kind: 'visual',
@@ -167,7 +167,7 @@ total = 2n + 2`,
         {
           kind: 'callout',
           tone: 'key',
-          text: '`log n` is tiny. For a billion items, `log2(n)` is about 30. Turning a linear scan into a logarithmic one is usually the single biggest win available, and it is why sorted data and balanced trees matter so much.',
+          text: '`log n` is tiny. For a billion items, `log2(n)` is about 30. Turning a linear scan into a logarithmic one is usually the biggest win you can get, and it is why sorted data and balanced trees matter so much.',
         },
       ],
     },
@@ -178,7 +178,7 @@ total = 2n + 2`,
         {
           kind: 'para',
           text:
-            'Analysing code sounds mathematical, but in practice four habits cover nearly everything you will meet. Work from the inside out: find the operation that runs most often, count how many times it runs as a function of the input, and discard everything that grows more slowly.',
+            'Analysing code sounds like maths, but four habits cover nearly everything you will meet. Work from the inside out: find the operation that runs most often, count how many times it runs as a function of the input, and discard everything that grows more slowly.',
         },
         {
           kind: 'steps',
@@ -224,7 +224,7 @@ total = 2n + 2`,
         {
           kind: 'para',
           text:
-            'Nested loops are the one place people rush. Two loops are only `O(n^2)` when the inner one runs a number of times proportional to `n` for every outer step. If the inner loop starts at the outer index, it runs `n`, then `n - 1`, then `n - 2` — which still sums to about `n^2 / 2`, so the class is unchanged. But if the inner loop runs a fixed number of times, or halves each round, the answer is completely different.',
+            'Nested loops are the one place people rush. Two loops are only `O(n^2)` when the inner one runs a number of times proportional to `n` for every outer step. If the inner loop starts at the outer index, it runs `n`, then `n - 1`, then `n - 2`, which still adds up to about `n^2 / 2`, so the class is unchanged. But if the inner loop runs a fixed number of times, or halves each round, the answer is completely different.',
         },
         {
           kind: 'code',
@@ -245,7 +245,7 @@ while i < n:
         {
           kind: 'check',
           question: 'Two separate loops over the same array, one after the other. Is that `O(n^2)`?',
-          answer: 'No — they are sequential, not nested, so it is `O(n) + O(n) = O(n)`. Nesting is what multiplies; sequencing only adds.',
+          answer: 'No. They run one after the other, not nested, so it is `O(n) + O(n) = O(n)`. Nesting is what multiplies; sequencing only adds.',
         },
         {
           kind: 'callout',
@@ -281,7 +281,7 @@ while i < n:
         {
           kind: 'callout',
           tone: 'note',
-          text: 'Quick sort is used in practice despite its quadratic worst case because random or median-of-three pivots make that case vanishingly unlikely, and its constant factors and cache behaviour beat merge sort. Real choices weigh more than the worst-case symbol.',
+          text: 'Quick sort is used a lot despite its quadratic worst case, because random or median-of-three pivots make that case extremely unlikely, and its constant factors and cache behaviour beat merge sort. Real choices depend on more than the worst-case symbol.',
         },
       ],
     },
@@ -291,7 +291,7 @@ while i < n:
       blocks: [
         {
           kind: 'para',
-          text: 'Space complexity counts the **extra** memory an algorithm needs beyond the input itself — auxiliary space. The input is usually excluded, since you had to be given it either way.',
+          text: 'Space complexity counts the **extra** memory an algorithm needs beyond the input itself, called auxiliary space. The input is usually excluded, since you had to be given it either way.',
         },
         {
           kind: 'table',
@@ -344,7 +344,7 @@ average per append = O(1)`,
         {
           kind: 'callout',
           tone: 'why',
-          text: 'Doubling is what makes this work. If capacity grew by a fixed amount instead, copying would happen every few appends and `n` appends would cost `O(n^2)` in total.',
+          text: 'Doubling is why this works. If capacity grew by a fixed amount instead, copying would happen every few appends and `n` appends would cost `O(n^2)` in total.',
         },
         {
           kind: 'para',
@@ -354,7 +354,7 @@ average per append = O(1)`,
           kind: 'callout',
           tone: 'real',
           text:
-            'Python\'s `list.append`, Java\'s `ArrayList.add` and Go\'s `append` all grow their backing array geometrically rather than one slot at a time. That is why you can append a million items to a list in a web request without thinking about it: the occasional copy is real, but spread over every append it costs a constant.',
+            'Python\'s `list.append`, Java\'s `ArrayList.add` and Go\'s `append` all grow their backing array geometrically rather than one slot at a time. That is why you can append a million items to a list in a web request without thinking about it: the occasional copy does happen, but spread over every append it costs a constant.',
         },
       ],
     },
@@ -393,7 +393,7 @@ log(n) levels  x  n per level  =  O(n log n)`,
         },
         {
           kind: 'table',
-          caption: 'Recurrences worth recognising on sight.',
+          caption: 'Recurrences to recognise on sight.',
           headers: ['Recurrence', 'Solution', 'Example'],
           rows: [
             ['`T(n) = T(n/2) + O(1)`', '`O(log n)`', 'binary search'],
@@ -415,7 +415,7 @@ log(n) levels  x  n per level  =  O(n log n)`,
           kind: 'callout',
           tone: 'real',
           text:
-            'Merge sort\'s `n log n` recurrence is not just a textbook result. Timsort — the sort behind Python\'s `sorted` and Java\'s `Arrays.sort` for objects — is built from merge steps, and its guarantee on large inputs comes from exactly this halving-and-merging analysis.',
+            'Merge sort\'s `n log n` recurrence is used in real code. Timsort, the sort behind Python\'s `sorted` and Java\'s `Arrays.sort` for objects, is built from merge steps, and its guarantee on large inputs comes from this same halving-and-merging analysis.',
         },
       ],
     },
@@ -445,12 +445,12 @@ log(n) levels  x  n per level  =  O(n log n)`,
         {
           kind: 'callout',
           tone: 'key',
-          text: 'Read this backwards during an interview. Seeing `n <= 10^5` tells you a nested loop is out and something around `n log n` is expected — which immediately suggests sorting, a heap, binary search or a sliding window.',
+          text: 'Read this backwards during an interview. Seeing `n <= 10^5` tells you a nested loop is out and something around `n log n` is expected. That points to sorting, a heap, binary search or a sliding window.',
         },
         {
           kind: 'check',
           question: '`n <= 20` and the problem asks for the best partition of the elements into two groups. What does the constraint suggest?',
-          answer: 'A tiny `n` with an exponential flavour points at subsets: `2^20` is about a million, which is trivially fast. Bitmask enumeration or bitmask DP is almost certainly the intended solution.',
+          answer: 'A tiny `n` with an exponential flavour points at subsets: `2^20` is about a million, which runs fast. Bitmask enumeration or bitmask DP is almost certainly what they want.',
         },
         {
           kind: 'decide',
@@ -459,26 +459,26 @@ log(n) levels  x  n per level  =  O(n log n)`,
           questions: [
             {
               ask: 'Is `n` at most about 10–12?',
-              yes: '`O(n!)` is fine — try every ordering, plain backtracking.',
+              yes: '`O(n!)` is fine: try every ordering with plain backtracking.',
             },
             {
               ask: 'Is `n` at most about 20–25?',
-              yes: '`O(2ⁿ)` — every subset, or bitmask DP.',
+              yes: '`O(2ⁿ)`: every subset, or bitmask DP.',
             },
             {
               ask: 'Is `n` at most about 500?',
-              yes: '`O(n³)` — three nested loops, Floyd–Warshall, interval DP.',
+              yes: '`O(n³)`: three nested loops, Floyd–Warshall, interval DP.',
             },
             {
               ask: 'Is `n` at most about 5,000?',
-              yes: '`O(n²)` — every pair, a 2D DP table.',
+              yes: '`O(n²)`: every pair, a 2D DP table.',
             },
             {
               ask: 'Is `n` up to about 10⁶?',
-              yes: '`O(n log n)` or `O(n)` — sort, heap, two pointers, hashing.',
+              yes: '`O(n log n)` or `O(n)`: sort, heap, two pointers, hashing.',
             },
           ],
-          otherwise: '`n` is 10⁹ or more: only `O(log n)` or `O(1)` survives — binary search on the answer, or a formula.',
+          otherwise: '`n` is 10⁹ or more: only `O(log n)` or `O(1)` is fast enough. Use binary search on the answer, or a formula.',
         },
       ],
     },
@@ -510,7 +510,7 @@ log(n) levels  x  n per level  =  O(n log n)`,
         {
           kind: 'para',
           text:
-            'The subtlest is hidden cost inside a library call. `substring`, `contains` on a list, concatenating strings in a loop, or copying a collection all look like one step and are not. If you are unsure what an operation costs, that uncertainty is itself the finding — look it up before trusting the analysis.',
+            'The easiest to miss is the cost hidden inside a library call. `substring`, `contains` on a list, concatenating strings in a loop, or copying a collection all look like one step and are not. If you are not sure what an operation costs, look it up before you trust your analysis.',
         },
       ],
     },
@@ -519,9 +519,9 @@ log(n) levels  x  n per level  =  O(n log n)`,
     'We count operations as a function of input size, because seconds do not transfer between machines.',
     'Big-O is an upper bound on growth; constants and lower-order terms are dropped because they cannot change the shape.',
     'Sequential code adds, nested loops multiply, halving gives a logarithm.',
-    'Quote the worst case unless asked otherwise, and mention the average when it genuinely differs.',
+    'Quote the worst case unless asked otherwise, and mention the average when it really differs.',
     'Space complexity includes the recursion stack.',
-    'Amortised cost spreads a rare expensive step over the cheap ones — this is why doubling arrays and monotonic stacks are linear.',
+    'Amortised cost spreads a rare expensive step over the cheap ones. This is why doubling arrays and monotonic stacks are linear.',
     'Recognise the seven standard recurrences and you can analyse most recursive algorithms instantly.',
     'Constraints tell you the target complexity before you have an idea; read them first.',
   ],

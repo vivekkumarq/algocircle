@@ -11,7 +11,7 @@ export const STRINGS: Chapter = {
   definition: {
     heading: 'What a string is',
     text:
-      'A **string** is an array of characters, usually over a fixed alphabet and, in many languages, immutable — so every apparent edit builds a new string. Treating it as an array is what unlocks the techniques: the same two-pointer, window and frequency-count moves you use on numbers work on characters, plus a few tricks that only make sense when the alphabet is small.',
+      'A **string** is an array of characters, usually over a fixed alphabet and, in many languages, immutable, so every edit really builds a new string. If you treat it as an array, the usual techniques work: the same two-pointer, window and frequency-count moves you use on numbers work on characters, plus a few tricks that only make sense when the alphabet is small.',
   },
   summary:
     'Working with text. Counting letters, anagrams and palindromes first, then faster ways to find a pattern in a long string: rolling hash, KMP, Z and Manacher.',
@@ -32,11 +32,11 @@ export const STRINGS: Chapter = {
           kind: 'callout',
           tone: 'note',
           title: 'In plain words',
-          text: 'A string is just an array of characters, so everything from the arrays chapter still applies. What is new is that there are only 26 letters, which makes plain counting surprisingly powerful.',
+          text: 'A string is just an array of characters, so everything from the arrays chapter still applies. What is new is that there are only 26 letters, so plain counting goes a long way.',
         },
         {
           kind: 'para',
-          text: 'Everything from the arrays chapter applies: indexing is `O(1)`, scanning is `O(n)`, two pointers work. The differences are immutability in some languages, and the fact that the alphabet is usually small — often just 26 letters — which makes frequency arrays extremely effective.',
+          text: 'Everything from the arrays chapter applies: indexing is `O(1)`, scanning is `O(n)`, two pointers work. The differences are immutability in some languages, and the fact that the alphabet is usually small (often just 26 letters), which makes frequency arrays work very well.',
         },
         {
           kind: 'table',
@@ -54,7 +54,7 @@ export const STRINGS: Chapter = {
           kind: 'callout',
           tone: 'trap',
           title: 'The accidental quadratic',
-          text: 'Building a string with `+=` inside a loop copies everything built so far on every iteration. Use `StringBuilder` in Java, `join` in Python, or `+=` on a `std::string` in C++ where it is genuinely mutable.',
+          text: 'Building a string with `+=` inside a loop copies everything built so far on every iteration. Use `StringBuilder` in Java, `join` in Python, or `+=` on a `std::string` in C++ where strings can be changed in place.',
         },
         {
           kind: 'callout',
@@ -107,7 +107,7 @@ return all(c == 0 for c in count)`,
         },
         {
           kind: 'para',
-          text: 'To **group** anagrams you need a canonical form — one representative string that every anagram maps to. Sorted characters work, and so does the count vector rendered as a key, which avoids the sort entirely.',
+          text: 'To **group** anagrams you need a canonical form: one representative string that every anagram maps to. Sorted characters work, and so does the count vector rendered as a key, which avoids the sort entirely.',
         },
         {
           kind: 'code',
@@ -217,11 +217,11 @@ for centre in range(len(s)):
         {
           kind: 'callout',
           tone: 'trap',
-          text: 'Forgetting the even-length centres is the classic bug: `"abba"` has no single middle character, so a solution that only expands from characters silently returns `"bb"`.',
+          text: 'The usual bug is forgetting the even-length centres. `"abba"` has no single middle character, so a solution that only expands from characters returns `"bb"` and never complains.',
         },
         {
           kind: 'para',
-          text: 'Manacher\'s algorithm reduces this to `O(n)` by reusing the mirror of previously computed palindromes. It is rarely required in interviews, but knowing that `O(n)` exists is worth a sentence when you present the `O(n^2)` solution.',
+          text: 'Manacher\'s algorithm reduces this to `O(n)` by reusing the mirror of previously computed palindromes. It is rarely required in interviews, but it is worth mentioning that `O(n)` exists when you present the `O(n^2)` solution.',
         },
         {
           kind: 'callout',
@@ -268,7 +268,7 @@ for centre in range(len(s)):
           kind: 'callout',
           tone: 'real',
           text:
-            'Java\'s `String.indexOf` is essentially this naive scan, and on ordinary text it is fast because mismatches happen early. The worst case matters when the input is adversarial: a public search box can be fed text built to trigger it, which is why systems that match untrusted input use algorithms with a linear guarantee.',
+            'Java\'s `String.indexOf` is basically this naive scan, and on ordinary text it is fast because mismatches happen early. The worst case matters when the input is adversarial: a public search box can be fed text built to trigger it, so systems that match untrusted input use algorithms with a linear guarantee.',
         },
       ],
     },
@@ -284,7 +284,7 @@ for centre in range(len(s)):
           kind: 'figure',
           height: 208,
           label: 'A window over a string with one character leaving and one arriving',
-          caption: 'The hash is updated, never recomputed — that is what makes it worth it.',
+          caption: 'The hash is updated, never recomputed. That is where the speed comes from.',
           body: `<defs>
   <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path class="dg-head" d="M0 0 L10 5 L0 10 z" />
@@ -307,7 +307,7 @@ for centre in range(len(s)):
 <path class="dg-line" marker-end="url(#ah)" d="M318 92 L318 80" />
 <text x="310" y="136" class="dg-m" text-anchor="middle">hash = (hash − a · b^(m-1)) · b + d</text>
 <text x="310" y="162" class="dg-s" text-anchor="middle">constant work per position, so the scan is O(n)</text>
-<text x="0" y="196" class="dg-s" text-anchor="start">a match on the hash still needs a real comparison — hashes collide</text>`,
+<text x="0" y="196" class="dg-s" text-anchor="start">a match on the hash still needs a real comparison: hashes collide</text>`,
         },
         {
           kind: 'code',
@@ -479,7 +479,7 @@ z = _ 1 0 3 1 0
           kind: 'callout',
           tone: 'real',
           text:
-            'Finding every place a short DNA marker occurs in a long sequence, or every occurrence of a search term in a document, is exactly the pattern-plus-separator-plus-text construction above. Z is popular in competitive programming and teaching because the same array also answers period and repetition questions without a second algorithm.',
+            'Finding every place a short DNA marker occurs in a long sequence, or every occurrence of a search term in a document, uses the same pattern + separator + text setup shown above. Z is popular in competitive programming and teaching because the same array also answers period and repetition questions without a second algorithm.',
         },
       ],
     },
@@ -490,7 +490,7 @@ z = _ 1 0 3 1 0
         {
           kind: 'para',
           text:
-            'Strings are arrays with a small alphabet and, in most languages, immutability — so the questions worth asking are about those two facts. How large is the alphabet, and is anything being copied that need not be?',
+            'Strings are arrays with a small alphabet and, in most languages, they cannot be changed in place. So ask two questions: how large is the alphabet, and is anything being copied that does not need to be?',
         },
         {
           kind: 'list',
@@ -498,8 +498,8 @@ z = _ 1 0 3 1 0
           items: [
             'Is the alphabet small and fixed? Use a frequency array, not a map.',
             'Am I comparing rearrangements? Find a **canonical form** and group by it.',
-            'Does the problem say **substring**? That is contiguous — window or matching techniques.',
-            'Does it say **subsequence**? That is order-preserving with gaps — usually dynamic programming.',
+            'Does the problem say **substring**? That means contiguous, so use a window or a matching technique.',
+            'Does it say **subsequence**? That means same order with gaps allowed, so it is usually dynamic programming.',
             'Am I building a string in a loop? Use a builder.',
             'Palindromes: expand around all `2n-1` centres, and remember the even case.',
             'Repeated substring search: rolling hash first, then verify matches.',
@@ -509,7 +509,7 @@ z = _ 1 0 3 1 0
         {
           kind: 'callout',
           tone: 'key',
-          text: 'Most string questions are array questions with a small alphabet. Reach for counting and two pointers before reaching for a named algorithm — and when a named algorithm is needed, say why the naive scan is not good enough.',
+          text: 'Most string questions are array questions with a small alphabet. Try counting and two pointers before a named algorithm. If you do need one, say why the naive scan is not good enough.',
         },
         {
           kind: 'decide',
@@ -518,7 +518,7 @@ z = _ 1 0 3 1 0
           questions: [
             {
               ask: 'Is it about anagrams, permutations or “the same letters”?',
-              yes: '**Count characters** — a 26-slot frequency array.',
+              yes: '**Count characters** with a 26-slot frequency array.',
             },
             {
               ask: 'Is it about palindromes?',
@@ -534,7 +534,7 @@ z = _ 1 0 3 1 0
             },
             {
               ask: 'Are you building a string piece by piece in a loop?',
-              yes: 'A **StringBuilder** or a list plus `join` — repeated `+` is `O(n²)`.',
+              yes: 'A **StringBuilder** or a list plus `join`. Repeated `+` is `O(n²)`.',
             },
           ],
           otherwise: 'Treat it as an array of characters and use the array techniques.',
@@ -543,11 +543,11 @@ z = _ 1 0 3 1 0
     },
   ],
   keyTakeaways: [
-    'A string is an array of characters; the small alphabet is what makes counting so effective.',
+    'A string is an array of characters; the small alphabet is why counting works so well.',
     'Canonical forms turn "are these rearrangements" into a hash-map grouping.',
     'Longest palindromic substring: expand around all `2n-1` centres, odd and even.',
     'The naive search is `O(n m)` because it discards what it learned on a mismatch.',
-    'Rolling hash gives expected linear matching — always verify a hit before reporting it.',
+    'Rolling hash gives expected linear matching. Always check a hit before reporting it.',
     'KMP jumps using the longest prefix that is also a suffix, and never moves the text pointer back.',
     'The Z array answers the same questions and is often easier to derive under pressure.',
   ],

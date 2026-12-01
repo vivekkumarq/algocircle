@@ -9,9 +9,9 @@ export const SORTING: Chapter = {
   stage: 'sorting',
   readingMinutes: 28,
   definition: {
-    heading: 'What sorting is, and what it buys you',
+    heading: 'What sorting is, and what it gets you',
     text:
-      '**Sorting** arranges elements into an order defined by a comparison. The comparison-based limit is `O(n log n)`; counting and radix sorts beat it by not comparing at all. Sorting is rarely the answer on its own — it is the `O(n log n)` step you pay once so that a two-pointer scan, a binary search or a greedy sweep becomes possible afterwards.',
+      '**Sorting** arranges elements into an order defined by a comparison. The comparison-based limit is `O(n log n)`; counting and radix sorts beat it by not comparing at all. Sorting is rarely the answer on its own. It is the `O(n log n)` step you pay once so that a two-pointer scan, a binary search or a greedy sweep becomes possible afterwards.',
   },
   summary:
     'How the classic sorts work and what they cost, why comparison sorting cannot beat `n log n`, when counting is faster, and how to find the kth item without sorting everything.',
@@ -32,21 +32,21 @@ export const SORTING: Chapter = {
           kind: 'callout',
           tone: 'note',
           title: 'In plain words',
-          text: 'You will rarely write a sort by hand. Knowing what each one costs is what matters, because it tells you whether sorting the data first is worth it — and surprisingly often it is.',
+          text: 'You will rarely write a sort by hand. Knowing what each one costs is what matters, because it tells you whether sorting the data first is worth it. Quite often it is.',
         },
         {
           kind: 'para',
-          text: 'You will rarely implement a sort at work — but sorting is the most common **preprocessing step** in problem solving, because a sorted array unlocks binary search, two pointers, greedy scans and easy duplicate handling.',
+          text: 'You will rarely write a sort at work. But sorting is the most common **first step** in problem solving, because a sorted array allows binary search, two pointers, greedy scans and easy duplicate handling.',
         },
         {
           kind: 'table',
-          caption: 'What the O(n log n) buys you. Each of these is cheap on sorted data and awkward without it.',
+          caption: 'What the O(n log n) gets you. Each of these is cheap on sorted data and awkward without it.',
           headers: ['Once sorted, this becomes', 'Cost after sorting', 'Cost without sorting'],
           rows: [
             ['Find a value', 'O(log n) binary search', 'O(n) scan'],
             ['Find a pair summing to a target', 'O(n) two pointers', 'O(n) with a hash map, O(n^2) without'],
             ['Remove duplicates', 'O(n), they are adjacent', 'O(n) with a set, plus the memory'],
-            ['Find the k largest', 'O(1) — read the tail', 'O(n log k) with a heap'],
+            ['Find the k largest', 'O(1): read the tail', 'O(n log k) with a heap'],
             ['Merge overlapping intervals', 'O(n) single sweep', 'not really possible'],
             ['Group equal items', 'O(n), they are adjacent', 'O(n) with a map of lists'],
           ],
@@ -69,22 +69,22 @@ export const SORTING: Chapter = {
           questions: [
             {
               ask: 'Are the values small integers in a known range?',
-              yes: '**Counting sort** — `O(n + k)`, no comparisons.',
+              yes: '**Counting sort**: `O(n + k)`, no comparisons.',
             },
             {
               ask: 'Do you only need the k-th smallest, not the full order?',
-              yes: '**Quickselect** — `O(n)` on average.',
+              yes: '**Quickselect**: `O(n)` on average.',
             },
             {
               ask: 'Must equal keys keep their original order, or is it a linked list?',
-              yes: '**Merge sort** — stable, `O(n log n)` guaranteed.',
+              yes: '**Merge sort**: stable, `O(n log n)` guaranteed.',
             },
             {
               ask: 'Is the input tiny or already nearly sorted?',
-              yes: '**Insertion sort** — close to `O(n)` on nearly sorted data.',
+              yes: '**Insertion sort**: close to `O(n)` on nearly sorted data.',
             },
           ],
-          otherwise: 'The **library sort** (`Arrays.sort`, `sorted`) — `O(n log n)`. Do not hand-write one in production.',
+          otherwise: 'The **library sort** (`Arrays.sort`, `sorted`): `O(n log n)`. Do not hand-write one in production.',
         },
       ],
     },
@@ -103,13 +103,13 @@ export const SORTING: Chapter = {
           rows: [
             ['Bubble', 'swap adjacent pairs until nothing moves', '`O(n)`', '`O(n^2)`', 'yes', 'it detects an already-sorted array'],
             ['Selection', 'repeatedly take the minimum', '`O(n^2)`', '`O(n^2)`', 'no', 'it makes the fewest writes'],
-            ['Insertion', 'insert each element into the sorted prefix', '`O(n)`', '`O(n^2)`', 'yes', 'it is genuinely fast on small or nearly sorted input'],
+            ['Insertion', 'insert each element into the sorted prefix', '`O(n)`', '`O(n^2)`', 'yes', 'it is really fast on small or nearly sorted input'],
           ],
         },
         {
           kind: 'para',
           text:
-            'Insertion sort is the exception that earns its place in production. It is genuinely fast on small or nearly-sorted inputs — linear when the data is almost in order — which is why real library sorts switch to it for small partitions rather than recursing all the way down.',
+            'Insertion sort is the one simple sort that real code still uses. It is fast on small or nearly sorted inputs (linear when the data is almost in order), which is why real library sorts switch to it for small partitions rather than recursing all the way down.',
         },
         {
           kind: 'visual',
@@ -143,7 +143,7 @@ export const SORTING: Chapter = {
         {
           kind: 'callout',
           tone: 'note',
-          text: 'Real library sorts switch to insertion sort for small subarrays — typically under about 16 elements — because its constant factor beats the recursion overhead of the clever sorts.',
+          text: 'Real library sorts switch to insertion sort for small subarrays (usually under about 16 elements), because there it beats the recursion overhead of the faster sorts.',
         },
       ],
     },
@@ -226,7 +226,7 @@ export const SORTING: Chapter = {
           kind: 'callout',
           tone: 'real',
           text:
-            'Databases sort tables larger than memory with an external merge sort: sort chunks that fit in RAM, write them to disk, then merge the sorted chunks in one streaming pass. Merge sort\'s sequential access is exactly what disks and network storage are good at.',
+            'Databases sort tables larger than memory with an external merge sort: sort chunks that fit in RAM, write them to disk, then merge the sorted chunks in one streaming pass. Merge sort reads data in order, which is what disks and network storage are good at.',
         },
       ],
     },
@@ -236,11 +236,11 @@ export const SORTING: Chapter = {
       blocks: [
         {
           kind: 'para',
-          text: 'Pick a pivot, rearrange so smaller values sit left and larger right, then sort each side. There is no merge step — the partition does the work.',
+          text: 'Pick a pivot, rearrange so smaller values sit left and larger right, then sort each side. There is no merge step. The partition does the work.',
         },
         {
           kind: 'loop',
-          title: 'Partition (Lomuto), the heart of quick sort',
+          title: 'Partition (Lomuto), the core of quick sort',
           init: '`pivot = a[hi]`, `i = lo`, `j = lo`',
           test: '`j < hi`?',
           step: 'Look at `a[j]` (and `j++` after the branch)',
@@ -254,7 +254,7 @@ export const SORTING: Chapter = {
               then: 'Leave it where it is',
             },
           ],
-          exit: 'Swap `a[i]` with `a[hi]` — the pivot lands at index `i`',
+          exit: 'Swap `a[i]` with `a[hi]`: the pivot lands at index `i`',
           caption: 'Invariant: everything in `a[lo..i)` is smaller than the pivot. One pass, `O(n)`.',
         },
         {
@@ -290,7 +290,7 @@ export const SORTING: Chapter = {
           kind: 'callout',
           tone: 'trap',
           title: 'The quadratic worst case is real',
-          text: 'Always taking the last element as the pivot makes an already-sorted array `O(n^2)` — each partition peels off one element. Choose a random pivot or the median of three, and say so when you present the solution.',
+          text: 'Always taking the last element as the pivot makes an already sorted array `O(n^2)`, because each partition peels off only one element. Choose a random pivot or the median of three, and say so when you present the solution.',
         },
         {
           kind: 'compare',
@@ -329,7 +329,7 @@ export const SORTING: Chapter = {
           kind: 'figure',
           height: 252,
           label: 'A decision tree whose leaves are the possible orderings of the input',
-          caption: 'The bound is about information, not cleverness — which is why counting sort escapes it.',
+          caption: 'The bound is about information, not about being clever, which is why counting sort gets around it.',
           body: `<defs>
   <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path class="dg-head" d="M0 0 L10 5 L0 10 z" />
@@ -361,18 +361,18 @@ export const SORTING: Chapter = {
         },
         {
           kind: 'para',
-          text: 'A binary tree of height `h` has at most `2^h` leaves, so `2^h >= n!`, giving `h >= log2(n!)`, which is `Omega(n log n)`. No cleverness in comparisons escapes it.',
+          text: 'A binary tree of height `h` has at most `2^h` leaves, so `2^h >= n!`, giving `h >= log2(n!)`, which is `Omega(n log n)`. No way of comparing gets around it.',
         },
         {
           kind: 'callout',
           tone: 'key',
-          text: 'The escape route is to stop comparing. Counting sort and radix sort use the values as indices, which is why they can be linear — they are not comparison sorts, and they need assumptions about the value range.',
+          text: 'The way out is to stop comparing. Counting sort and radix sort use the values as indices, which is why they can be linear. They are not comparison sorts, and they need to know something about the value range.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'This bound is why database and library authors do not keep hunting for a faster general comparison sort — it cannot exist. Real speedups come from escaping comparisons entirely (radix sort on fixed-width keys) or from exploiting existing order, which is what Timsort does with runs that are already sorted.',
+            'This bound is why database and library authors do not keep hunting for a faster general comparison sort: it cannot exist. Real speedups come from not comparing at all (radix sort on fixed-width keys) or from exploiting existing order, which is what Timsort does with runs that are already sorted.',
         },
       ],
     },
@@ -421,18 +421,18 @@ for value in range(k):
         {
           kind: 'para',
           text:
-            'The catch is the range. Counting sort needs an array the size of the value range, so sorting a handful of values spread over billions would allocate an absurd amount of memory for almost no data. These sorts win when the values are integers packed into a known, modest range — ages, scores, bytes — and lose everywhere else.',
+            'The problem is the range. Counting sort needs an array the size of the value range, so sorting a handful of values spread over billions would use a huge amount of memory for almost no data. These sorts win when the values are integers in a known, small range (ages, scores, bytes) and lose everywhere else.',
         },
         {
           kind: 'callout',
           tone: 'trap',
-          text: 'Counting sort with a huge or unknown value range allocates an enormous array. `k` appears in the complexity for a reason — check it against the constraints before choosing this.',
+          text: 'Counting sort with a huge or unknown value range needs a huge array. `k` is in the complexity for a reason, so check it against the constraints before you pick this sort.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'Punched-card sorting machines, used from the 1890 US census onward, sorted a deck by one digit column per pass — least significant first, then the next. That is radix sort, decades before computers. Today the same idea sorts IP addresses, fixed-length IDs and scores out of 100, where the keys are small integers and counting beats comparing.',
+            'Punched-card sorting machines, used from the 1890 US census onward, sorted a deck by one digit column per pass, starting with the last digit. That is radix sort, decades before computers. Today the same idea sorts IP addresses, fixed-length IDs and scores out of 100, where the keys are small integers and counting beats comparing.',
         },
       ],
     },
@@ -465,7 +465,7 @@ unstable: (Cy, A)  (Bob, B)  (Ann, B)   <- also "sorted", different answer`,
           kind: 'callout',
           tone: 'real',
           text:
-            'Click "sort by date" and then "sort by sender" in an email client, and within each sender the messages stay in date order — because the sort is stable. Spreadsheets rely on the same property when you sort by one column and then another.',
+            'Click "sort by date" and then "sort by sender" in an email client, and within each sender the messages stay in date order, because the sort is stable. Spreadsheets rely on the same property when you sort by one column and then another.',
         },
       ],
     },
@@ -475,7 +475,7 @@ unstable: (Cy, A)  (Bob, B)  (Ann, B)   <- also "sorted", different answer`,
       blocks: [
         {
           kind: 'para',
-          text: 'To find the kth smallest value, sorting is `O(n log n)` — but you do not need the whole order. Partition as in quick sort, then recurse into **only the side containing k**.',
+          text: 'To find the kth smallest value, sorting is `O(n log n)`, but you do not need the whole order. Partition as in quick sort, then recurse into **only the side containing k**.',
         },
         {
           kind: 'code',
@@ -596,14 +596,14 @@ Arrays.sort(intervals, Comparator.<int[]>comparingInt(x -> x[0]).thenComparingIn
         {
           kind: 'check',
           question: 'Which sort order makes interval-merging problems easy?',
-          answer: 'Sort by start. Then a single left-to-right scan can merge, because any interval that could overlap the current one begins at or after the current start — you never have to look backwards.',
+          answer: 'Sort by start. Then a single left-to-right scan can merge, because any interval that could overlap the current one begins at or after the current start. You never have to look back.',
         },
       ],
     },
   ],
   keyTakeaways: [
-    'Sorting matters most as preprocessing: it unlocks binary search, two pointers and greedy scans.',
-    'Insertion sort is the quadratic sort worth keeping — fast on small and nearly sorted input.',
+    'Sorting matters most as preprocessing: it makes binary search, two pointers and greedy scans possible.',
+    'Insertion sort is the quadratic sort worth keeping: fast on small and nearly sorted input.',
     'Merge sort is stable and always `n log n` but needs `O(n)` memory; quick sort is faster in practice with an `O(n^2)` worst case.',
     'Comparison sorting cannot beat `n log n`, because `n!` orderings need a decision tree of that height.',
     'Counting and radix sorts are linear because they index by value rather than compare.',

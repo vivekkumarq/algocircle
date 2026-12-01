@@ -11,7 +11,7 @@ export const RECURSION: Chapter = {
   definition: {
     heading: 'What recursion is',
     text:
-      '**Recursion** is a function that solves a problem by calling itself on a smaller version of the same problem, with a **base case** that stops the descent; the call stack does the bookkeeping. **Backtracking** is recursion that makes a choice, explores, then undoes the choice before trying the next one — which is how you search every arrangement without ever writing the arrangements down.',
+      '**Recursion** is a function that solves a problem by calling itself on a smaller version of the same problem, with a **base case** that stops the descent; the call stack does the bookkeeping. **Backtracking** is recursion that makes a choice, explores, then undoes the choice before trying the next one. That way you can search every arrangement without ever writing them all down.',
   },
   summary:
     'Solving a problem by handing a smaller copy of it to the same function. Draw the call tree to see the cost, and cut branches that cannot lead anywhere. Trees, graphs and DP all build on this.',
@@ -32,7 +32,7 @@ export const RECURSION: Chapter = {
           kind: 'callout',
           tone: 'note',
           title: 'In plain words',
-          text: 'A function that calls itself on a smaller version of the same problem. The trick is to stop trying to follow every call in your head, and instead trust that the smaller call already works.',
+          text: 'A function that calls itself on a smaller version of the same problem. Do not try to follow every call in your head. Trust that the smaller call already works.',
         },
         {
           kind: 'para',
@@ -81,7 +81,7 @@ export const RECURSION: Chapter = {
         {
           kind: 'callout',
           tone: 'key',
-          text: 'If you can state the contract in one sentence, the body usually writes itself in three lines. If you cannot, no amount of tracing will help — the contract is the missing piece.',
+          text: 'If you can state the contract in one sentence, the body usually writes itself in three lines. If you cannot, tracing will not save you. The contract is what is missing.',
         },
         {
           kind: 'callout',
@@ -104,16 +104,16 @@ export const RECURSION: Chapter = {
           kind: 'list',
           items: [
             '**A base case** that returns without recursing.',
-            '**Progress** — every recursive call must move strictly closer to the base case.',
+            '**Progress**: every recursive call must move closer to the base case.',
             '**Correct combination** of the sub-answers.',
-            '**Depth you can afford** — the stack is only a few megabytes.',
+            '**Depth you can afford**: the stack is only a few megabytes.',
           ],
         },
         {
           kind: 'callout',
           tone: 'trap',
           title: 'The two failure modes',
-          text: 'No base case, or a call that does not shrink the input, gives infinite recursion and a stack overflow. Depth proportional to `n` on an input of a million overflows even when the logic is perfect — that is when you convert to iteration.',
+          text: 'No base case, or a call that does not shrink the input, gives infinite recursion and a stack overflow. Depth proportional to `n` on an input of a million overflows even when the logic is perfect. That is when you switch to a loop.',
         },
         {
           kind: 'para',
@@ -158,7 +158,7 @@ export const RECURSION: Chapter = {
         {
           kind: 'code',
           language: 'java',
-          caption: 'Naive Fibonacci - exponential, and the tree shows exactly why',
+          caption: 'Naive Fibonacci - exponential, and the tree shows why',
           source: `int fib(int n) {
     if (n <= 1) return n;
     return fib(n - 1) + fib(n - 2);
@@ -391,7 +391,7 @@ fib(1) fib(0)`,
     },
     {
       id: 'pruning',
-      title: 'Pruning is what makes it finish',
+      title: 'Pruning is how it finishes',
       blocks: [
         {
           kind: 'para',
@@ -401,7 +401,7 @@ fib(1) fib(0)`,
           kind: 'figure',
           height: 232,
           label: 'A search tree with one branch cut before it is explored',
-          caption: 'Sorting the candidates first is what makes the cheap test possible.',
+          caption: 'Sorting the candidates first is what allows this cheap test.',
           body: `<defs>
   <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path class="dg-head" d="M0 0 L10 5 L0 10 z" />
@@ -441,7 +441,7 @@ fib(1) fib(0)`,
         {
           kind: 'list',
           items: [
-            '**Constraint pruning.** Abandon a branch the moment it becomes invalid — a queen already attacked, a digit already used in the row.',
+            '**Constraint pruning.** Drop a branch as soon as it breaks a rule: a queen already under attack, a digit already used in the row.',
             '**Bound pruning.** If the best possible completion is still worse than a solution you already have, stop.',
             '**Sorting first.** With sorted candidates you can `break` instead of `continue` once a candidate exceeds the remaining target, killing the whole tail.',
             '**Duplicate pruning.** Skip a candidate equal to the previous one at the same depth, so identical branches are explored once.',
@@ -491,13 +491,13 @@ def search(start: int, remaining: int, current: list[int]) -> None:
           kind: 'callout',
           tone: 'why',
           title: 'Why `i > start` and not `i > 0`',
-          text: 'The condition must skip a duplicate **at the same depth**, not a legitimate reuse deeper in the tree. `i > start` compares against the first candidate considered at this level, which is exactly the right scope.',
+          text: 'The condition must skip a duplicate **at the same depth**, not a legitimate reuse deeper in the tree. `i > start` compares against the first candidate considered at this level, which is the right scope.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'Sudoku solvers, timetable generators and route planners are backtracking searches that would never finish without pruning. The moment a partial timetable puts one teacher in two rooms at once, every schedule built on it is abandoned — that single cut removes billions of branches.',
+            'Sudoku solvers, timetable generators and route planners are backtracking searches that would never finish without pruning. The moment a partial timetable puts one teacher in two rooms at once, every schedule built on it is dropped. That one cut removes billions of branches.',
         },
       ],
     },
@@ -507,7 +507,7 @@ def search(start: int, remaining: int, current: list[int]) -> None:
       blocks: [
         {
           kind: 'para',
-          text: 'When the depth is too large for the call stack, convert to a loop with an explicit stack. The transformation is mechanical: whatever the frame held becomes a record you push.',
+          text: 'When the depth is too large for the call stack, convert to a loop with an explicit stack. This is a routine change: whatever the call frame held becomes a record you push.',
         },
         {
           kind: 'compare',
@@ -524,7 +524,7 @@ def search(start: int, remaining: int, current: list[int]) -> None:
               title: 'Prefer iteration when',
               points: [
                 'Depth can reach hundreds of thousands.',
-                'The recursion is a simple linear chain — that is just a loop.',
+                'The recursion is a simple straight chain. That is just a loop.',
                 'You need explicit control over the traversal order.',
               ],
             },
@@ -594,7 +594,7 @@ def dfs_iterative(root: Node | None) -> None:  # explicit stack
         {
           kind: 'para',
           text:
-            'When a recursive solution misbehaves, the fault is nearly always one of four things: a base case that is missing or wrong, an input that does not actually shrink, state that was changed and never undone, or a depth that the stack cannot hold. Check them in that order — the first two produce wrong answers, the last two produce crashes.',
+            'When a recursive solution misbehaves, the fault is nearly always one of four things: a base case that is missing or wrong, an input that does not shrink, state that was changed and never undone, or a depth that the stack cannot hold. Check them in that order. The first two give wrong answers, the last two crash.',
         },
         {
           kind: 'list',
@@ -621,26 +621,26 @@ def dfs_iterative(root: Node | None) -> None:  # explicit stack
           questions: [
             {
               ask: 'Do you need every subset or combination?',
-              yes: '**Include / exclude** each element — `2ⁿ` leaves.',
+              yes: '**Include / exclude** each element: `2ⁿ` leaves.',
             },
             {
               ask: 'Do you need every ordering?',
-              yes: '**Permutations** — pick any unused element per level, `n!` leaves.',
+              yes: '**Permutations**: pick any unused element per level, `n!` leaves.',
             },
             {
               ask: 'Are you placing things under constraints (N-Queens, Sudoku)?',
-              yes: '**Backtracking** — choose, recurse, un-choose, and prune early.',
+              yes: '**Backtracking**: choose, recurse, un-choose, and prune early.',
             },
             {
               ask: 'Do the same sub-calls repeat (Fibonacci, grid paths)?',
-              yes: 'Add a **memo** — it has become dynamic programming.',
+              yes: 'Add a **memo**. Now it is dynamic programming.',
             },
             {
               ask: 'Does the input split into independent halves?',
               yes: '**Divide and conquer**, like merge sort.',
             },
           ],
-          otherwise: 'A plain loop is clearer — recursion adds nothing here.',
+          otherwise: 'A plain loop is clearer. Recursion adds nothing here.',
         },
       ],
     },
@@ -651,8 +651,8 @@ def dfs_iterative(root: Node | None) -> None:  # explicit stack
     'Draw the recursion tree: number of nodes times work per node is the complexity.',
     'Repeated subproblems in the tree are the signal to memoise.',
     'Subsets are include/exclude; permutations track which elements are used.',
-    'Backtracking is choose, explore, un-choose — always undo after recursing.',
+    'Backtracking is choose, explore, un-choose. Always undo after recursing.',
     'Copy mutable state when recording results, or every answer will be the same object.',
-    'Pruning decides whether an exponential search actually terminates.',
+    'Pruning decides whether an exponential search ever finishes.',
   ],
 };

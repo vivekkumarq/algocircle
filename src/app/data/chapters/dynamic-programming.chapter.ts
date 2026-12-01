@@ -11,7 +11,7 @@ export const DYNAMIC_PROGRAMMING: Chapter = {
   definition: {
     heading: 'What dynamic programming is',
     text:
-      '**Dynamic programming** solves a problem by breaking it into overlapping subproblems, solving each one once and reusing the answer. Two things must hold: **optimal substructure** (the best answer is built from best answers to smaller pieces) and **overlapping subproblems** (the same piece is needed again and again). Write it top-down with **memoisation** or bottom-up as a **table** — both compute the same thing.',
+      '**Dynamic programming** solves a problem by breaking it into overlapping subproblems, solving each one once and reusing the answer. Two things must hold: **optimal substructure** (the best answer is built from best answers to smaller pieces) and **overlapping subproblems** (the same piece is needed again and again). Write it top-down with **memoisation** or bottom-up as a **table**. Both compute the same thing.',
   },
   summary:
     'Recursion that remembers its answers. Decide what each box in the table means, work out how to fill it from smaller boxes, and the classics (knapsack, LCS, edit distance, LIS) all follow.',
@@ -26,7 +26,7 @@ export const DYNAMIC_PROGRAMMING: Chapter = {
   sections: [
     {
       id: 'idea',
-      title: 'What dynamic programming actually is',
+      title: 'What dynamic programming is',
       blocks: [
         {
           kind: 'callout',
@@ -42,7 +42,7 @@ export const DYNAMIC_PROGRAMMING: Chapter = {
           kind: 'visual',
           name: 'recursion-tree',
           caption:
-            'The repeated calls are exactly what memoisation removes.',
+            'Memoisation removes these repeated calls.',
         },
         {
           kind: 'code',
@@ -92,7 +92,7 @@ fib(3) fib(2) ...  ...      fib(3)  [cached]
         {
           kind: 'callout',
           tone: 'key',
-          text: 'Two conditions must hold. **Overlapping subproblems**: the same smaller problem appears repeatedly. **Optimal substructure**: an optimal answer is built from optimal answers to those smaller problems. Without the first, caching gains nothing; without the second, the recurrence is simply wrong.',
+          text: 'Two conditions must hold. **Overlapping subproblems**: the same smaller problem appears repeatedly. **Optimal substructure**: an optimal answer is built from optimal answers to those smaller problems. Without the first, caching gains nothing. Without the second, the recurrence is just wrong.',
         },
       ],
     },
@@ -122,7 +122,7 @@ fib(3) fib(2) ...  ...      fib(3)  [cached]
         {
           kind: 'para',
           text:
-            'Two words do all the work in this chapter, so it is worth pinning them down before anything else. The **state** is the smallest description of a situation that is enough to decide what to do next — usually an index, sometimes an index and a budget. The **transition** is the rule that builds the answer for one state out of answers to smaller ones. Everything else is bookkeeping.',
+            'Two words do most of the work in this chapter, so let us pin them down first. The **state** is the smallest description of a situation that is enough to decide what to do next. Usually that is an index, sometimes an index and a budget. The **transition** is the rule that builds the answer for one state out of answers to smaller ones. Everything else is bookkeeping.',
         },
         {
           kind: 'steps',
@@ -137,7 +137,7 @@ fib(3) fib(2) ...  ...      fib(3)  [cached]
             },
             {
               title: 'Fix the base cases and the order',
-              text: 'The smallest states, answered directly — then iterate so every state is computed after the states it depends on.',
+              text: 'The smallest states, answered directly. Then loop so every state is computed after the states it depends on.',
             },
           ],
         },
@@ -145,7 +145,7 @@ fib(3) fib(2) ...  ...      fib(3)  [cached]
           kind: 'callout',
           tone: 'trap',
           title: 'The state is the whole problem',
-          text: 'Most DP failures are a state that carries too little information. If two different situations map to the same state but have different answers, the state is incomplete — add the dimension that separates them.',
+          text: 'Most DP failures are a state that carries too little information. If two different situations map to the same state but have different answers, the state is incomplete. Add the dimension that separates them.',
         },
         {
           kind: 'compare',
@@ -173,7 +173,7 @@ fib(3) fib(2) ...  ...      fib(3)  [cached]
         {
           kind: 'para',
           text:
-            'Notice what this recipe does not include: any mention of arrays, loops or memoisation. Those are how you store the answers, and you can decide that last. The design is finished the moment you can say what `dp[i]` means in a sentence and how it is built from earlier entries.',
+            'This recipe does not include any mention of arrays, loops or memoisation. Those are how you store the answers, and you can decide that last. The design is finished the moment you can say what `dp[i]` means in a sentence and how it is built from earlier entries.',
         },
       ],
     },
@@ -188,7 +188,7 @@ fib(3) fib(2) ...  ...      fib(3)  [cached]
         {
           kind: 'para',
           text:
-            'Concretely: to count the ways to climb `n` stairs taking one or two at a time, ask what the last move was. It was either a single step from `n - 1` or a double step from `n - 2`, and those two groups share nothing, so the totals add. That sentence — "the last move was either this or that" — is the transition, and writing it down is the whole design.',
+            'Concretely: to count the ways to climb `n` stairs taking one or two at a time, ask what the last move was. It was either a single step from `n - 1` or a double step from `n - 2`, and those two groups share nothing, so the totals add. That sentence, "the last move was either this or that", is the transition, and writing it down is the whole design.',
         },
         {
           kind: 'figure',
@@ -231,7 +231,7 @@ fib(3) fib(2) ...  ...      fib(3)  [cached]
         {
           kind: 'para',
           text:
-            'The reason this is fast is worth seeing plainly. Solving it by recursion recomputes the same stair count over and over, an exponential amount of repeated work. The table computes each entry once and reads it back in constant time afterwards, which turns the same idea into a single pass.',
+            'Here is why this is fast. Solving it by recursion recomputes the same stair count over and over, an exponential amount of repeated work. The table computes each entry once and reads it back in constant time afterwards, which turns the same idea into a single pass.',
         },
         {
           kind: 'code',
@@ -278,12 +278,12 @@ return max(take, skip)`,
           kind: 'callout',
           tone: 'why',
           title: 'Why two variables suffice',
-          text: 'The transition only reads `dp[i-1]` and `dp[i-2]`. Anything older can be discarded, so an array of `n` becomes two integers. Ask this question of every DP: how far back does the transition actually look?',
+          text: 'The transition only reads `dp[i-1]` and `dp[i-2]`. Anything older can be thrown away, so an array of `n` becomes two integers. Ask this of every DP: how far back does the transition look?',
         },
         {
           kind: 'para',
           text:
-            'Once you recognise the shape, a surprising number of problems are the same table with a different question at each cell: maximum instead of count, "can I reach this" instead of "how many ways", a decision recorded alongside the value. The loop never changes.',
+            'Once you recognise the shape, a lot of problems turn out to be the same table with a different question at each cell: maximum instead of count, "can I reach this" instead of "how many ways", a decision recorded alongside the value. The loop never changes.',
         },
         {
           kind: 'callout',
@@ -299,7 +299,7 @@ return max(take, skip)`,
       blocks: [
         {
           kind: 'para',
-          text: 'When the state needs two coordinates — a position in a grid, or an index into each of two sequences — the table becomes two-dimensional and the transition reads its neighbours.',
+          text: 'When the state needs two coordinates (a position in a grid, or an index into each of two sequences), the table becomes two-dimensional and the transition reads its neighbours.',
         },
         {
           kind: 'para',
@@ -315,7 +315,7 @@ return max(take, skip)`,
         {
           kind: 'para',
           text:
-            'The cost follows directly from the shape. One index over `n` values with a constant amount of work per cell is `O(n)`; two indices is `O(n · m)` cells, and if the transition itself has to scan, multiply again. This is why adding a dimension is never free, and why so much of the craft is finding the smallest state that still works.',
+            'The cost follows directly from the shape. One index over `n` values with a constant amount of work per cell is `O(n)`; two indices is `O(n · m)` cells, and if the transition itself has to scan, multiply again. This is why adding a dimension is never free, and why so much of the skill is finding the smallest state that still works.',
         },
         {
           kind: 'code',
@@ -358,7 +358,7 @@ return max(take, skip)`,
           kind: 'callout',
           tone: 'real',
           text:
-            'Counting the routes a delivery robot can take across a warehouse grid, avoiding blocked shelves, is a 2D DP where each cell adds the ways from above and from the left. Seam carving — content-aware image resizing — finds the cheapest top-to-bottom path through a grid of pixel energies the same way.',
+            'Counting the routes a delivery robot can take across a warehouse grid, avoiding blocked shelves, is a 2D DP where each cell adds the ways from above and from the left. Seam carving (content-aware image resizing) finds the cheapest top-to-bottom path through a grid of pixel energies the same way.',
         },
       ],
     },
@@ -373,7 +373,7 @@ return max(take, skip)`,
         {
           kind: 'para',
           text:
-            'Here is the reasoning in full, because every knapsack variant repeats it. Consider the last item. Either you leave it, and the best you can do is whatever you could manage with the earlier items and the same capacity; or you take it, which costs its weight and leaves you the best you could manage with the earlier items and a smaller capacity. Those are the only two possibilities, so the answer is the better of them.',
+            'Here is the full reasoning, because every knapsack variant repeats it. Consider the last item. Either you leave it, and the best you can do is whatever you could manage with the earlier items and the same capacity; or you take it, which costs its weight and leaves you the best you could manage with the earlier items and a smaller capacity. Those are the only two possibilities, so the answer is the better of them.',
         },
         {
           kind: 'code',
@@ -401,7 +401,7 @@ return max(take, skip)`,
         {
           kind: 'para',
           text:
-            'Both branches refer to *earlier items*, which is exactly why the table has a row per item: each row is allowed to look only at the row above it. That restriction is what makes the whole thing terminate.',
+            'Both branches refer to *earlier items*, which is why the table has a row per item: each row may only look at the row above it. That rule is what makes the whole thing finish.',
         },
         {
           kind: 'code',
@@ -426,7 +426,7 @@ return max(take, skip)`,
         },
         {
           kind: 'table',
-          headers: ['Problem', 'It is really'],
+          headers: ['Problem', 'What it is underneath'],
           rows: [
             ['Subset sum', '0/1 knapsack with a boolean table'],
             ['Partition into two equal halves', 'subset sum for `total / 2`'],
@@ -441,7 +441,7 @@ return max(take, skip)`,
           kind: 'callout',
           tone: 'why',
           title: 'Counting versus optimising',
-          text: 'For **ways**, loop coins on the outside and amounts inside — otherwise permutations are counted as distinct combinations. For **minimum coins**, either order works. Getting this wrong is the classic coin-change bug.',
+          text: 'For **ways**, loop coins on the outside and amounts inside. Otherwise permutations are counted as different combinations. For **minimum coins**, either order works. Getting this wrong is the usual coin-change bug.',
         },
         {
           kind: 'para',
@@ -472,7 +472,7 @@ return max(take, skip)`,
         {
           kind: 'para',
           text:
-            'Every problem in this family turns on one comparison. When the two current characters match, the answer usually comes straight from the diagonal — the pair is consumed and you fall back to the smaller problem behind it. When they differ, you consider dropping a character from one side or the other, which is the cell above and the cell to the left. Match reads diagonally, mismatch reads sideways; that is the entire pattern.',
+            'Every problem in this family turns on one comparison. When the two current characters match, the answer usually comes straight from the diagonal: both characters are used up and you fall back to the smaller problem behind them. When they differ, you consider dropping a character from one side or the other, which is the cell above and the cell to the left. Match reads diagonally, mismatch reads sideways. That is the whole pattern.',
         },
         {
           kind: 'code',
@@ -554,7 +554,7 @@ edit distance("ros", "horse") = 3`,
         {
           kind: 'para',
           text:
-            'The longest increasing subsequence is the standard example of a problem with two different DP solutions, and the gap between them is instructive. The obvious one asks, for each position, what is the longest increasing run that ends here — which means looking back at every earlier element to see which ones you could have extended. That is `O(n^2)`, and for a few thousand elements it is perfectly fine.',
+            'The longest increasing subsequence is the standard example of a problem with two different DP solutions, and comparing them teaches a lot. The obvious one asks, for each position, what is the longest increasing run that ends here. That means looking back at every earlier element to see which ones you could have extended. That is `O(n^2)`, and for a few thousand elements it is fine.',
         },
         {
           kind: 'code',
@@ -584,7 +584,7 @@ for i in range(n):
           kind: 'figure',
           height: 236,
           label: 'An input row feeding a tails row that tracks the best ending value per length',
-          caption: 'tails is not the subsequence — it is the best possible ending for each length.',
+          caption: 'tails is not the subsequence. It is the best possible ending for each length.',
           body: `<defs>
   <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path class="dg-head" d="M0 0 L10 5 L0 10 z" />
@@ -646,7 +646,7 @@ return len(tails)`,
         {
           kind: 'callout',
           tone: 'trap',
-          text: '`tails` is **not** a valid increasing subsequence — only its length is meaningful. Reconstructing the actual subsequence needs an extra array of predecessor indices.',
+          text: '`tails` is **not** a valid increasing subsequence. Only its length means anything. Reconstructing the actual subsequence needs an extra array of predecessor indices.',
         },
         {
           kind: 'para',
@@ -656,13 +656,13 @@ return len(tails)`,
         {
           kind: 'callout',
           tone: 'why',
-          text: 'Keeping the smallest possible tail for each length leaves the most room for future elements — the same reasoning as "earliest finish" in greedy interval scheduling. Binary search then finds where each value belongs.',
+          text: 'Keeping the smallest possible tail for each length leaves the most room for future elements. It is the same reasoning as "earliest finish" in greedy interval scheduling. Binary search then finds where each value belongs.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'Patience sorting — the card-game strategy of dealing into piles where each card goes on the leftmost pile whose top is larger — is the `O(n log n)` LIS algorithm, and the number of piles is the answer. Diff tools such as patience diff use it to line up unique matching lines between two files.',
+            'Patience sorting (a card game where each card goes on the leftmost pile whose top card is larger) is the `O(n log n)` LIS algorithm, and the number of piles is the answer. Diff tools such as patience diff use it to line up unique matching lines between two files.',
         },
       ],
     },
@@ -691,7 +691,7 @@ return len(tails)`,
         {
           kind: 'para',
           text:
-            'Two of them carry a rule that is easy to get wrong. Interval DP must be filled by increasing length, because a range of length five is built from shorter ranges inside it — iterating by starting index instead will read cells that are still empty. Bitmask DP is only viable while `2^n` is small, which in practice means `n` no more than about twenty; past that the table stops fitting in memory long before it stops fitting in time.',
+            'Two of them carry a rule that is easy to get wrong. Interval DP must be filled by increasing length, because a range of length five is built from shorter ranges inside it. If you loop by starting index instead, you will read cells that are still empty. Bitmask DP only works while `2^n` is small, which means `n` up to about twenty. Past that, the table runs out of memory long before it runs out of time.',
         },
         {
           kind: 'code',
@@ -739,7 +739,7 @@ return cash`,
         {
           kind: 'callout',
           tone: 'note',
-          text: 'Interval DP must iterate by length so that shorter intervals are already computed. Tree DP recurses naturally, since children finish before parents. Getting the order right is the only thing tabulation adds over memoisation.',
+          text: 'Interval DP must iterate by length so that shorter intervals are already computed. Tree DP fits recursion well, since children finish before parents. Getting the order right is the only thing tabulation adds over memoisation.',
         },
       ],
     },
@@ -750,7 +750,7 @@ return cash`,
         {
           kind: 'para',
           text:
-            'Most DP tables are far larger than they need to be. If the transition only ever reads the previous row, there is no reason to keep every earlier row alive — two rows will do, and often a single row that you overwrite as you go. That turns `O(n · m)` memory into `O(m)` without changing the answer or the running time.',
+            'Most DP tables are much bigger than they need to be. If the transition only reads the previous row, there is no reason to keep every earlier row. Two rows will do, and often a single row that you overwrite as you go. That turns `O(n · m)` memory into `O(m)` without changing the answer or the running time.',
         },
         {
           kind: 'steps',
@@ -765,14 +765,14 @@ return cash`,
             },
             {
               title: 'Check the iteration direction',
-              text: 'Updating a row in place is fine only when the values you overwrite are no longer needed. This is exactly the knapsack backwards loop.',
+              text: 'Updating a row in place is fine only when the values you overwrite are no longer needed. This is the knapsack backwards loop.',
             },
           ],
         },
         {
           kind: 'para',
           text:
-            'The catch is direction, and it is the most common bug in this chapter. Overwriting a row in place means some of the values you read have already been updated this round. For a 0/1 knapsack that is wrong — an item would be used twice — so the capacity loop runs backwards. For an unbounded knapsack reusing the item is exactly what you want, so the same loop runs forwards. One character, two different problems.',
+            'The tricky part is direction, and it is the most common bug in this chapter. Overwriting a row in place means some of the values you read have already been updated this round. For a 0/1 knapsack that is wrong (an item would be used twice), so the capacity loop runs backwards. For an unbounded knapsack reusing the item is what you want, so the same loop runs forwards. One character, two different problems.',
         },
         {
           kind: 'table',
@@ -791,13 +791,13 @@ return cash`,
         {
           kind: 'para',
           text:
-            'Do this last, and only when memory actually matters. A compressed table is harder to debug and impossible to trace back through, so if you also need to recover which choices were made, keep the full grid.',
+            'Do this last, and only when memory really matters. A compressed table is harder to debug and impossible to trace back through, so if you also need to recover which choices were made, keep the full grid.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'Aligning two DNA sequences millions of characters long with a full table would need terabytes. Hirschberg\'s algorithm keeps only a couple of rows at a time and still recovers the alignment, which is what makes such comparisons possible at all.',
+            'Aligning two DNA sequences millions of characters long with a full table would need terabytes. Hirschberg\'s algorithm keeps only a couple of rows at a time and still recovers the alignment, and that is the only reason such comparisons are possible.',
         },
       ],
     },
@@ -814,8 +814,8 @@ return cash`,
           kind: 'steps',
           items: [
             { title: 'Solve it by brute-force recursion', text: 'Enumerate the choices at each step, ignoring efficiency.' },
-            { title: 'Spot the repeated subproblems', text: 'Which arguments actually vary? Those are your state.' },
-            { title: 'Memoise', text: 'Add a cache keyed on exactly those arguments. You are now polynomial.' },
+            { title: 'Spot the repeated subproblems', text: 'Which arguments change between calls? Those are your state.' },
+            { title: 'Memoise', text: 'Add a cache keyed on just those arguments. Now it runs in polynomial time.' },
             { title: 'Tabulate if useful', text: 'Rewrite as a loop in dependency order to remove the stack.' },
             { title: 'Optimise the space', text: 'Keep only what the transition reads.' },
           ],
@@ -823,22 +823,22 @@ return cash`,
         {
           kind: 'para',
           text:
-            'Write the recursion first, even if you never ship it. A plain recursive function with no table is usually easy to get right, because it only has to express the decision. Once it produces correct answers on a small input, adding memoisation is mechanical, and converting that to a bottom-up table is mechanical again. Going straight to the table is what makes people stare at a blank screen.',
+            'Write the recursion first, even if you never ship it. A plain recursive function with no table is usually easy to get right, because it only has to express the decision. Once it produces correct answers on a small input, adding memoisation is routine, and turning that into a bottom-up table is routine too. Going straight to the table is why people end up staring at a blank screen.',
         },
         {
           kind: 'callout',
           tone: 'key',
-          text: 'In an interview, say the state out loud before writing code: "`dp[i][j]` is the edit distance between the first `i` characters of A and the first `j` of B". Interviewers are assessing whether you can define the state — the loops are mechanical afterwards.',
+          text: 'In an interview, say the state out loud before writing code: "`dp[i][j]` is the edit distance between the first `i` characters of A and the first `j` of B". Interviewers are checking whether you can define the state. The loops are easy after that.',
         },
         {
           kind: 'para',
           text:
-            'If you are stuck, the fastest diagnostic is to compute a tiny case by hand — four or five elements — and write down the table as you fill it. Either you will see the rule, or you will discover that two different situations landed in the same cell, which means the state is missing a dimension.',
+            'If you are stuck, the quickest check is to work out a tiny case by hand (four or five elements) and write down the table as you fill it. Either you will see the rule, or you will discover that two different situations landed in the same cell, which means the state is missing a dimension.',
         },
         {
           kind: 'check',
           question: 'Your memoised solution is still too slow. What is usually wrong?',
-          answer: 'The state has too many dimensions, or a dimension with too large a range. Count the states and multiply by the work per transition — if that exceeds the budget the constraints allow, the state needs rethinking, not micro-optimising.',
+          answer: 'The state has too many dimensions, or a dimension with too large a range. Count the states and multiply by the work per transition. If that is more than the constraints allow, rethink the state instead of tuning small details.',
         },
         {
           kind: 'decide',
@@ -847,15 +847,15 @@ return cash`,
           questions: [
             {
               ask: 'One index, a few choices at each position (stairs, house robber)?',
-              yes: '**1D DP** — `dp[i]` from `dp[i−1]`, `dp[i−2]`.',
+              yes: '**1D DP**: `dp[i]` from `dp[i−1]`, `dp[i−2]`.',
             },
             {
               ask: 'Two sequences, or a grid?',
-              yes: '**2D DP** — `dp[i][j]`.',
+              yes: '**2D DP**: `dp[i][j]`.',
             },
             {
               ask: 'Choosing items under a capacity?',
-              yes: '**Knapsack** — loop capacity backwards for 0/1.',
+              yes: '**Knapsack**: loop capacity backwards for 0/1.',
             },
             {
               ask: 'Is the answer about a range `[i..j]` (palindromes, burst balloons)?',
@@ -866,7 +866,7 @@ return cash`,
               yes: '**Bitmask DP**.',
             },
           ],
-          otherwise: 'Write the recursion with a memo first — the table follows from it.',
+          otherwise: 'Write the recursion with a memo first. The table follows from it.',
         },
       ],
     },
@@ -879,6 +879,6 @@ return cash`,
     'Knapsack is "take or skip"; the inner-loop direction decides 0/1 versus unbounded.',
     'String DP compares two indices and asks whether the characters match.',
     'LIS keeps the smallest tail per length, which is why binary search applies.',
-    'Space reduction follows from how far back the transition reads — but it costs reconstruction.',
+    'Space reduction depends on how far back the transition reads, but you lose the ability to rebuild the answer.',
   ],
 };

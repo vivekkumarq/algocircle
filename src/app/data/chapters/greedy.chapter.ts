@@ -11,7 +11,7 @@ export const GREEDY: Chapter = {
   definition: {
     heading: 'What a greedy algorithm is',
     text:
-      'A **greedy algorithm** builds an answer one decision at a time, always taking what looks best right now and never reconsidering. It produces the shortest code you will write and the easiest solutions to get subtly wrong — so a greedy solution is only finished when you can say **why** the locally best choice is also globally safe.',
+      'A **greedy algorithm** builds an answer one decision at a time, always taking what looks best right now and never reconsidering. The code is usually short, and it is easy to get wrong. A greedy solution is not done until you can say **why** the best choice now is also safe for the whole answer.',
   },
   summary:
     'Take the best-looking choice at each step and never look back. Quick to write and easy to get wrong, so you also learn how to check that each choice is safe.',
@@ -32,17 +32,17 @@ export const GREEDY: Chapter = {
           kind: 'callout',
           tone: 'note',
           title: 'In plain words',
-          text: 'Take the best-looking option right now and never reconsider. It produces the shortest solutions you will write and the easiest ones to get wrong, so most of this chapter is about proving the choice is safe.',
+          text: 'Take the best-looking option right now and never reconsider. The code is short but easy to get wrong, so most of this chapter is about checking that the choice is safe.',
         },
         {
           kind: 'para',
-          text: 'A greedy algorithm builds a solution one decision at a time, always taking what looks best right now and never reconsidering. When it works it is beautifully short — usually a sort followed by a single scan. When it does not, it produces a confident, plausible, wrong answer.',
+          text: 'A greedy algorithm builds a solution one decision at a time, always taking what looks best right now and never reconsidering. When it works, the code is short: usually a sort and then one loop. When it does not, you get an answer that looks right but is wrong.',
         },
         {
           kind: 'callout',
           tone: 'trap',
           title: 'The real danger',
-          text: 'A wrong greedy passes the small examples in the problem statement almost every time. That is why "it worked on the sample" is not evidence, and why the justification matters more here than in any other technique.',
+          text: 'A wrong greedy passes the small examples in the problem statement almost every time. So "it worked on the sample" proves nothing. With greedy, knowing why it works matters more than with any other technique.',
         },
         {
           kind: 'compare',
@@ -71,7 +71,7 @@ export const GREEDY: Chapter = {
           kind: 'callout',
           tone: 'real',
           text:
-            'A cashier giving change takes the largest note or coin that fits, then repeats. With rupee or dollar denominations that greedy habit always gives the fewest pieces — which is exactly why it feels trustworthy, and why the counterexample later in this chapter is so instructive.',
+            'A cashier giving change takes the largest note or coin that fits, then repeats. With rupee or dollar coins this always gives the fewest pieces, so the habit feels safe. Later in this chapter you will see a coin set where it gives the wrong answer.',
         },
       ],
     },
@@ -104,7 +104,7 @@ export const GREEDY: Chapter = {
         },
         {
           kind: 'para',
-          text: 'Worked example — activity selection. Sort by finish time and always take the earliest finisher that still fits. Suppose an optimal schedule starts with some other activity `X`. Your choice `G` finishes no later than `X`, so replacing `X` with `G` cannot conflict with anything that came after `X`. The count is unchanged, so the swapped schedule is still optimal — and it now contains your greedy choice.',
+          text: 'Worked example: activity selection. Sort by finish time and always take the earliest finisher that still fits. Suppose an optimal schedule starts with some other activity `X`. Your choice `G` finishes no later than `X`, so replacing `X` with `G` cannot conflict with anything that came after `X`. The count stays the same, so the new schedule is still optimal, and now it contains your greedy choice.',
         },
         {
           kind: 'callout',
@@ -120,7 +120,7 @@ export const GREEDY: Chapter = {
       blocks: [
         {
           kind: 'para',
-          text: 'Almost every interval problem is solved by choosing what to sort by. Get that right and the scan is five lines; get it wrong and no amount of clever scanning recovers.',
+          text: 'Almost every interval problem is solved by choosing what to sort by. Pick the right one and the loop is five lines. Pick the wrong one and no loop can fix it.',
         },
         {
           kind: 'loop',
@@ -139,7 +139,7 @@ export const GREEDY: Chapter = {
             },
           ],
           exit: 'The taken intervals are a maximum set',
-          caption: 'Finishing earliest leaves the most room for everything after — that is the exchange argument in one line.',
+          caption: 'Finishing earliest leaves the most room for everything after. That is the exchange argument in one line.',
         },
         {
           kind: 'visual',
@@ -228,7 +228,7 @@ for interval in intervals:
         {
           kind: 'para',
           text:
-            'The algorithms below are worth knowing individually, but the reason they are grouped is that each one is a sort followed by a single scan. The whole difficulty is in the sort key — once the right ordering is chosen, the scan never reconsiders anything.',
+            'Each algorithm below is a sort followed by one pass over the data. The hard part is picking what to sort by. Once the order is right, the loop never goes back.',
         },
         {
           kind: 'table',
@@ -239,7 +239,7 @@ for interval in intervals:
             ['Minimum platforms', 'sweep arrivals and departures in time order', 'the peak concurrency is the answer'],
             ['Gas station circuit', 'reset the start when the running tank goes negative', 'no station in the failed stretch can be a valid start'],
             ['Jump game', 'track the furthest index reachable so far', 'reachability is monotone along the array'],
-            ['Coin change, canonical coins', 'take the largest coin that fits', 'holds for systems like 1, 2, 5, 10 — not in general'],
+            ['Coin change, canonical coins', 'take the largest coin that fits', 'works for coins like 1, 2, 5, 10, but not for every set'],
             ['Kruskal MST', 'add the cheapest edge that joins two components', 'the cut property'],
             ['Dijkstra', 'settle the nearest unvisited vertex', 'non-negative weights mean it cannot improve later'],
           ],
@@ -247,7 +247,7 @@ for interval in intervals:
         {
           kind: 'para',
           text:
-            'Notice how much the key matters. Sorting intervals by finishing time gives you the maximum number of non-overlapping intervals; sorting the same intervals by starting time gives you a merge. Same data, same loop, different question, decided entirely by one comparator.',
+            'The sort key decides everything. Sorting intervals by finishing time gives you the maximum number of non-overlapping intervals; sorting the same intervals by starting time gives you a merge. Same data and the same loop, but a different comparator answers a different question.',
         },
         {
           kind: 'visual',
@@ -258,7 +258,7 @@ for interval in intervals:
         {
           kind: 'code',
           language: 'java',
-          caption: 'Gas station - one pass, and the reset is the whole insight',
+          caption: 'Gas station - one pass with a reset',
           source: `int total = 0, tank = 0, start = 0;
 for (int i = 0; i < n; i++) {
     int gain = gas[i] - cost[i];
@@ -287,7 +287,7 @@ return start if total >= 0 else -1`,
         {
           kind: 'callout',
           tone: 'why',
-          text: 'If the tank goes negative at index `i`, then no station between the old start and `i` can be a valid start either — each of those would begin with even less fuel. That is what licenses skipping them all instead of retrying each one.',
+          text: 'If the tank goes negative at index `i`, then no station between the old start and `i` can be a valid start either, because each of them would begin with even less fuel. So you can skip all of them instead of trying each one.',
         },
       ],
     },
@@ -374,7 +374,7 @@ optimal: 5 + 5 + 5        -> 2 coins`,
         {
           kind: 'check',
           question: 'Fractional knapsack is greedy, but 0/1 knapsack is not. What changes?',
-          answer: 'With fractions you can always fill the capacity exactly, so taking the best value-per-weight first can never waste space. With whole items, taking the best ratio can leave a gap that a different combination would have filled — the greedy choice is no longer guaranteed to appear in an optimal solution.',
+          answer: 'With fractions you can always fill the capacity exactly, so taking the best value-per-weight first can never waste space. With whole items, taking the best ratio can leave a gap that a different combination would have filled. The greedy choice is no longer sure to be part of a best answer.',
         },
         {
           kind: 'callout',
@@ -391,7 +391,7 @@ optimal: 5 + 5 + 5        -> 2 coins`,
         {
           kind: 'para',
           text:
-            'A greedy solution is quick to write and easy to get quietly wrong, so the method is mostly about proving the choice before trusting it. The steps below put the proof first for that reason.',
+            'A greedy solution is quick to write and easy to get wrong without noticing. So the steps below check the choice before you trust it.',
         },
         {
           kind: 'steps',
@@ -417,12 +417,12 @@ optimal: 5 + 5 + 5        -> 2 coins`,
         {
           kind: 'para',
           text:
-            'The fastest way to test a greedy idea is to try to break it. Construct a small input where the locally best choice leads somewhere bad; if you cannot after a genuine attempt, the rule is probably safe. If you find one in thirty seconds — as you will with coin change on denominations like one, three and four — you have saved yourself a wrong submission and learned that the problem wants dynamic programming.',
+            'The fastest way to test a greedy idea is to try to break it. Construct a small input where the locally best choice leads somewhere bad; if you honestly cannot, the rule is probably safe. With coins one, three and four you will find one in thirty seconds. That saves you a wrong submission and tells you the problem needs dynamic programming.',
         },
         {
           kind: 'callout',
           tone: 'key',
-          text: 'In an interview, say the rule and the reason together: "sort by end time, because finishing earliest leaves the most room for the rest". That single clause is what distinguishes a justified greedy from a lucky guess.',
+          text: 'In an interview, say the rule and the reason together: "sort by end time, because finishing earliest leaves the most room for the rest". That one reason is what separates a real greedy solution from a lucky guess.',
         },
         {
           kind: 'decide',
@@ -431,7 +431,7 @@ optimal: 5 + 5 + 5        -> 2 coins`,
           questions: [
             {
               ask: 'Does a tiny counterexample break your rule (coins 1, 3, 4 making 6)?',
-              yes: 'Not greedy — use **dynamic programming**.',
+              yes: 'Then greedy is wrong here. Use **dynamic programming**.',
             },
             {
               ask: 'Is it intervals and you want the most that do not overlap?',
@@ -454,7 +454,7 @@ optimal: 5 + 5 + 5        -> 2 coins`,
   keyTakeaways: [
     'Greedy needs the greedy choice property and optimal substructure; the first one is what fails.',
     'The exchange argument is the proof: swap your choice into an optimal solution and show it is no worse.',
-    'For intervals, choosing the sort key is the algorithm — end time to count, start time to merge.',
+    'For intervals, the sort key is the algorithm: end time to count, start time to merge.',
     'Earliest finish wins because it leaves the most room for what follows.',
     'A heap keeps the best choice available when it changes as you go.',
     'Greedy fails when a choice now can block a better combination later.',

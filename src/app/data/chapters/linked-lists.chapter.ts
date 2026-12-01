@@ -11,7 +11,7 @@ export const LINKED_LISTS: Chapter = {
   definition: {
     heading: 'What a linked list is',
     text:
-      'A **linked list** is a chain of nodes, each holding a value and a reference to the next node. Nothing is contiguous, so there is no index arithmetic: reaching position `k` means walking `k` links, which is `O(n)`. In exchange, inserting or removing a node costs `O(1)` once you hold the node before it — the opposite trade to an array.',
+      'A **linked list** is a chain of nodes, each holding a value and a reference to the next node. Nothing is contiguous, so there is no index arithmetic: reaching position `k` means walking `k` links, which is `O(n)`. In exchange, inserting or removing a node costs `O(1)` once you hold the node before it, the opposite trade to an array.',
   },
   summary:
     'Items joined by pointers instead of sitting side by side. Reverse a list, find its middle, spot a loop, and rewire nodes without losing track of any of them.',
@@ -32,11 +32,11 @@ export const LINKED_LISTS: Chapter = {
           kind: 'callout',
           tone: 'note',
           title: 'In plain words',
-          text: 'Instead of a row of boxes side by side, imagine a chain where each box holds an arrow pointing at the next one. Rearranging the chain is easy; finding the tenth box is not.',
+          text: 'Instead of a row of boxes side by side, think of a chain where each box holds an arrow pointing at the next one. Rearranging the chain is easy; finding the tenth box is not.',
         },
         {
           kind: 'para',
-          text: 'A linked list is a chain of nodes. Each node holds a value and a reference to the next node. There is no contiguous block and no index arithmetic — the only way to reach the fifth element is to walk through the first four.',
+          text: 'A linked list is a chain of nodes. Each node holds a value and a reference to the next node. There is no contiguous block and no index arithmetic. The only way to reach the fifth element is to walk through the first four.',
         },
         {
           kind: 'diagram',
@@ -76,14 +76,14 @@ export const LINKED_LISTS: Chapter = {
             ['Insert or delete after a known node', '`O(n)`', '`O(1)`'],
             ['Search by value', '`O(n)`', '`O(n)`'],
             ['Memory per element', 'just the value', 'value plus a reference'],
-            ['Cache behaviour', 'excellent', 'poor — nodes are scattered'],
+            ['Cache behaviour', 'excellent', 'poor: nodes are scattered'],
           ],
         },
         {
           kind: 'callout',
           tone: 'trap',
-          title: 'Linked lists are rarer in practice than in interviews',
-          text: 'A dynamic array beats a linked list for most real workloads, because pointer chasing defeats the cache. Lists earn their place when you hold a reference to the node itself and splice in `O(1)` — which is exactly what an LRU cache needs.',
+          title: 'Linked lists are rarer in real code than in interviews',
+          text: 'A dynamic array beats a linked list for most real workloads, because following pointers works badly with the cache. Lists are worth it when you hold a reference to the node itself and splice in `O(1)`, which is what an LRU cache needs.',
         },
       ],
     },
@@ -94,7 +94,7 @@ export const LINKED_LISTS: Chapter = {
         {
           kind: 'para',
           text:
-            'Walking a list is the loop everything else is built from, and it has exactly one hazard: you are standing on the only thing holding the rest of the chain. An array lets you revisit `a[i - 1]` whenever you like; a list does not. Once you overwrite a `next` pointer, whatever it referred to is unreachable unless you saved it first.',
+            'Walking a list is the loop everything else is built from, and it has one danger: you are standing on the only thing holding the rest of the chain. An array lets you revisit `a[i - 1]` whenever you like; a list does not. Once you overwrite a `next` pointer, whatever it referred to is unreachable unless you saved it first.',
         },
         {
           kind: 'code',
@@ -141,18 +141,18 @@ while node:
 <path class="dg-line" marker-end="url(#ah)" d="M522 74 L560 74" />
 <text x="580" y="79" class="dg-s" text-anchor="start">null</text>
 <path class="dg-thin" d="M40 114 q0 6 6 6 H275 q6 0 6 6 q0 -6 6 -6 H516 q6 0 6 -6" />
-<text x="281" y="140" class="dg-m" text-anchor="middle">reaching position k costs k steps — there is no a[k]</text>`,
+<text x="281" y="140" class="dg-m" text-anchor="middle">reaching position k costs k steps: there is no a[k]</text>`,
         },
         {
           kind: 'para',
           text:
-            'This is why list code looks so repetitive — save, rewire, advance, in that order every time. The discipline is not stylistic. Swapping the first two lines is the single most common way to lose half a list, and because the program keeps running and simply produces a shorter list, it is easy to miss.',
+            'This is why list code looks so repetitive: save, rewire, advance, in that order every time. The order is not about style. Swapping the first two lines is the most common way to lose half a list, and because the program keeps running and just produces a shorter list, it is easy to miss.',
         },
         {
           kind: 'callout',
           tone: 'key',
           title: 'Never lose the rest of the list',
-          text: 'Before you overwrite `node.next`, save it. Reassigning a link without keeping the tail somewhere is how the remainder of the list becomes unreachable — the single most common linked-list bug.',
+          text: 'Before you overwrite `node.next`, save it. Reassigning a link without keeping the tail somewhere is how the rest of the list gets lost. It is the most common linked-list bug.',
         },
         {
           kind: 'code',
@@ -183,7 +183,7 @@ node = ahead`,
           kind: 'callout',
           tone: 'real',
           text:
-            'A music player\'s "next track" button follows a pointer from the current song to the next one. It never needs the playlist\'s length or an index — just where it is now and what comes after.',
+            'A music player\'s "next track" button follows a pointer from the current song to the next one. It never needs the playlist\'s length or an index, only where it is now and what comes after.',
         },
       ],
     },
@@ -259,7 +259,7 @@ end:     null <- 1 <- 2 <- 3
         {
           kind: 'code',
           language: 'java',
-          caption: 'Recursive reversal - elegant, but O(n) stack',
+          caption: 'Recursive reversal - shorter, but O(n) stack',
           source: `ListNode reverse(ListNode head) {
     if (head == null || head.next == null) return head;
     ListNode newHead = reverse(head.next);   // trust: the rest is reversed
@@ -289,7 +289,7 @@ end:     null <- 1 <- 2 <- 3
           kind: 'callout',
           tone: 'real',
           text:
-            'Mark-and-sweep garbage collectors use pointer reversal (the Deutsch-Schorr-Waite algorithm) to walk very deep object graphs without a stack: each pointer is flipped to point back at its parent on the way down and flipped back on the way up — list reversal, applied to memory itself.',
+            'Mark-and-sweep garbage collectors use pointer reversal (the Deutsch-Schorr-Waite algorithm) to walk very deep object graphs without a stack: each pointer is flipped to point back at its parent on the way down and flipped back on the way up. It is list reversal, used on memory itself.',
         },
       ],
     },
@@ -305,7 +305,7 @@ end:     null <- 1 <- 2 <- 3
           kind: 'figure',
           height: 165,
           label: 'A list with a slow pointer at position three and a fast pointer at position six',
-          caption: 'One pointer moves twice as fast; the gap between them is the whole trick.',
+          caption: 'One pointer moves twice as fast, and the gap between them does the work.',
           body: `<defs>
   <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path class="dg-head" d="M0 0 L10 5 L0 10 z" />
@@ -338,7 +338,7 @@ end:     null <- 1 <- 2 <- 3
 <text x="478" y="50" class="dg-m" text-anchor="middle">fast</text>
 <path class="dg-line" marker-end="url(#ah)" d="M268 56 L268 64" />
 <path class="dg-line" marker-end="url(#ah)" d="M478 56 L478 64" />
-<text x="30" y="132" class="dg-s" text-anchor="start">slow has taken 3 steps, fast has taken 6 — twice as many</text>
+<text x="30" y="132" class="dg-s" text-anchor="start">slow has taken 3 steps, fast has taken 6, twice as many</text>
 <text x="30" y="150" class="dg-s" text-anchor="start">when fast runs off the end, slow is exactly halfway</text>`,
         },
         {
@@ -407,7 +407,7 @@ return trail`,
       blocks: [
         {
           kind: 'para',
-          text: 'If a list has a loop, a pointer moving two steps per iteration must eventually land on one moving a single step — the gap between them changes by exactly one each round, so it cannot skip over zero.',
+          text: 'If a list has a loop, a pointer moving two steps per iteration must at some point land on one moving a single step. The gap between them changes by one each round, so it cannot skip over zero.',
         },
         {
           kind: 'visual',
@@ -463,7 +463,7 @@ return probe     # the first node of the cycle`,
           kind: 'callout',
           tone: 'why',
           title: 'Why resetting to the head works',
-          text: 'Let `a` be the distance from head to the cycle entry and `b` the distance from the entry to the meeting point. When they meet, the fast pointer has travelled exactly twice the slow one, and the arithmetic reduces to: the distance from the head to the entry equals the distance from the meeting point to the entry, going forward. So two pointers moving one step each meet precisely at the entry.',
+          text: 'Let `a` be the distance from head to the cycle entry and `b` the distance from the entry to the meeting point. When they meet, the fast pointer has travelled twice as far as the slow one, and the arithmetic reduces to: the distance from the head to the entry equals the distance from the meeting point to the entry, going forward. So two pointers moving one step each meet right at the entry.',
         },
         {
           kind: 'diagram',
@@ -477,7 +477,7 @@ a = c  (mod cycle length), which is why both walkers arrive together`,
           kind: 'callout',
           tone: 'real',
           text:
-            'Tortoise-and-hare cycle detection (Floyd\'s algorithm) is used well beyond lists: Pollard\'s rho integer factorisation finds a repeating value in a pseudo-random sequence with exactly this trick, and it is a standard way to detect loops in any "follow the next pointer" data.',
+            'Tortoise-and-hare cycle detection (Floyd\'s algorithm) is used well beyond lists: Pollard\'s rho integer factorisation finds a repeating value in a pseudo-random sequence with this same method, and it is a standard way to detect loops in any "follow the next pointer" data.',
         },
       ],
     },
@@ -487,7 +487,7 @@ a = c  (mod cycle length), which is why both walkers arrive together`,
       blocks: [
         {
           kind: 'para',
-          text: 'Operations at the front of a list need special handling — unless you create a fake node in front of it. Then the real head is just "the node after the dummy", and every case becomes the general case.',
+          text: 'Operations at the front of a list need special handling, unless you create a fake node in front of it. Then the real head is just "the node after the dummy", and every case becomes the general case.',
         },
         {
           kind: 'figure',
@@ -525,7 +525,7 @@ a = c  (mod cycle length), which is why both walkers arrive together`,
 <text x="402" y="159.5" class="dg-t" text-anchor="middle">9</text>
 <path class="dg-line" marker-end="url(#ah)" d="M58 136 Q154 102 250 136" />
 <text x="154" y="100" class="dg-s" text-anchor="middle"></text>
-<text x="300" y="192" class="dg-s" text-anchor="middle">return dummy.next — correct even when the first node went</text>`,
+<text x="300" y="192" class="dg-s" text-anchor="middle">return dummy.next: correct even when the first node went</text>`,
         },
         {
           kind: 'code',
@@ -558,7 +558,7 @@ return dummy.next   # correct even if the original head was removed`,
         {
           kind: 'callout',
           tone: 'key',
-          text: 'Any time a problem involves deleting, inserting or merging at the front, start with a dummy node. It removes a branch, an edge case, and a class of null-pointer bugs — and it costs one allocation.',
+          text: 'Any time a problem involves deleting, inserting or merging at the front, start with a dummy node. It removes a branch, an edge case and a whole group of null-pointer bugs, and it costs one allocation.',
         },
         {
           kind: 'code',
@@ -593,7 +593,7 @@ return dummy.next`,
           kind: 'callout',
           tone: 'real',
           text:
-            'The Linux kernel\'s linked lists are circular with a sentinel head node, for exactly the reason given here: inserting and deleting at the front or the back need no special cases, which matters in code that runs millions of times a second.',
+            'The Linux kernel\'s linked lists are circular with a sentinel head node, for the reason given here: inserting and deleting at the front or the back need no special cases, which matters in code that runs millions of times a second.',
         },
       ],
     },
@@ -603,7 +603,7 @@ return dummy.next`,
       blocks: [
         {
           kind: 'para',
-          text: 'Merge sort is the natural fit. Splitting is `O(1)` once you have the middle, merging is the routine above, and — unlike arrays — no auxiliary array is needed, so the extra space is only the recursion stack.',
+          text: 'Merge sort is the natural fit. Splitting is `O(1)` once you have the middle, merging is the routine above, and unlike with arrays no extra array is needed, so the extra space is only the recursion stack.',
         },
         {
           kind: 'figure',
@@ -677,13 +677,13 @@ return dummy.next`,
           kind: 'callout',
           tone: 'real',
           text:
-            'Sorting a large file of records that you can only read front to back — a tape backup historically, or a log on disk today — is merge sort on a list: split, sort the halves, merge by walking both in order.',
+            'Sorting a large file of records that you can only read front to back (a tape backup in the past, or a log on disk today) is merge sort on a list: split, sort the halves, merge by walking both in order.',
         },
       ],
     },
     {
       id: 'lru',
-      title: 'LRU cache: where linked lists genuinely win',
+      title: 'LRU cache: where linked lists really win',
       blocks: [
         {
           kind: 'para',
@@ -702,7 +702,7 @@ return dummy.next`,
             {
               title: 'Doubly linked list gives you',
               points: [
-                'Move a node to the front in `O(1)` — if you hold the node.',
+                'Move a node to the front in `O(1)`, if you hold the node.',
                 'But finding a node by key is `O(n)`.',
               ],
             },
@@ -740,7 +740,7 @@ return dummy.next`,
         {
           kind: 'para',
           text:
-            'Linked-list bugs cluster in the same few places: the empty list, a list of one, the head itself, and the moment a pointer is overwritten. Before you call one finished, walk it through a two-node example by hand — most of these questions answer themselves on a drawing.',
+            'Linked-list bugs cluster in the same few places: the empty list, a list of one, the head itself, and the moment a pointer is overwritten. Before you call one finished, walk it through a two-node example by hand. A quick drawing answers most of these questions.',
         },
         {
           kind: 'list',
@@ -749,8 +749,8 @@ return dummy.next`,
             'Did I save `next` before overwriting a link?',
             'Would a dummy head remove my front-of-list special case?',
             'Have I tested an empty list, one node and two nodes?',
-            'Are all my null checks in the right order — `fast != null && fast.next != null`?',
-            'For even lengths, which middle do I actually want?',
+            'Are all my null checks in the right order, like `fast != null && fast.next != null`?',
+            'For even lengths, which middle do I want?',
             'Does my recursion depth match the list length, and can the stack take it?',
             'Did I leave a dangling `next` that should have been set to null?',
           ],
@@ -779,7 +779,7 @@ return dummy.next`,
             },
             {
               ask: 'Do you need lookup by key and `O(1)` move-to-front?',
-              yes: '**Hash map + doubly linked list** — the LRU cache.',
+              yes: '**Hash map + doubly linked list**: the LRU cache.',
             },
           ],
           otherwise: 'A plain traversal: `while (cur != null) cur = cur.next`.',

@@ -20,13 +20,13 @@ export const ADVANCED: Chapter = {
     'Choose between a Fenwick tree, a segment tree and a prefix-sum array',
     'Explain lazy propagation and what problem it solves',
     'Use a sparse table for immutable range minimum queries',
-    'Recognise where Bloom filters, skip lists and balanced BSTs are actually used',
+    'Recognise where Bloom filters, skip lists and balanced BSTs are used',
   ],
   prerequisites: ['dynamic-programming', 'graphs'],
   sections: [
     {
       id: 'when',
-      title: 'When you actually need these',
+      title: 'When you need these',
       blocks: [
         {
           kind: 'callout',
@@ -55,13 +55,13 @@ export const ADVANCED: Chapter = {
         {
           kind: 'callout',
           tone: 'key',
-          text: 'These rarely decide an SDE-1 interview. They decide competitive rounds, senior system-heavy questions, and the follow-up "now the array changes between queries" — which is precisely the question a prefix-sum array cannot survive.',
+          text: 'These rarely decide an SDE-1 interview. They decide competitive rounds, senior system-heavy questions, and the follow-up "now the array changes between queries", which a prefix-sum array cannot handle.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'A live leaderboard where scores change every second and players ask "what is my rank?" is exactly this situation: many updates, many range queries. Rescanning every player on each request stops working long before the leaderboard gets large.',
+            'A live leaderboard where scores change every second and players ask "what is my rank?" is this situation: many updates, many range queries. Rescanning every player on each request stops working long before the leaderboard gets large.',
         },
       ],
     },
@@ -88,7 +88,7 @@ export const ADVANCED: Chapter = {
               then: 'Step down: `node = node.child[c]`',
             },
           ],
-          exit: 'Mark `node` as the end of a word — `O(length)`, independent of how many words are stored',
+          exit: 'Mark `node` as the end of a word. This is `O(length)`, independent of how many words are stored',
         },
         {
           kind: 'diagram',
@@ -165,8 +165,8 @@ def starts_with(root: TrieNode, prefix: str) -> bool:
             {
               title: 'Trie beats a hash set when',
               points: [
-                'You need prefix queries — autocomplete, "starts with".',
-                'You want words in sorted order for free.',
+                'You need prefix queries: autocomplete, "starts with".',
+                'You want words in sorted order without extra work.',
                 'Many words share long prefixes, so nodes are reused.',
                 'You are walking a grid and pruning by prefix (word search).',
               ],
@@ -175,7 +175,7 @@ def starts_with(root: TrieNode, prefix: str) -> bool:
               title: 'A hash set is better when',
               points: [
                 'You only ever ask for exact membership.',
-                'The alphabet is large — 26 pointers per node is expensive.',
+                'The alphabet is large. One pointer per letter in every node gets expensive.',
                 'Words share little, so the trie degenerates.',
               ],
             },
@@ -195,7 +195,7 @@ def starts_with(root: TrieNode, prefix: str) -> bool:
       blocks: [
         {
           kind: 'para',
-          text: 'A Fenwick tree answers prefix sums with point updates, both in `O(log n)`, in a single array with no child pointers. It is the shortest useful data structure in this chapter — about ten lines.',
+          text: 'A Fenwick tree answers prefix sums with point updates, both in `O(log n)`, in a single array with no child pointers. It is the shortest data structure in this chapter, about ten lines.',
         },
         {
           kind: 'code',
@@ -244,7 +244,7 @@ def range_sum(l: int, r: int) -> int:
           kind: 'callout',
           tone: 'why',
           title: 'What `i & -i` is doing',
-          text: 'It isolates the lowest set bit. Index `i` is responsible for a block of exactly that many elements, so adding it jumps to the next block that covers you, and subtracting it walks down to the previous disjoint block. Both loops therefore run once per set bit — at most `log n` steps.',
+          text: 'It isolates the lowest set bit. Index `i` is responsible for a block of exactly that many elements, so adding it jumps to the next block that covers you, and subtracting it walks down to the previous disjoint block. So both loops run once per set bit, which is at most `log n` steps.',
         },
         {
           kind: 'diagram',
@@ -257,7 +257,7 @@ prefixSum(7) = tree[7] + tree[6] + tree[4]
         {
           kind: 'callout',
           tone: 'trap',
-          text: 'Fenwick trees are 1-indexed by construction. Mixing 0-indexed input with the internal indexing is the standard bug — convert at the boundary, as the `i++` above does, and never in the middle.',
+          text: 'Fenwick trees are 1-indexed by construction. Mixing 0-indexed input with the internal indexing is the usual bug. Convert at the boundary, as the `i++` above does, and never in the middle.',
         },
         {
           kind: 'callout',
@@ -339,13 +339,13 @@ prefixSum(7) = tree[7] + tree[6] + tree[4]
         {
           kind: 'callout',
           tone: 'key',
-          text: 'Rule of thumb: if the query is a sum and updates are point updates, use a Fenwick tree. If the query is a minimum, a maximum, or anything custom — or updates cover ranges — use a segment tree.',
+          text: 'Rule of thumb: if the query is a sum and updates are point updates, use a Fenwick tree. If the query is a minimum, a maximum, or anything custom, or if updates cover ranges, use a segment tree.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'A monitoring tool that answers "what was the peak memory use between 14:05 and 14:20?" over a day of per-second samples, while new samples keep arriving, is a range-maximum query with updates — the job segment trees were built for.',
+            'A monitoring tool that answers "what was the peak memory use between 14:05 and 14:20?" over a day of per-second samples, while new samples keep arriving, is a range-maximum query with updates. That is what segment trees are for.',
         },
       ],
     },
@@ -369,7 +369,7 @@ prefixSum(7) = tree[7] + tree[6] + tree[4]
         {
           kind: 'callout',
           tone: 'why',
-          text: 'The invariant is: a node\'s stored aggregate is already correct, but its children may not yet reflect a pending update. Every operation that needs to see inside a node must push first — get that wrong and the answers are subtly stale rather than obviously broken.',
+          text: 'The invariant is: a node\'s stored aggregate is already correct, but its children may not yet reflect a pending update. Every operation that needs to see inside a node must push first. Get that wrong and the answers come out slightly out of date, which is much harder to spot than a crash.',
         },
         {
           kind: 'callout',
@@ -385,7 +385,7 @@ prefixSum(7) = tree[7] + tree[6] + tree[4]
       blocks: [
         {
           kind: 'para',
-          text: 'When the array never changes and the operation is **idempotent** — minimum, maximum, gcd — you can precompute answers for every power-of-two length and answer any query in `O(1)`.',
+          text: 'When the array never changes and the operation is **idempotent** (minimum, maximum, gcd), you can precompute answers for every power-of-two length and answer any query in `O(1)`.',
         },
         {
           kind: 'code',
@@ -416,7 +416,7 @@ def query(l: int, r: int) -> int:       # inclusive
         },
         {
           kind: 'diagram',
-          caption: 'Two overlapping blocks cover the range. Overlap is harmless for min and max — that is what idempotent means.',
+          caption: 'Two overlapping blocks cover the range. Overlap does no harm for min and max. That is what idempotent means.',
           art: `query [2, 8],  length 7,  largest power of two = 4
 
       [2 ...... 5]
@@ -432,7 +432,7 @@ def query(l: int, r: int) -> int:       # inclusive
           kind: 'callout',
           tone: 'real',
           text:
-            'Tools that answer "what was the lowest price in any period" over a fixed historical dataset — a year of closing prices that will never change again — precompute a sparse table once and answer each query instantly. The same structure speeds up lowest-common-ancestor queries on fixed trees.',
+            'Tools that answer "what was the lowest price in any period" over a fixed historical dataset, say a year of closing prices that will never change, precompute a sparse table once and answer each query instantly. The same structure speeds up lowest-common-ancestor queries on fixed trees.',
         },
       ],
     },
@@ -447,19 +447,19 @@ def query(l: int, r: int) -> int:       # inclusive
             ['AVL tree', 'strict balance, rotations on insert and delete', 'when lookups dominate and worst-case height must be tight'],
             ['Red-black tree', 'looser balance, fewer rotations', 'Java `TreeMap`, C++ `std::map`, most language libraries'],
             ['B-tree / B+ tree', 'wide nodes matching a disk page', 'database and filesystem indexes'],
-            ['Skip list', 'layered linked lists, balance by randomisation', 'Redis sorted sets — simpler than a balanced tree to implement'],
+            ['Skip list', 'layered linked lists, balance by randomisation', 'Redis sorted sets, because it is simpler to write than a balanced tree'],
             ['Bloom filter', 'bit array plus k hash functions', 'a cheap "definitely not present" pre-check before an expensive lookup'],
           ],
         },
         {
           kind: 'callout',
           tone: 'note',
-          title: 'What a Bloom filter actually promises',
-          text: 'It can say "definitely not in the set" or "probably in the set". False positives happen; false negatives never do. That asymmetry is exactly what makes it useful in front of a slow store — a negative answer skips the lookup entirely and is always trustworthy.',
+          title: 'What a Bloom filter promises',
+          text: 'It can say "definitely not in the set" or "probably in the set". False positives happen; false negatives never do. That is why it is useful in front of a slow store: a "no" lets you skip the lookup, and a "no" is always right.',
         },
         {
           kind: 'para',
-          text: 'You will not implement these in an interview. Knowing what each guarantees, and that `TreeMap` is a red-black tree with `O(log n)` bounds, is what actually comes up.',
+          text: 'You will not implement these in an interview. Knowing what each guarantees, and that `TreeMap` is a red-black tree with `O(log n)` bounds, is what comes up.',
         },
       ],
     },
@@ -479,7 +479,7 @@ def query(l: int, r: int) -> int:       # inclusive
         },
         {
           kind: 'para',
-          text: 'A suffix array plus its LCP array answers "longest repeated substring", "number of distinct substrings" and "longest common substring of two strings". Aho-Corasick is a trie with KMP-style failure links, which is what makes multi-pattern search linear rather than one pass per pattern.',
+          text: 'A suffix array plus its LCP array answers "longest repeated substring", "number of distinct substrings" and "longest common substring of two strings". Aho-Corasick is a trie with KMP-style failure links, so it finds many patterns in one pass instead of one pass per pattern.',
         },
         {
           kind: 'callout',
@@ -496,13 +496,13 @@ def query(l: int, r: int) -> int:       # inclusive
         {
           kind: 'para',
           text:
-            'Knowing these structures is one thing; recognising which one a problem is asking for, under time pressure, is another. The mapping is more mechanical than it feels — the operation you need repeatedly usually names the structure by itself.',
+            'Knowing these structures is one thing. Spotting which one a problem wants, under time pressure, is harder. It is easier than it looks: the operation you need again and again usually tells you the structure.',
         },
         {
           kind: 'steps',
           items: [
-            { title: 'Does the data change?', text: 'No — prefix sums or a sparse table. Yes — a Fenwick or segment tree.' },
-            { title: 'What is the operation?', text: 'Sum with point updates — Fenwick. Anything else — segment tree.' },
+            { title: 'Does the data change?', text: 'No: prefix sums or a sparse table. Yes: a Fenwick or segment tree.' },
+            { title: 'What is the operation?', text: 'Sum with point updates: Fenwick. Anything else: segment tree.' },
             { title: 'Do updates cover ranges?', text: 'Then you need lazy propagation.' },
             { title: 'Are the keys strings with shared prefixes?', text: 'Trie.' },
             { title: 'Is it connectivity that only ever merges?', text: 'Disjoint set union.' },
@@ -517,7 +517,7 @@ def query(l: int, r: int) -> int:       # inclusive
         {
           kind: 'callout',
           tone: 'key',
-          text: 'Reach for the simplest structure that answers the query. A prefix-sum array beats a segment tree whenever the data is static — and choosing the heavier structure unnecessarily is itself a mark against you.',
+          text: 'Reach for the simplest structure that answers the query. A prefix-sum array beats a segment tree whenever the data never changes, and picking the heavier one for no reason counts against you.',
         },
         {
           kind: 'check',
@@ -535,7 +535,7 @@ def query(l: int, r: int) -> int:       # inclusive
             },
             {
               ask: 'Prefix sums with point updates?',
-              yes: '**Fenwick tree** — short and fast.',
+              yes: '**Fenwick tree**. Short and fast.',
             },
             {
               ask: 'Range sum / min / max with updates, maybe range updates?',
@@ -543,7 +543,7 @@ def query(l: int, r: int) -> int:       # inclusive
             },
             {
               ask: 'Range min / max, no updates, very many queries?',
-              yes: '**Sparse table** — `O(1)` per query.',
+              yes: '**Sparse table**, `O(1)` per query.',
             },
             {
               ask: 'Groups that keep merging, and “are these connected?”',
@@ -560,11 +560,11 @@ def query(l: int, r: int) -> int:       # inclusive
     },
   ],
   keyTakeaways: [
-    'These structures exist for repeated range or prefix queries — that is the trigger to reach for them.',
+    'These structures exist for repeated range or prefix queries. That is the sign to use them.',
     'A trie indexes by prefix, so cost depends on word length, not on how many words are stored.',
     'A Fenwick tree gives prefix sums with point updates in ten lines; `i & -i` walks the blocks.',
     'A segment tree handles any associative operation and, with lazy propagation, range updates.',
-    'Sparse tables answer immutable min, max and gcd queries in `O(1)` — never sums.',
+    'Sparse tables answer immutable min, max and gcd queries in `O(1)`, but not sums.',
     'Balanced trees back the ordered maps in every standard library.',
     'A Bloom filter can be wrong about presence but never about absence.',
     'Always choose the simplest structure that answers the query.',

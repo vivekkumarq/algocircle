@@ -9,9 +9,9 @@ export const FOUNDATIONS: Chapter = {
   stage: 'foundations',
   readingMinutes: 26,
   definition: {
-    heading: 'What the machinery underneath is',
+    heading: 'What is going on underneath',
     text:
-      'Every algorithm is built from four things: **variables** (named boxes of memory), **references** (a box holding the address of another box rather than a copy), **functions** (a named block of work you can call), and the **call stack** (the pile of paused functions waiting for the one on top to return). Knowing exactly what each one costs is what lets you reason about an algorithm instead of guessing.',
+      'Every algorithm is built from four things: **variables** (named boxes of memory), **references** (a box holding the address of another box rather than a copy), **functions** (a named block of work you can call), and the **call stack** (the pile of paused functions waiting for the one on top to return). Once you know what each one costs, you can reason about an algorithm instead of guessing.',
   },
   summary:
     'How your code really runs: where values live in memory, what a reference is, why arrays are fast, and what the call stack is doing while a function calls itself.',
@@ -32,7 +32,7 @@ export const FOUNDATIONS: Chapter = {
           kind: 'callout',
           tone: 'note',
           title: 'In plain words',
-          text: 'Before any algorithm, you need to know what your program is doing with memory. This chapter is the machinery underneath: where a value actually lives, what a name really points at, and what happens while a function is calling itself.',
+          text: 'Before any algorithm, you need to know what your program is doing with memory. This chapter covers what happens underneath: where a value lives, what a name points at, and what happens while a function is calling itself.',
         },
         {
           kind: 'para',
@@ -41,9 +41,9 @@ export const FOUNDATIONS: Chapter = {
         {
           kind: 'table',
           caption: 'Typical sizes. Exact values vary by language and platform; the orders of magnitude do not.',
-          headers: ['Type', 'Bytes', 'Range or meaning', 'Where it bites you'],
+          headers: ['Type', 'Bytes', 'Range or meaning', 'Where it goes wrong'],
           rows: [
-            ['`int` (32-bit)', '4', 'about -2.1 billion to 2.1 billion', 'sums of large arrays overflow silently'],
+            ['`int` (32-bit)', '4', 'about -2.1 billion to 2.1 billion', 'sums of large arrays overflow with no error'],
             ['`long` (64-bit)', '8', 'about -9.2 x 10^18 to 9.2 x 10^18', 'the usual fix for overflow'],
             ['`double`', '8', 'approximate real numbers', '`0.1 + 0.2 != 0.3`; never compare with `==`'],
             ['`char`', '1-2', 'a single character code', 'letters can be used as array indices'],
@@ -53,8 +53,8 @@ export const FOUNDATIONS: Chapter = {
         {
           kind: 'callout',
           tone: 'trap',
-          title: 'Integer overflow is silent',
-          text: 'Adding one to the largest `int` does not raise an error — it wraps around to the smallest. Summing an array of a hundred thousand values near a billion each overflows long before you notice. When totals can be large, use a 64-bit type.',
+          title: 'Integer overflow gives no error',
+          text: 'Adding one to the largest `int` does not raise an error. It wraps around to the smallest. Summing an array of a hundred thousand values near a billion each overflows long before you notice. When totals can be large, use a 64-bit type.',
         },
         {
           kind: 'code',
@@ -79,17 +79,17 @@ print(a + b)              # 4000000000 — Python integers grow as needed
           kind: 'callout',
           tone: 'real',
           text:
-            'The Ariane 5 rocket was lost in 1996 because a 64-bit floating-point value was converted into a 16-bit integer that could not hold it. The same class of bug still turns up whenever a counter, a timestamp or an amount of money is stored in a type too small for the largest value it will ever reach — which is why money is stored as whole paise or cents in a 64-bit integer, never as a float.',
+            'The Ariane 5 rocket was lost in 1996 because a 64-bit floating-point value was converted into a 16-bit integer that could not hold it. The same class of bug still turns up whenever a counter, a timestamp or an amount of money is stored in a type too small for the largest value it will ever reach. That is why money is stored as whole paise or cents in a 64-bit integer, never as a float.',
         },
       ],
     },
     {
       id: 'memory-model',
-      title: 'Where your data actually lives',
+      title: 'Where your data lives',
       blocks: [
         {
           kind: 'para',
-          text: 'Memory is one enormous numbered sequence of bytes. Your program uses two regions of it differently, and almost every confusing bug in early DSA work comes from not knowing which one is in play.',
+          text: 'Memory is one very long numbered row of bytes. Your program uses two regions of it differently, and almost every confusing bug in early DSA work comes from not knowing which one is in play.',
         },
         {
           kind: 'diagram',
@@ -114,7 +114,7 @@ print(a + b)              # 4000000000 — Python integers grow as needed
                 'Holds parameters, local variables and the return address.',
                 'Freed automatically the instant the function returns.',
                 'Very fast: allocation is moving a pointer.',
-                'Small — a few megabytes. Deep recursion overflows it.',
+                'Small: a few megabytes. Deep recursion overflows it.',
               ],
             },
             {
@@ -124,7 +124,7 @@ print(a + b)              # 4000000000 — Python integers grow as needed
                 'Reached through a reference stored on the stack.',
                 'Freed by a garbage collector, or by you in C++.',
                 'Slower to allocate; can fragment.',
-                'Large — limited by available RAM.',
+                'Large: limited by available RAM.',
               ],
             },
           ],
@@ -148,7 +148,7 @@ print(a + b)              # 4000000000 — Python integers grow as needed
       blocks: [
         {
           kind: 'para',
-          text: 'When you assign one variable to another, does the data get copied, or do both names now point at the same data? The answer depends on the type, and getting it wrong produces bugs that look like magic.',
+          text: 'When you assign one variable to another, does the data get copied, or do both names now point at the same data? The answer depends on the type, and getting it wrong causes bugs that are very confusing.',
         },
         {
           kind: 'code',
@@ -195,7 +195,7 @@ c = a[:]              # this is how you ask for a copy`,
           kind: 'callout',
           tone: 'trap',
           title: 'The bug this causes',
-          text: 'Building a list of results in backtracking and adding the *same* working list each time gives you a result full of identical entries — every element is the same reference, and the last mutation overwrote them all. The fix is to add a **copy**: `result.add(new ArrayList<>(current))`.',
+          text: 'Building a list of results in backtracking and adding the *same* working list each time gives you a result full of identical entries. Every element is the same reference, and the last change overwrote them all. The fix is to add a **copy**: `result.add(new ArrayList<>(current))`.',
         },
         {
           kind: 'check',
@@ -206,7 +206,7 @@ c = a[:]              # this is how you ask for a copy`,
           kind: 'callout',
           tone: 'real',
           text:
-            'A shopping cart page that shows one list of items but lets you edit a copy before checkout is a value-versus-reference decision. Hand the edit form a reference to the real cart and every half-finished change leaks into the order; hand it a copy and "Cancel" works. Frameworks such as React insist on new objects rather than mutated ones for the same reason — a changed reference is how they notice that something changed at all.',
+            'A shopping cart page that shows one list of items but lets you edit a copy before checkout is a value-versus-reference decision. Hand the edit form a reference to the real cart and every half-finished change leaks into the order; hand it a copy and "Cancel" works. Frameworks such as React want new objects rather than changed ones for the same reason: a new reference is how they notice that something changed.',
         },
       ],
     },
@@ -248,7 +248,7 @@ a[3]  ->  1000 + 3 * 4  =  1012  ->  8`,
           kind: 'callout',
           tone: 'why',
           title: 'Why this matters later',
-          text: 'When you meet a linked list, every one of these properties flips: O(n) to reach an index, O(1) to insert once you are there, no fixed size, and poor cache behaviour. Neither is better — they are opposite trade-offs, and the question is always which one your problem needs.',
+          text: 'When you meet a linked list, every one of these properties flips: O(n) to reach an index, O(1) to insert once you are there, no fixed size, and poor cache behaviour. Neither is better. They are opposite trade-offs, and the question is always which one your problem needs.',
         },
       ],
     },
@@ -258,7 +258,7 @@ a[3]  ->  1000 + 3 * 4  =  1012  ->  8`,
       blocks: [
         {
           kind: 'para',
-          text: 'A string is an array of characters with extra convenience. In Java, Python and C#, strings are **immutable** — every operation that appears to modify one actually builds a new string.',
+          text: 'A string is an array of characters with some extra helpers. In Java, Python and C#, strings are **immutable**: every operation that seems to change one really builds a new string.',
         },
         {
           kind: 'code',
@@ -287,7 +287,7 @@ s = ''.join(parts)`,
         },
         {
           kind: 'para',
-          text: 'For n = 100,000 the first loop performs billions of character copies and the second performs a few hundred thousand. This is the single most common accidental quadratic in interview code.',
+          text: 'For n = 100,000 the first loop performs billions of character copies and the second performs a few hundred thousand. This is the most common accidental quadratic in interview code.',
         },
         {
           kind: 'table',
@@ -302,7 +302,7 @@ s = ''.join(parts)`,
           kind: 'callout',
           tone: 'real',
           text:
-            'Building a large CSV or HTML report by concatenating strings in a loop is a classic cause of an export button that works in testing and times out in production. Every language\'s builder type — `StringBuilder` in Java, `"".join()` in Python — exists to turn that quadratic copying back into a single linear pass.',
+            'Building a large CSV or HTML report by concatenating strings in a loop is a common reason an export button works in testing and times out in production. Every language has a builder for this (`StringBuilder` in Java, `"".join()` in Python) that turns the quadratic copying back into one linear pass.',
         },
       ],
     },
@@ -312,7 +312,7 @@ s = ''.join(parts)`,
       blocks: [
         {
           kind: 'para',
-          text: 'Calling a function pushes a **stack frame**: a small record holding its arguments, its local variables and the address to return to. Returning pops that frame. Nothing else happens, and understanding this makes recursion stop feeling like magic.',
+          text: 'Calling a function pushes a **stack frame**: a small record holding its arguments, its local variables and the address to return to. Returning pops that frame. Nothing else happens, and once you see this, recursion stops feeling mysterious.',
         },
         {
           kind: 'code',
@@ -358,7 +358,7 @@ factorial(4)                     4 * 6  = 24
           kind: 'callout',
           tone: 'real',
           text:
-            'Every stack trace you have read in a crash report is a printout of the call stack at the moment things failed: one line per frame, newest first. Reading it top to bottom is literally walking the frames that were pushed to get there.',
+            'Every stack trace you have read in a crash report is a printout of the call stack at the moment things failed: one line per frame, newest first. Reading it top to bottom walks through the frames that were pushed to get there.',
         },
       ],
     },
@@ -368,7 +368,7 @@ factorial(4)                     4 * 6  = 24
       blocks: [
         {
           kind: 'para',
-          text: 'A **loop invariant** is a statement that is true before the loop starts, stays true after every iteration, and therefore is true when the loop ends. It is the closest thing to a proof that you will use daily, and it is what makes tricky loops writable.',
+          text: 'A **loop invariant** is a statement that is true before the loop starts, stays true after every iteration, and therefore is true when the loop ends. It is the closest thing to a proof that you will use every day, and it makes tricky loops much easier to write.',
         },
         {
           kind: 'loop',
@@ -378,14 +378,14 @@ factorial(4)                     4 * 6  = 24
           cases: [
             {
               when: 'a[i] == target',
-              then: 'Return `i` — found.',
+              then: 'Return `i`: found.',
             },
             {
               when: 'otherwise',
               then: '`i++`. Invariant: the target is not in `a[0..i)`.',
             },
           ],
-          exit: 'Return `-1` — the invariant now covers the whole array.',
+          exit: 'Return `-1`: the invariant now covers the whole array.',
           caption: 'Every loop has this shape: set up, test, do one unit of work, test again. The invariant is the sentence that stays true each time the test runs.',
         },
         {
@@ -414,7 +414,7 @@ factorial(4)                     4 * 6  = 24
 <text x="420" y="66" class="dg-m" text-anchor="start">largest = 9</text>
 <text x="420" y="92" class="dg-s" text-anchor="start">true before the step,</text>
 <text x="420" y="112" class="dg-s" text-anchor="start">true after it</text>
-<text x="0" y="160" class="dg-s" text-anchor="start">true at the start, preserved by one step, so true at the end — that is the proof</text>`,
+<text x="0" y="160" class="dg-s" text-anchor="start">true at the start, preserved by one step, so true at the end: that is the proof</text>`,
         },
         {
           kind: 'code',
@@ -445,13 +445,13 @@ for value in a[1:]:
           kind: 'callout',
           tone: 'trap',
           title: 'Half-open ranges',
-          text: 'Prefer `[lo, hi)` — inclusive start, exclusive end. The length is simply `hi - lo`, an empty range is `lo == hi`, and splitting at `mid` gives `[lo, mid)` and `[mid, hi)` with no gaps or overlaps. Most fence-post bugs disappear with this convention.',
+          text: 'Prefer `[lo, hi)`: start included, end not. The length is just `hi - lo`, an empty range is `lo == hi`, and splitting at `mid` gives `[lo, mid)` and `[mid, hi)` with no gaps or overlaps. Most fence-post bugs disappear with this convention.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'A bank\'s end-of-day reconciliation loop keeps one invariant: the money processed so far equals the sum of the transactions processed so far. If it ever stops holding, the loop halts and flags the exact transaction where it broke — which is far more useful than discovering a mismatch in the final total with no idea where it came from.',
+            'A bank\'s end-of-day reconciliation loop keeps one invariant: the money processed so far equals the sum of the transactions processed so far. If it ever stops holding, the loop halts and flags the transaction where it broke. That is much more useful than finding a mismatch in the final total with no idea where it came from.',
         },
       ],
     },
@@ -524,13 +524,13 @@ class TreeNode:
         {
           kind: 'callout',
           tone: 'note',
-          text: 'When you store your own objects in a hash set or use them as map keys, you must define equality and hashing consistently (`equals`/`hashCode` in Java, `__eq__`/`__hash__` in Python, a hash functor in C++). Skipping this gives lookups that silently never match.',
+          text: 'When you store your own objects in a hash set or use them as map keys, you must define equality and hashing consistently (`equals`/`hashCode` in Java, `__eq__`/`__hash__` in Python, a hash functor in C++). Skip this and lookups never match, with no error to tell you why.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'A file explorer is a tree of objects: each folder node holds a name and a list of references to its children. The browser\'s DOM is the same shape — every element is an object pointing to its child elements — and "Inspect element" is a tree traversal you drive with the mouse.',
+            'A file explorer is a tree of objects: each folder node holds a name and a list of references to its children. The browser\'s DOM is the same shape (every element is an object pointing to its child elements), and "Inspect element" is a tree traversal you drive with the mouse.',
         },
       ],
     },
@@ -555,7 +555,7 @@ class TreeNode:
           kind: 'callout',
           tone: 'real',
           text:
-            'Log shippers and database import tools read and write in large buffered chunks rather than one line at a time for exactly this reason. Loading a million-row CSV line by line with unbuffered reads can take minutes; the same data through a buffered reader takes seconds, with no change to the logic.',
+            'Log shippers and database import tools read and write in large buffered chunks rather than one line at a time for this reason. Loading a million-row CSV line by line with unbuffered reads can take minutes; the same data through a buffered reader takes seconds, with no change to the logic.',
         },
       ],
     },
@@ -576,7 +576,7 @@ class TreeNode:
             },
             {
               title: 'Draw a column per variable',
-              text: 'One row per iteration. Fill it in by reading the code, not by running it — you are testing your understanding, not the machine.',
+              text: 'One row per iteration. Fill it in by reading the code, not by running it. You are testing your understanding, not the machine.',
             },
             {
               title: 'Compare against what you expected',
@@ -591,11 +591,11 @@ class TreeNode:
         {
           kind: 'callout',
           tone: 'key',
-          text: 'If you cannot trace your own code by hand on five elements, you do not yet understand it well enough to explain it in an interview — and explaining it is half of what is being assessed.',
+          text: 'If you cannot trace your own code by hand on five elements, you do not yet understand it well enough to explain it in an interview, and explaining it is half of what they are checking.',
         },
         {
           kind: 'decide',
-          title: 'My code gives the wrong answer — where do I look?',
+          title: 'My code gives the wrong answer. Where do I look?',
           start: 'A test fails, or the output looks wrong.',
           questions: [
             {
@@ -603,20 +603,20 @@ class TreeNode:
               yes: 'A missing **edge case**. Guard it at the very top.',
             },
             {
-              ask: 'Is the answer off by exactly one?',
+              ask: 'Is the answer off by one?',
               yes: 'Check `<` versus `<=`, and where the loop starts and stops.',
             },
             {
               ask: 'Does it crash with an index out of range or a null?',
-              yes: 'Hand-trace the **last iteration** — a pointer stepped past the end.',
+              yes: 'Hand-trace the **last iteration**: a pointer stepped past the end.',
             },
             {
               ask: 'Does changing one variable mysteriously change another?',
-              yes: '**Value versus reference** — you shared an object instead of copying it.',
+              yes: '**Value versus reference**: you shared an object instead of copying it.',
             },
             {
               ask: 'Is it correct on small inputs but far too slow on large ones?',
-              yes: 'Not a bug — a **complexity** problem. See the next topic.',
+              yes: 'Not a bug. It is a **complexity** problem. See the next topic.',
             },
           ],
           otherwise: 'Hand-trace a tiny input line by line, writing every variable in a table, until the table disagrees with what you expected.',

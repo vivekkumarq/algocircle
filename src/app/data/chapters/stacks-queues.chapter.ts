@@ -11,7 +11,7 @@ export const STACKS_QUEUES: Chapter = {
   definition: {
     heading: 'What stacks and queues are',
     text:
-      'A **stack** is last-in-first-out: you push and pop at the same end, like a pile of plates. A **queue** is first-in-first-out: you push at one end and pop from the other, like a line of people. Both restrict where you may add and remove, and that restriction is the point — it makes the order of processing a property of the structure rather than something you have to manage.',
+      'A **stack** is last-in-first-out: you push and pop at the same end, like a pile of plates. A **queue** is first-in-first-out: you push at one end and pop from the other, like a line of people. Both restrict where you may add and remove, and that limit is the point. The structure handles the order for you, so you do not have to.',
   },
   summary:
     'Last in, first out, and first in, first out. Plus the monotonic stack, which answers "next greater element" questions in one pass instead of a nested loop.',
@@ -31,28 +31,28 @@ export const STACKS_QUEUES: Chapter = {
         {
           kind: 'para',
           text:
-            'Both structures restrict where you may add and remove, and that restriction is the entire point. By giving up the freedom to touch the middle, you get an ordering guarantee for free — and that guarantee is usually the thing the problem was really about.',
+            'Both structures limit where you may add and remove, and that limit is the whole point. You give up touching the middle and in return the order is handled for you. Usually that order is what the problem was about.',
         },
         {
           kind: 'callout',
           tone: 'note',
           title: 'In plain words',
-          text: 'A stack is a pile of plates — you can only take the top one. A queue is the line at a counter — whoever arrived first is served first. That really is the whole difference, and it decides which problems each one solves.',
+          text: 'A stack is a pile of plates: you can only take the top one. A queue is the line at a counter: whoever arrived first is served first. That is the whole difference, and it decides which problems each one solves.',
         },
         {
           kind: 'compare',
           columns: [
             {
-              title: 'Stack — last in, first out',
+              title: 'Stack: last in, first out',
               points: [
                 'Push and pop at the same end.',
                 'Models nesting and "the most recent unfinished thing".',
                 'Undo, bracket matching, expression evaluation, DFS.',
-                'The call stack is literally this.',
+                'The call stack works exactly like this.',
               ],
             },
             {
-              title: 'Queue — first in, first out',
+              title: 'Queue: first in, first out',
               points: [
                 'Push at the back, pop at the front.',
                 'Models fairness and "distance from the start".',
@@ -80,7 +80,7 @@ export const STACKS_QUEUES: Chapter = {
         {
           kind: 'callout',
           tone: 'note',
-          text: 'In Java, prefer `ArrayDeque` over the legacy `Stack` class: `Stack` is synchronised, slower, and iterates in a surprising order. `ArrayDeque` serves as both a stack and a queue.',
+          text: 'In Java, prefer `ArrayDeque` over the legacy `Stack` class: `Stack` is synchronised, slower, and iterates in an unexpected order. `ArrayDeque` serves as both a stack and a queue.',
         },
       ],
     },
@@ -96,7 +96,7 @@ export const STACKS_QUEUES: Chapter = {
           kind: 'figure',
           height: 168,
           label: 'Nested brackets matched by a stack',
-          caption: 'Nesting is last-in-first-out, which is exactly what a stack is.',
+          caption: 'Nesting is last-in-first-out, which is what a stack does.',
           body: `<defs>
   <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path class="dg-head" d="M0 0 L10 5 L0 10 z" />
@@ -169,7 +169,7 @@ return not stack     # anything left open means invalid`,
           kind: 'callout',
           tone: 'real',
           text:
-            'Every code editor that highlights the matching bracket, and every HTML or JSON parser that reports "unexpected closing tag", runs this stack. When you type `}`, the editor pops the most recent unclosed `{` — that is the one it underlines.',
+            'Every code editor that highlights the matching bracket, and every HTML or JSON parser that reports "unexpected closing tag", runs this stack. When you type `}`, the editor pops the most recent unclosed `{`, and that is the one it underlines.',
         },
       ],
     },
@@ -221,7 +221,7 @@ return stack.pop()`,
         {
           kind: 'callout',
           tone: 'trap',
-          text: 'The second value popped is the **left** operand. Getting this backwards passes tests for `+` and `*` and silently fails for `-` and `/`.',
+          text: 'The second value popped is the **left** operand. Getting this backwards passes tests for `+` and `*` and gives wrong answers for `-` and `/`.',
         },
       ],
     },
@@ -241,11 +241,11 @@ return stack.pop()`,
           cases: [
             {
               when: 'top value < a[i]',
-              then: 'Pop it — its next greater element is `a[i]`. Check the new top.',
+              then: 'Pop it: its next greater element is `a[i]`. Check the new top.',
             },
             {
               when: 'otherwise',
-              then: 'Push `i` — the stack stays decreasing',
+              then: 'Push `i`: the stack stays decreasing',
             },
           ],
           exit: 'Whatever is left has no greater element to its right',
@@ -292,7 +292,7 @@ i=4  3 < 4, push 4   stack: [4,3]`,
         },
         {
           kind: 'table',
-          caption: 'One template, four variants — change the comparison and the direction.',
+          caption: 'One template, four variants: change the comparison and the direction.',
           headers: ['You want', 'Scan direction', 'Pop while'],
           rows: [
             ['Next greater to the right', 'left to right', 'top value `<` current'],
@@ -321,7 +321,7 @@ i=4  3 < 4, push 4   stack: [4,3]`,
       blocks: [
         {
           kind: 'para',
-          text: 'For each bar in a histogram, the widest rectangle of that height extends until a strictly shorter bar on each side. Those two boundaries are exactly "previous smaller" and "next smaller" — so one monotonic stack solves it.',
+          text: 'For each bar in a histogram, the widest rectangle of that height extends until a strictly shorter bar on each side. Those two boundaries are "previous smaller" and "next smaller", so one monotonic stack solves it.',
         },
         {
           kind: 'code',
@@ -373,7 +373,7 @@ best = 10`,
         {
           kind: 'callout',
           tone: 'key',
-          text: 'The sentinel — one virtual bar of height 0 at the end — removes the "flush whatever is left" loop after the main pass. Adding a sentinel to avoid a trailing special case is a technique worth reusing.',
+          text: 'The sentinel (one fake bar of height 0 at the end) removes the "flush whatever is left" loop after the main pass. Adding a sentinel to avoid a special case at the end is a handy trick to reuse.',
         },
         {
           kind: 'para',
@@ -433,12 +433,12 @@ best = 10`,
 <path class="dg-line" marker-end="url(#ah)" d="M474 108 L474 82" />
 <path class="dg-dash" marker-end="url(#ah)" d="M560 32 Q318 6 76 32" />
 <text x="318" y="6" class="dg-s" text-anchor="middle">index 7 is followed by index 0</text>
-<text x="0" y="150" class="dg-s" text-anchor="start">head = (head + 1) % capacity — the modulo is the whole idea</text>`,
+<text x="0" y="150" class="dg-s" text-anchor="start">head = (head + 1) % capacity: the modulo does the wrapping</text>`,
         },
         {
           kind: 'code',
           language: 'java',
-          caption: 'Circular queue - the wrap is the whole idea',
+          caption: 'Circular queue - the index wraps around',
           source: `void enqueue(int value) {
     buffer[tail] = value;
     tail = (tail + 1) % capacity;
@@ -470,7 +470,7 @@ def dequeue(self) -> int:
         {
           kind: 'callout',
           tone: 'trap',
-          text: 'With only head and tail, a full buffer and an empty one look identical. Track the size explicitly, or leave one slot unused — pick one and say which.',
+          text: 'With only head and tail, a full buffer and an empty one look identical. Track the size separately, or leave one slot unused. Pick one and say which.',
         },
         {
           kind: 'para',
@@ -521,7 +521,7 @@ def dequeue(self) -> int:
 <text x="320" y="118" class="dg-s" text-anchor="middle">3 waits for 8</text>
 <text x="420" y="60" class="dg-s" text-anchor="start">stack holds indices,</text>
 <text x="420" y="78" class="dg-s" text-anchor="start">values decreasing</text>
-<text x="0" y="148" class="dg-s" text-anchor="start">every index is pushed once and popped once — O(n), not O(n squared)</text>`,
+<text x="0" y="148" class="dg-s" text-anchor="start">every index is pushed once and popped once: O(n), not O(n squared)</text>`,
         },
         {
           kind: 'code',
@@ -557,7 +557,7 @@ for i, value in enumerate(a):
         {
           kind: 'callout',
           tone: 'why',
-          text: 'A smaller value that arrived earlier can never be the maximum again while a larger, newer value is still in the window — it will leave first. So dropping it is permanently safe, and each index is touched twice at most.',
+          text: 'A smaller value that arrived earlier can never be the maximum again while a larger, newer value is still in the window, because it will leave first. So dropping it is always safe, and each index is touched at most twice.',
         },
         {
           kind: 'callout',
@@ -581,7 +581,7 @@ for i, value in enumerate(a):
           headers: ['Asked to build', 'Approach'],
           rows: [
             ['Stack with `getMin` in `O(1)`', 'a second stack holding the running minimum, or store `(value, min)` pairs'],
-            ['Queue from two stacks', 'push onto one; when popping, move everything to the second stack if it is empty — amortised `O(1)`'],
+            ['Queue from two stacks', 'push onto one; when popping, move everything to the second stack if it is empty. Amortised `O(1)`'],
             ['Stack from two queues', 'make one operation `O(n)`; choose whether push or pop pays'],
             ['Browser back and forward', 'two stacks, moving entries between them'],
             ['Hit counter over a time window', 'a queue holding timestamps; drop from the front while they are too old'],
@@ -590,12 +590,12 @@ for i, value in enumerate(a):
         {
           kind: 'para',
           text:
-            'A minimum-tracking stack is the clearest example. Scanning for the smallest element would be linear, so instead each entry carries the smallest value seen at or below it. Push computes it once from the entry underneath, and the minimum is then always sitting on top — constant time, at the cost of one extra number per element.',
+            'A stack that tracks its minimum is a good example. Scanning for the smallest element would be linear, so instead each entry carries the smallest value seen at or below it. Push computes it once from the entry underneath, and the minimum is then always on top. Constant time, at the cost of one extra number per element.',
         },
         {
           kind: 'code',
           language: 'java',
-          caption: 'Min stack - the trick is storing the minimum alongside each value',
+          caption: 'Min stack - store the minimum alongside each value',
           source: `Deque<int[]> stack = new ArrayDeque<>();   // {value, minimum so far}
 
 void push(int value) {
@@ -622,7 +622,7 @@ def get_min() -> int:
         {
           kind: 'check',
           question: 'Why is a queue built from two stacks amortised `O(1)` and not `O(n)`?',
-          answer: 'Each element moves from the input stack to the output stack exactly once in its lifetime. A single pop may move many elements, but those moves are paid for by the pushes that put them there — the same amortised argument as a doubling array.',
+          answer: 'Each element moves from the input stack to the output stack exactly once in its lifetime. A single pop may move many elements, but those moves are paid for by the pushes that put them there. It is the same amortised argument as a doubling array.',
         },
         {
           kind: 'decide',
@@ -630,8 +630,8 @@ def get_min() -> int:
           start: 'You need to hold items and take them out in some order.',
           questions: [
             {
-              ask: 'Is it about matching or nesting — brackets, undo, function calls?',
-              yes: '**Stack** — last in, first out.',
+              ask: 'Is it about matching or nesting, like brackets, undo or function calls?',
+              yes: '**Stack**: last in, first out.',
             },
             {
               ask: 'Do you need the next greater / smaller element, or spans?',
@@ -639,7 +639,7 @@ def get_min() -> int:
             },
             {
               ask: 'Do you process in arrival order, or level by level?',
-              yes: '**Queue** — first in, first out (and BFS).',
+              yes: '**Queue**: first in, first out (and BFS).',
             },
             {
               ask: 'Do you need the max / min of every sliding window?',
@@ -657,7 +657,7 @@ def get_min() -> int:
   ],
   keyTakeaways: [
     'A stack models nesting and recency; a queue models fairness and distance.',
-    'Anything nested — brackets, expressions, undo, DFS — is a stack.',
+    'Anything nested (brackets, expressions, undo, DFS) is a stack.',
     'Postfix removes precedence and brackets, and evaluates with one stack loop.',
     'A monotonic stack answers next or previous greater and smaller in one linear pass.',
     'It is linear because each index is pushed once and popped at most once.',

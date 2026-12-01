@@ -11,7 +11,7 @@ export const BINARY_SEARCH: Chapter = {
   definition: {
     heading: 'What binary search is',
     text:
-      '**Binary search** repeatedly halves a range that is known to contain the answer, discarding the half that cannot hold it, until one candidate is left — `O(log n)` instead of `O(n)`. It needs a **monotone** predicate: something that is false, false, false, then true, true, true across the range. That range is often a sorted array, but just as often it is the range of possible answers.',
+      '**Binary search** repeatedly halves a range that is known to contain the answer, discarding the half that cannot hold it, until one candidate is left. That is `O(log n)` instead of `O(n)`. It needs a **monotone** predicate: something that is false, false, false, then true, true, true across the range. That range is often a sorted array, but just as often it is the range of possible answers.',
   },
   summary:
     'Find things by halving what is left: first in a sorted list, then on the answer itself. That second trick makes many "smallest possible maximum" problems straightforward.',
@@ -32,7 +32,7 @@ export const BINARY_SEARCH: Chapter = {
           kind: 'callout',
           tone: 'note',
           title: 'In plain words',
-          text: 'Think of finding a word in a paper dictionary. You open it in the middle, decide which half your word is in, and ignore the other half completely. Twenty of those decisions is enough for a million entries.',
+          text: 'Think of finding a word in a paper dictionary. You open it in the middle, decide which half your word is in, and ignore the other half. Twenty of those decisions is enough for a million entries.',
         },
         {
           kind: 'para',
@@ -47,7 +47,7 @@ export const BINARY_SEARCH: Chapter = {
         {
           kind: 'callout',
           tone: 'key',
-          text: 'The array being sorted is not the requirement — it is the most common way of satisfying the requirement. The real condition is that the answer to "is the target to the left or the right?" is consistent everywhere.',
+          text: 'A sorted array is not the requirement. It is just the most common way to meet it. What you really need is that the answer to "is the target to the left or the right?" is consistent everywhere.',
         },
         {
           kind: 'code',
@@ -83,7 +83,7 @@ return -1`,
           kind: 'callout',
           tone: 'trap',
           title: 'Three bugs that account for almost all failures',
-          text: '`(lo + hi) / 2` overflows for large indices — use `lo + (hi - lo) / 2`. `lo <= hi` versus `lo < hi` changes whether the final single element is examined. And a branch that sets `lo = mid` instead of `mid + 1` can leave the range unchanged, which loops forever.',
+          text: '`(lo + hi) / 2` overflows for large indices, so use `lo + (hi - lo) / 2`. `lo <= hi` versus `lo < hi` changes whether the final single element is examined. And a branch that sets `lo = mid` instead of `mid + 1` can leave the range unchanged, which loops forever.',
         },
       ],
     },
@@ -93,7 +93,7 @@ return -1`,
       blocks: [
         {
           kind: 'para',
-          text: 'Rather than memorising variants, keep one invariant in mind and derive the rest. Using a half-open range `[lo, hi)` — `lo` inclusive, `hi` exclusive — removes most of the arithmetic.',
+          text: 'Rather than memorising variants, keep one invariant in mind and derive the rest. Using a half-open range `[lo, hi)` (`lo` included, `hi` not) removes most of the arithmetic.',
         },
         {
           kind: 'loop',
@@ -104,7 +104,7 @@ return -1`,
           cases: [
             {
               when: 'a[mid] == target',
-              then: 'Found — return `mid`',
+              then: 'Found: return `mid`',
             },
             {
               when: 'a[mid] < target',
@@ -115,8 +115,8 @@ return -1`,
               then: 'Discard the right half: `hi = mid − 1`',
             },
           ],
-          exit: 'Not found — `lo` is where it would be inserted',
-          caption: 'Every pass halves what is left: about `log₂ n` passes — 20 for a million values.',
+          exit: 'Not found: `lo` is where it would be inserted',
+          caption: 'Every pass halves what is left: about `log₂ n` passes, which is 20 for a million values.',
         },
         {
           kind: 'figure',
@@ -148,7 +148,7 @@ return -1`,
           items: [
             'The answer, if it exists, is always inside `[lo, hi)`.',
             'The loop runs while `lo < hi`; an empty range means `lo == hi`.',
-            'The size of the range is simply `hi - lo`.',
+            'The size of the range is just `hi - lo`.',
             'When the loop ends, `lo == hi` is the boundary you were looking for.',
           ],
         },
@@ -194,7 +194,7 @@ return lo                          # first index where the condition is true
         {
           kind: 'para',
           text:
-            'Once duplicates are allowed, "find the target" stops being a single question. Is the caller after the first copy, the last one, how many there are, or where a new one would go? All four are answered by the same loop with one comparison changed, which is why it is worth learning them as a set rather than reinventing the boundary each time.',
+            'Once duplicates are allowed, "find the target" stops being a single question. Is the caller after the first copy, the last one, how many there are, or where a new one would go? All four are answered by the same loop with one comparison changed, so learn them as a set instead of working out the boundary from scratch each time.',
         },
         {
           kind: 'table',
@@ -211,7 +211,7 @@ return lo                          # first index where the condition is true
         {
           kind: 'para',
           text:
-            'The two names are less confusing than they look. **Lower bound** finds the first position whose value is not below the target — the leftmost place the target could sit. **Upper bound** finds the first position whose value is strictly above it — one past the rightmost copy. Everything in the table is built from those two: the count is the gap between them, and the last occurrence is one before the upper bound.',
+            'The two names are less confusing than they look. **Lower bound** finds the first position whose value is not below the target: the leftmost place the target could sit. **Upper bound** finds the first position whose value is strictly above it: one past the rightmost copy. Everything in the table is built from those two: the count is the gap between them, and the last occurrence is one before the upper bound.',
         },
         {
           kind: 'diagram',
@@ -224,18 +224,18 @@ target 3:  lower = 4, upper = 4, count = 0  (absent)`,
         {
           kind: 'callout',
           tone: 'note',
-          text: 'These exist in the standard libraries — `Arrays.binarySearch` with adjustments in Java, `lower_bound`/`upper_bound` in C++, and `bisect_left`/`bisect_right` in Python. Know the names, and still be able to write them.',
+          text: 'These exist in the standard libraries: `Arrays.binarySearch` with adjustments in Java, `lower_bound`/`upper_bound` in C++, and `bisect_left`/`bisect_right` in Python. Know the names, and still be able to write them.',
         },
         {
           kind: 'para',
           text:
-            'Both return a position even when the target is absent, and that is deliberate rather than a quirk. The position they return is exactly where the value would have to be inserted to keep the array sorted, which is why the same function answers "where does this go?" without any extra work.',
+            'Both return a position even when the target is absent, and that is on purpose. The position they return is where the value would have to go to keep the array sorted, so the same function also answers "where does this go?".',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'An e-commerce "price between ₹500 and ₹2,000" filter over a price-sorted index is two bound searches: lower bound for 500, upper bound for 2,000, and everything between them is the result — along with its count, for free.',
+            'An e-commerce "price between ₹500 and ₹2,000" filter over a price-sorted index is two bound searches: lower bound for 500, upper bound for 2,000, and everything between them is the result. The gap between the two positions is the count.',
         },
       ],
     },
@@ -245,7 +245,7 @@ target 3:  lower = 4, upper = 4, count = 0  (absent)`,
       blocks: [
         {
           kind: 'para',
-          text: 'A sorted array rotated at an unknown point is no longer monotonic overall — but at any split, **at least one half is still sorted**. That is enough to keep halving.',
+          text: 'A sorted array rotated at an unknown point is no longer monotonic overall. But at any split, **at least one half is still sorted**. That is enough to keep halving.',
         },
         {
           kind: 'code',
@@ -300,13 +300,13 @@ target 1 is not inside [4, 7)  ->  discard the left half`,
         {
           kind: 'callout',
           tone: 'trap',
-          text: 'With duplicates, `a[lo] == a[mid] == a[hi]` tells you nothing about which side is sorted. The fallback is to shrink `lo` by one and accept `O(n)` in that degenerate case — mention it rather than pretending the log bound still holds.',
+          text: 'With duplicates, `a[lo] == a[mid] == a[hi]` tells you nothing about which side is sorted. The fallback is to shrink `lo` by one and accept `O(n)` in that bad case. Say so, instead of pretending the log bound still holds.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'Log files that wrap around — a circular buffer where the oldest entry is somewhere in the middle — are rotated sorted arrays by timestamp. Finding "the first entry after 10:00" in one uses exactly the "one half is still sorted" argument.',
+            'Log files that wrap around (a circular buffer where the oldest entry is somewhere in the middle) are rotated sorted arrays by timestamp. Finding "the first entry after 10:00" in one uses the same "one half is still sorted" argument.',
         },
       ],
     },
@@ -327,7 +327,7 @@ target 1 is not inside [4, 7)  ->  discard the left half`,
             },
             {
               title: 'Bound the range',
-              text: 'The smallest and largest conceivable answers — usually the max element and the total sum.',
+              text: 'The smallest and largest possible answers, usually the max element and the total sum.',
             },
             {
               title: 'Write `feasible(x)`',
@@ -391,7 +391,7 @@ def feasible(a: list[int], m: int, limit: int) -> bool:
           kind: 'callout',
           tone: 'why',
           title: 'Why feasibility must be monotonic',
-          text: 'If a limit of 40 works, so does 41 — extra room never hurts. That is what makes the predicate false-then-true with a single boundary, which is the only thing binary search needs.',
+          text: 'If a limit of 40 works, so does 41, because extra room never hurts. So the test is false and then true, with one boundary, and that is all binary search needs.',
         },
         {
           kind: 'table',
@@ -408,7 +408,7 @@ def feasible(a: list[int], m: int, limit: int) -> bool:
         {
           kind: 'check',
           question: 'The problem says "minimise the maximum" or "maximise the minimum". What should you try first?',
-          answer: 'Binary search on the answer. That phrasing is the strongest signal in the whole subject — it almost always means a monotonic feasibility check exists.',
+          answer: 'Binary search on the answer. That wording is the strongest hint you will get. It almost always means there is a yes/no check that flips once.',
         },
         {
           kind: 'callout',
@@ -425,13 +425,13 @@ def feasible(a: list[int], m: int, limit: int) -> bool:
         {
           kind: 'para',
           text:
-            'Nothing in the method requires an array. Binary search needs one thing only: a range of candidates, and a test that is false for a while and then true for the rest. When those exist, halving applies — and the candidates are often answers rather than elements.',
+            'Nothing in the method requires an array. Binary search needs one thing only: a range of candidates, and a test that is false for a while and then true for the rest. When you have those, halving works, and the candidates are often answers rather than array elements.',
         },
         {
           kind: 'list',
           items: [
             '**2D matrix, rows sorted and each row starting after the previous ends:** treat it as one flat array of length `rows * cols` and map `mid` back with `/` and `%`.',
-            '**Matrix sorted by rows and columns only:** start at the top-right corner and move left or down — that is a staircase walk in `O(rows + cols)`, not a binary search.',
+            '**Matrix sorted by rows and columns only:** start at the top-right corner and move left or down. That is a staircase walk in `O(rows + cols)`, not a binary search.',
             '**Real numbers:** loop a fixed number of times (about 100) or until `hi - lo` is below a tolerance, since exact equality never happens with floating point.',
             '**Unknown length (a stream or an API):** double an index until you overshoot, then binary search inside that range.',
             '**Peak finding:** compare `a[mid]` with `a[mid+1]`; the peak is on the side that goes uphill. It works without any sorting at all.',
@@ -503,7 +503,7 @@ def feasible(a: list[int], m: int, limit: int) -> bool:
         {
           kind: 'para',
           text:
-            'Almost every broken binary search fails for one of four reasons: the range convention was never decided, the midpoint overflowed, a branch failed to shrink the range, or the loop exited without checking whether the survivor actually matches. Run through these before you reach for a debugger.',
+            'Almost every broken binary search fails for one of four reasons: the range convention was never decided, the midpoint overflowed, a branch failed to shrink the range, or the loop exited without checking whether the last candidate matches. Run through these before you reach for a debugger.',
         },
         {
           kind: 'list',
@@ -515,13 +515,13 @@ def feasible(a: list[int], m: int, limit: int) -> bool:
             'Does every branch strictly shrink the range, so the loop must end?',
             'For duplicates: do I want the first, the last, or any occurrence?',
             'Did I test a size-1 array, an empty array, target absent, target at both ends?',
-            'For answer-search: is `feasible` genuinely monotonic, and are my bounds valid?',
+            'For answer-search: does `feasible` really flip only once, and are my bounds valid?',
           ],
         },
         {
           kind: 'callout',
           tone: 'trap',
-          text: 'If a binary search hangs, the cause is a branch that does not shrink the range — typically `lo = mid` when `mid` is already `lo`. Trace a two-element array by hand and the culprit appears immediately.',
+          text: 'If a binary search hangs, the cause is a branch that does not shrink the range, usually `lo = mid` when `mid` is already `lo`. Trace a two-element array by hand and you will see it straight away.',
         },
         {
           kind: 'decide',
@@ -549,19 +549,19 @@ def feasible(a: list[int], m: int, limit: int) -> bool:
               yes: 'Compare `mid` with `mid + 1` and move towards the higher side.',
             },
           ],
-          otherwise: 'There is no yes/no split that flips exactly once — binary search does not apply.',
+          otherwise: 'There is no yes/no split that flips once, so binary search does not apply.',
         },
       ],
     },
   ],
   keyTakeaways: [
-    'Binary search needs monotonicity, not sorting — sorting is just the common way to get it.',
+    'Binary search needs monotonicity, not sorting. Sorting is just the common way to get it.',
     'One half-open template finds the boundary between false and true; every variant is a different condition.',
     'Use `lo + (hi - lo) / 2` and make sure every branch shrinks the range.',
     'Lower and upper bound give first, last, count and insertion point.',
     'In a rotated array at least one half is always sorted; decide with `a[lo] <= a[mid]`.',
     '"Minimise the maximum" or "maximise the minimum" means binary search on the answer.',
     'The feasibility check must be false below the answer and true above it.',
-    'Peak finding works with no sorted data at all, which shows what the technique really needs.',
+    'Peak finding works with no sorted data at all, which shows what the technique needs.',
   ],
 };

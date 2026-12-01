@@ -11,7 +11,7 @@ export const GRAPHS: Chapter = {
   definition: {
     heading: 'What a graph is',
     text:
-      'A **graph** is a set of nodes and the edges between them — the general structure that arrays, lists and trees are all special cases of. Edges may be **directed** or not and **weighted** or not, and those two choices decide which algorithm applies. Almost every graph problem reduces to a traversal: **BFS** explores in rings of increasing distance, **DFS** follows one path to its end before backing up.',
+      'A **graph** is a set of nodes and the edges between them. Arrays, lists and trees are all special kinds of graph. Edges may be **directed** or not and **weighted** or not, and those two choices decide which algorithm applies. Almost every graph problem reduces to a traversal: **BFS** explores in rings of increasing distance, **DFS** follows one path to its end before backing up.',
   },
   summary:
     'Things and the links between them: maps, networks, dependencies. BFS and DFS, cycles and groups, topological order, shortest paths, spanning trees and union-find.',
@@ -27,7 +27,7 @@ export const GRAPHS: Chapter = {
   sections: [
     {
       id: 'vocabulary',
-      title: 'Vocabulary, and what a graph really is',
+      title: 'Words to know, and what a graph is',
       blocks: [
         {
           kind: 'callout',
@@ -49,7 +49,7 @@ export const GRAPHS: Chapter = {
             ['Path', 'a sequence of vertices connected by edges'],
             ['Cycle', 'a path that returns to its start'],
             ['Connected component', 'a maximal set of vertices reachable from each other'],
-            ['DAG', 'directed acyclic graph — has a topological order'],
+            ['DAG', 'directed acyclic graph: has a topological order'],
             ['Dense / sparse', '`E` close to `V^2` / `E` close to `V`'],
           ],
         },
@@ -57,7 +57,7 @@ export const GRAPHS: Chapter = {
           kind: 'callout',
           tone: 'key',
           title: 'The modelling step is the hard part',
-          text: 'Most graph problems do not mention graphs. The skill is asking "what is a vertex here, and what is an edge?" — a word with one letter changed, a state of a puzzle, a course with its prerequisite, a cell and its neighbours.',
+          text: 'Most graph problems do not mention graphs. The skill is asking "what is a vertex here, and what is an edge?". It might be a word with one letter changed, a state of a puzzle, a course and its prerequisite, or a cell and its neighbours.',
         },
       ],
     },
@@ -82,7 +82,7 @@ export const GRAPHS: Chapter = {
         {
           kind: 'para',
           text:
-            'In practice the list wins almost every time, because real graphs are sparse: a road network, a dependency graph or a social graph has far fewer edges than the square of its nodes. Reach for the matrix only when the graph is small and dense, or when you need to answer "is there an edge between these two?" in constant time.',
+            'The list wins almost every time, because real graphs are sparse: a road network, a dependency graph or a social graph has far fewer edges than the square of its nodes. Use the matrix only when the graph is small and dense, or when you need to answer "is there an edge between these two?" in constant time.',
         },
         {
           kind: 'code',
@@ -118,7 +118,7 @@ for u, w in edges:
       blocks: [
         {
           kind: 'para',
-          text: 'BFS explores in rings of increasing distance from the source. The first time it reaches a vertex, it has used the fewest possible **edges** — which is why it answers shortest-path questions on unweighted graphs.',
+          text: 'BFS explores in rings of increasing distance from the source. The first time it reaches a vertex, it has used the fewest possible **edges**. That is why it answers shortest-path questions on unweighted graphs.',
         },
         {
           kind: 'loop',
@@ -205,7 +205,7 @@ while queue:
           items: [
             '**Multi-source BFS:** push every source with distance 0 before the loop. This solves "nearest gate", "rotting oranges" and "distance to nearest 1" in one pass.',
             '**Level-by-level:** take `queue.size()` before an inner loop when you need to act per level.',
-            '**0-1 BFS:** with weights of only 0 and 1, use a deque — push 0-weight edges to the front and 1-weight edges to the back. That gives Dijkstra behaviour in `O(V + E)`.',
+            '**0-1 BFS:** with weights of only 0 and 1, use a deque: push 0-weight edges to the front and 1-weight edges to the back. That gives Dijkstra behaviour in `O(V + E)`.',
           ],
         },
         {
@@ -277,7 +277,7 @@ def dfs(node: int) -> None:
         {
           kind: 'callout',
           tone: 'trap',
-          text: 'Recursive DFS on a graph with a hundred thousand vertices in a single chain overflows the stack. Convert to an explicit stack when depth can be large — the shape of the input decides, not taste.',
+          text: 'Recursive DFS on a graph with a hundred thousand vertices in a single chain overflows the stack. Switch to an explicit stack when depth can be large. The shape of the input decides, not personal taste.',
         },
         {
           kind: 'callout',
@@ -293,7 +293,7 @@ def dfs(node: int) -> None:
       blocks: [
         {
           kind: 'para',
-          text: 'Counting connected components is a loop over every vertex, starting a traversal whenever you meet one you have not visited. Each traversal consumes exactly one component.',
+          text: 'Counting connected components is a loop over every vertex, starting a traversal whenever you meet one you have not visited. Each traversal covers one whole component.',
         },
         {
           kind: 'figure',
@@ -385,7 +385,7 @@ for r in range(rows):
       blocks: [
         {
           kind: 'para',
-          text: 'Undirected and directed graphs need different methods, and knowing why is worth more than knowing both templates.',
+          text: 'Undirected and directed graphs need different methods, and knowing why matters more than knowing both templates.',
         },
         {
           kind: 'figure',
@@ -485,7 +485,7 @@ def has_cycle(node: int) -> bool:
           kind: 'callout',
           tone: 'why',
           title: 'Why the parent check is not enough when directed',
-          text: 'In a directed graph you can reach an already-finished vertex without any cycle existing — two paths can converge. Only an edge back to a vertex that is still **on the current path** proves a cycle, which is why three states are needed rather than a boolean.',
+          text: 'In a directed graph you can reach an already-finished vertex without any cycle existing, because two paths can meet. Only an edge back to a vertex that is still **on the current path** proves a cycle, which is why you need three states instead of a boolean.',
         },
         {
           kind: 'callout',
@@ -535,7 +535,7 @@ def has_cycle(node: int) -> bool:
 <path class="dg-thin" d="M410 76 L380 132" />
 <path class="dg-thin" d="M430 76 L460 132" />
 <path class="dg-thin" d="M388 150 L452 150" />
-<text x="420" y="190" class="dg-s" text-anchor="middle">y and z clash — a triangle is odd</text>`,
+<text x="420" y="190" class="dg-s" text-anchor="middle">y and z clash: a triangle is odd</text>`,
         },
         {
           kind: 'code',
@@ -594,7 +594,7 @@ return True`,
           kind: 'callout',
           tone: 'real',
           text:
-            'Splitting exams into two sessions so that no student sits two papers at once is two-colouring a conflict graph: each exam is a vertex, and an edge joins two exams that share a student. If the graph has an odd cycle, no two-session timetable exists — and the traversal tells you which exams form it.',
+            'Splitting exams into two sessions so that no student sits two papers at once is two-colouring a conflict graph: each exam is a vertex, and an edge joins two exams that share a student. If the graph has an odd cycle, no two-session timetable exists, and the traversal tells you which exams form it.',
         },
       ],
     },
@@ -664,7 +664,7 @@ valid order: intro, discrete maths, data structures, algorithms`,
         {
           kind: 'callout',
           tone: 'key',
-          text: 'The size check at the end is not a formality — it is the cycle detector. If some vertices never reach in-degree zero, they are stuck in a cycle, and a topological order does not exist.',
+          text: 'The size check at the end is not just a formality. It is the cycle detector. If some vertices never reach in-degree zero, they are stuck in a cycle, and a topological order does not exist.',
         },
         {
           kind: 'para',
@@ -674,7 +674,7 @@ valid order: intro, discrete maths, data structures, algorithms`,
           kind: 'callout',
           tone: 'real',
           text:
-            'Package managers such as npm and pip install dependencies in topological order, and build systems like Make compile files only after the files they depend on. A university course planner that respects prerequisites is the same sort — and a cycle in any of these is reported as an error.',
+            'Package managers such as npm and pip install dependencies in topological order, and build systems like Make compile files only after the files they depend on. A university course planner that respects prerequisites is the same sort, and a cycle in any of these is reported as an error.',
         },
       ],
     },
@@ -685,7 +685,7 @@ valid order: intro, discrete maths, data structures, algorithms`,
         {
           kind: 'para',
           text:
-            'There is no single shortest-path algorithm, and picking the wrong one is the most common mistake in this topic. The weights decide. If every edge costs the same, BFS already gives shortest paths and anything fancier is wasted work. If weights differ but are never negative, Dijkstra applies. If a weight can be negative, Dijkstra is not merely slow — it is wrong, and you need Bellman-Ford.',
+            'There is no single shortest-path algorithm, and picking the wrong one is the most common mistake in this topic. The weights decide. If every edge costs the same, BFS already gives shortest paths and anything fancier is wasted work. If weights differ but are never negative, use Dijkstra. If a weight can be negative, Dijkstra is not just slow, it is wrong, and you need Bellman-Ford.',
         },
         {
           kind: 'table',
@@ -703,7 +703,7 @@ valid order: intro, discrete maths, data structures, algorithms`,
         {
           kind: 'para',
           text:
-            'The reason Dijkstra breaks on negative edges is worth holding onto, because it explains the whole algorithm. Dijkstra works by settling the nearest unfinished node and declaring its distance final, which is only safe if no later detour can come back cheaper. Add an edge with a negative weight and exactly that can happen, so a node gets settled at a distance it will later beat.',
+            'It helps to remember why Dijkstra breaks on negative edges, because it explains the whole algorithm. Dijkstra works by settling the nearest unfinished node and declaring its distance final, which is only safe if no later detour can come back cheaper. Add an edge with a negative weight and that can happen, so a node gets settled at a distance it will later beat.',
         },
         {
           kind: 'code',
@@ -756,7 +756,7 @@ while heap:
           kind: 'callout',
           tone: 'why',
           title: 'Why Dijkstra breaks on negative edges',
-          text: 'It settles a vertex the first time it is removed from the heap, assuming no later path can be shorter. A negative edge can make a longer-looking route cheaper afterwards, invalidating a vertex that was already finalised. Bellman-Ford makes no such assumption, which is exactly why it costs more.',
+          text: 'It settles a vertex the first time it is removed from the heap, assuming no later path can be shorter. A negative edge can make a longer-looking route cheaper afterwards, invalidating a vertex that was already finalised. Bellman-Ford makes no such assumption, which is why it costs more.',
         },
         {
           kind: 'code',
@@ -786,7 +786,7 @@ for u, w, weight in edges:              # one more improvement means
         {
           kind: 'para',
           text:
-            'Two variations look like new algorithms but are the same code with one line changed. A path whose cost is the *largest* edge rather than the sum — the minimum-effort path — replaces addition with a maximum. A path that multiplies probabilities replaces the sum with a product and the min-heap with a max-heap. Only the way two costs combine ever changes.',
+            'Two variations look like new algorithms but are the same code with one line changed. A path whose cost is the *largest* edge rather than the sum (the minimum-effort path) replaces addition with a maximum. A path that multiplies probabilities replaces the sum with a product and the min-heap with a max-heap. Only the way two costs combine ever changes.',
         },
         {
           kind: 'code',
@@ -810,7 +810,7 @@ for u, w, weight in edges:              # one more improvement means
         {
           kind: 'callout',
           tone: 'trap',
-          text: 'In Floyd-Warshall, `k` is the intermediate vertex and **must** be the outer loop. Any other order computes something that is not the shortest path, and the code still runs and still looks plausible.',
+          text: 'In Floyd-Warshall, `k` is the intermediate vertex and **must** be the outer loop. Any other order computes something that is not the shortest path, and the code still runs and still looks right.',
         },
         {
           kind: 'callout',
@@ -826,7 +826,7 @@ for u, w, weight in edges:              # one more improvement means
       blocks: [
         {
           kind: 'para',
-          text: 'DSU answers "are these two vertices connected?" and "merge these two groups" in almost constant time. It is the natural structure whenever connectivity changes as you go, which is what makes Kruskal work.',
+          text: 'DSU answers "are these two vertices connected?" and "merge these two groups" in almost constant time. It fits whenever connectivity changes as you go, and that is what Kruskal needs.',
         },
         {
           kind: 'visual',
@@ -920,7 +920,7 @@ def union(a: int, b: int) -> bool:
         {
           kind: 'callout',
           tone: 'why',
-          text: 'Path compression flattens the tree during lookups and union by size keeps it shallow. Together they give an amortised cost of the inverse Ackermann function — under 5 for any input you will ever see, so it is treated as constant.',
+          text: 'Path compression flattens the tree during lookups and union by size keeps it shallow. Together they give an amortised cost of the inverse Ackermann function, which is under 5 for any input you will ever see, so it is treated as constant.',
         },
         {
           kind: 'para',
@@ -934,13 +934,13 @@ def union(a: int, b: int) -> bool:
       blocks: [
         {
           kind: 'para',
-          text: 'An MST connects every vertex with the smallest total edge weight, using exactly `V - 1` edges and containing no cycle. Two greedy algorithms find it, and both are correct for the same underlying reason.',
+          text: 'An MST connects every vertex with the smallest total edge weight, using `V - 1` edges and no cycle. Two greedy algorithms find it, and both are correct for the same underlying reason.',
         },
         {
           kind: 'compare',
           columns: [
             {
-              title: "Kruskal — sort edges, add if safe",
+              title: "Kruskal: sort edges, add if safe",
               points: [
                 'Sort all edges by weight.',
                 'Add an edge if its endpoints are in different DSU components.',
@@ -949,10 +949,10 @@ def union(a: int, b: int) -> bool:
               ],
             },
             {
-              title: "Prim — grow one tree outward",
+              title: "Prim: grow one tree outward",
               points: [
                 'Start anywhere; repeatedly take the cheapest edge leaving the tree.',
-                'A heap holds the frontier, exactly like Dijkstra.',
+                'A heap holds the frontier, just like Dijkstra.',
                 '`O((V + E) log V)`.',
                 'Better for dense graphs; needs the adjacency list.',
               ],
@@ -988,7 +988,7 @@ for u, w, weight in edges:
           kind: 'callout',
           tone: 'why',
           title: 'Why the greedy choice is safe',
-          text: 'The cut property: for any split of the vertices into two sides, the cheapest edge crossing it belongs to some MST. Both algorithms only ever add such an edge, which is what makes a purely local choice globally optimal.',
+          text: 'The cut property: for any split of the vertices into two sides, the cheapest edge crossing it belongs to some MST. Both algorithms only ever add such an edge, so a local choice is also the best choice overall.',
         },
         {
           kind: 'callout',
@@ -1016,18 +1016,18 @@ for u, w, weight in edges:
             ['SCC (Kosaraju, Tarjan)', 'maximal mutually reachable groups in a directed graph', '`O(V + E)`'],
             ['Euler path', 'a walk using every edge exactly once', '`O(E)`'],
             ['Max flow / min cut', 'maximum throughput through a network', 'depends on the algorithm'],
-            ['Bipartite matching', 'pairing two sets optimally', 'a flow problem in disguise'],
+            ['Bipartite matching', 'pairing two sets optimally', 'really a flow problem'],
           ],
         },
         {
           kind: 'para',
           text:
-            'If you are working through this chapter for the first time, skip the table. BFS, DFS, topological sort, Dijkstra and union-find cover the overwhelming majority of graph problems you will actually meet; the rest is worth reading only once those are automatic.',
+            'If you are working through this chapter for the first time, skip the table. BFS, DFS, topological sort, Dijkstra and union-find cover most graph problems you will meet. Read the rest only once those feel easy.',
         },
         {
           kind: 'callout',
           tone: 'note',
-          text: 'These are rare below senior level. Knowing what each one answers, and recognising when a problem calls for it, is worth more in an interview than being able to code Tarjan from memory.',
+          text: 'These are rare below senior level. Knowing what each one answers, and recognising when a problem calls for it, matters more in an interview than being able to code Tarjan from memory.',
         },
         {
           kind: 'callout',
@@ -1044,7 +1044,7 @@ for u, w, weight in edges:
         {
           kind: 'para',
           text:
-            'Most graph bugs are not in the algorithm — they are in the modelling. Before writing any traversal, be able to say out loud what a node is, what an edge means, whether it has a direction and whether it carries a weight. Three quarters of the difficulty of a graph problem is recognising that it is one.',
+            'Most graph bugs are not in the algorithm. They are in how you modelled the problem. Before writing any traversal, be able to say out loud what a node is, what an edge means, whether it has a direction and whether it carries a weight. Most of the difficulty in a graph problem is noticing that it is one.',
         },
         {
           kind: 'list',
@@ -1063,7 +1063,7 @@ for u, w, weight in edges:
         {
           kind: 'check',
           question: 'A word ladder: change one letter at a time to turn one word into another, using the fewest steps. What is the graph?',
-          answer: 'Each word is a vertex, and an edge joins two words differing in exactly one letter. All edges cost the same, so it is unweighted and BFS gives the shortest transformation. The modelling was the whole problem — the algorithm is one you already knew.',
+          answer: 'Each word is a vertex, and an edge joins two words that differ in one letter. All edges cost the same, so it is unweighted and BFS gives the shortest transformation. The modelling was the whole problem. The algorithm is one you already knew.',
         },
         {
           kind: 'decide',
@@ -1092,10 +1092,10 @@ for u, w, weight in edges:
             },
             {
               ask: 'Cheapest way to connect everything?',
-              yes: '**Minimum spanning tree** — Kruskal or Prim.',
+              yes: '**Minimum spanning tree**: Kruskal or Prim.',
             },
           ],
-          otherwise: '**DFS** — components, cycles, paths, flood fill.',
+          otherwise: '**DFS**: components, cycles, paths, flood fill.',
         },
       ],
     },
@@ -1106,7 +1106,7 @@ for u, w, weight in edges:
     'BFS gives shortest paths when every edge costs the same; mark visited on enqueue.',
     'DFS is for structure: cycles, components, topological order, bridges.',
     'Undirected cycles need a parent check; directed cycles need a vertex still on the recursion path.',
-    'A topological order exists exactly when the graph is acyclic — the output size is the cycle test.',
+    'A topological order exists only when the graph has no cycle, so the output size is the cycle test.',
     'Dijkstra assumes non-negative weights; Bellman-Ford handles negatives and detects negative cycles.',
     'DSU makes connectivity almost constant time and turns Kruskal into six lines.',
   ],

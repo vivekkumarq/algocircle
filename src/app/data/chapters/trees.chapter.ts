@@ -11,7 +11,7 @@ export const TREES: Chapter = {
   definition: {
     heading: 'What a tree is',
     text:
-      'A **tree** is a connected graph with no cycles: `n` nodes and exactly `n - 1` edges, with one node named the root and every other node reachable from it by exactly one path. A **binary tree** gives each node at most two children; a **binary search tree** additionally keeps everything smaller on the left and everything larger on the right, which is what turns a lookup into a descent instead of a search.',
+      'A **tree** is a connected graph with no cycles: `n` nodes and exactly `n - 1` edges, with one node named the root and every other node reachable from it by exactly one path. A **binary tree** gives each node at most two children; a **binary search tree** additionally keeps everything smaller on the left and everything larger on the right, so a lookup walks down one path instead of searching everywhere.',
   },
   summary:
     'Data arranged as a hierarchy. The four ways to walk a tree, the habit of letting each child report back to its parent, and binary search trees, where the ordering does the work.',
@@ -59,13 +59,13 @@ height of the tree = 2      (longest root-to-leaf path in edges)
             ['Subtree', 'a node together with all of its descendants'],
             ['Complete tree', 'every level full except possibly the last, filled left to right'],
             ['Balanced tree', 'left and right heights differ by at most one at every node'],
-            ['Skewed tree', 'effectively a linked list — the worst case for every operation'],
+            ['Skewed tree', 'really a linked list: the worst case for every operation'],
           ],
         },
         {
           kind: 'callout',
           tone: 'key',
-          text: 'A balanced tree of `n` nodes has height about `log2(n)`; a skewed one has height `n - 1`. Every "`O(log n)`" claim about trees quietly assumes balance, so state that assumption when you make it.',
+          text: 'A balanced tree of `n` nodes has height about `log2(n)`; a skewed one has height `n - 1`. Every "`O(log n)`" claim about trees assumes the tree is balanced, so say so when you make it.',
         },
       ],
     },
@@ -195,13 +195,13 @@ while queue:
         {
           kind: 'callout',
           tone: 'trap',
-          text: 'Taking `queue.size()` **before** the inner loop is what keeps levels separate. Reading it inside the loop mixes the next level in and quietly breaks every per-level answer.',
+          text: 'Taking `queue.size()` **before** the inner loop is what keeps levels separate. Reading it inside the loop mixes the next level in and breaks every per-level answer.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'Deleting a folder in a file manager is a postorder traversal — the contents must go before the folder that holds them. Printing a table of contents is preorder, and a compiler evaluating `(2 + 3) * 4` from its expression tree works postorder too: both operands first, then the operator.',
+            'Deleting a folder in a file manager is a postorder traversal: the contents must go before the folder that holds them. Printing a table of contents is preorder, and a compiler evaluating `(2 + 3) * 4` from its expression tree works postorder too: both operands first, then the operator.',
         },
       ],
     },
@@ -345,7 +345,7 @@ def height(node: TreeNode | None) -> int:
         {
           kind: 'callout',
           tone: 'trap',
-          text: 'Calling `height()` inside an `isBalanced()` that also recurses gives `O(n^2)` on a skewed tree — each node recomputes the heights below it. Returning height and the balance verdict together makes it `O(n)`.',
+          text: 'Calling `height()` inside an `isBalanced()` that also recurses gives `O(n^2)` on a skewed tree, because each node recomputes the heights below it. Returning height and the balance verdict together makes it `O(n)`.',
         },
         {
           kind: 'callout',
@@ -374,7 +374,7 @@ def height(node: TreeNode | None) -> int:
         },
         {
           kind: 'para',
-          text: 'The horizontal distance idea is worth internalising: give the root distance 0, the left child `d - 1` and the right child `d + 1`. Top, bottom and vertical views are then just different ways of grouping by that number.',
+          text: 'The horizontal distance idea is worth learning well: give the root distance 0, the left child `d - 1` and the right child `d + 1`. Top, bottom and vertical views are then just different ways of grouping by that number.',
         },
         {
           kind: 'code',
@@ -413,7 +413,7 @@ ordered = [columns[d] for d in sorted(columns)]`,
           kind: 'callout',
           tone: 'real',
           text:
-            'Views are mostly an interview device, but the horizontal-distance idea behind them is real: tools that draw trees on screen — org charts, family-tree apps, file-tree visualisers — give each node a column in much the same way to decide where it is placed, so that no two nodes overlap.',
+            'Views are mostly an interview device, but the horizontal-distance idea behind them is used for real. Tools that draw trees on screen (org charts, family-tree apps, file-tree viewers) give each node a column in much the same way, so that no two nodes overlap.',
         },
       ],
     },
@@ -423,7 +423,7 @@ ordered = [columns[d] for d in sorted(columns)]`,
       blocks: [
         {
           kind: 'para',
-          text: 'The LCA of two nodes is the deepest node having both as descendants. In a general binary tree the recursive solution is four lines, and the reasoning is what makes it memorable.',
+          text: 'The LCA of two nodes is the deepest node having both as descendants. In a general binary tree the recursive solution is four lines, and once you see the reasoning it is easy to remember.',
         },
         {
           kind: 'figure',
@@ -491,7 +491,7 @@ ordered = [columns[d] for d in sorted(columns)]`,
           kind: 'callout',
           tone: 'why',
           title: 'Why returning the node itself is correct',
-          text: 'The function returns "a target, or the LCA if both are below here". If both sides return non-null, the two targets are in different subtrees, so this node is the meeting point. If only one side does, the answer is somewhere above, and passing the found node upward is exactly right.',
+          text: 'The function returns "a target, or the LCA if both are below here". If both sides return non-null, the two targets are in different subtrees, so this node is the meeting point. If only one side does, the answer is somewhere above, and passing the found node upward is correct.',
         },
         {
           kind: 'para',
@@ -534,7 +534,7 @@ def down(node: TreeNode | None) -> int:
           kind: 'callout',
           tone: 'real',
           text:
-            'Git finds the common ancestor of two branches before a merge — the "merge base" — which is the lowest common ancestor in the commit graph. Every three-way merge you have run started by computing it.',
+            'Git finds the common ancestor of two branches before a merge. This "merge base" is the lowest common ancestor in the commit graph. Every three-way merge you have run started by computing it.',
         },
       ],
     },
@@ -601,7 +601,7 @@ def down(node: TreeNode | None) -> int:
           kind: 'callout',
           tone: 'trap',
           title: 'Validating a BST',
-          text: 'Checking only `node.left.val < node.val < node.right.val` at each node is wrong — it passes trees where a deep left descendant is larger than an ancestor. Carry a `(min, max)` range down the recursion, or verify that an inorder traversal is strictly increasing.',
+          text: 'Checking only `node.left.val < node.val < node.right.val` at each node is wrong. It accepts trees where a deep left descendant is larger than an ancestor. Carry a `(min, max)` range down the recursion, or verify that an inorder traversal is strictly increasing.',
         },
         {
           kind: 'code',
@@ -628,7 +628,7 @@ def down(node: TreeNode | None) -> int:
         },
         {
           kind: 'para',
-          text: 'Deletion has three cases: a leaf is removed outright; a node with one child is replaced by that child; a node with two children is replaced by its inorder successor — the smallest value in its right subtree — which is then deleted from there.',
+          text: 'Deletion has three cases: a leaf is removed outright; a node with one child is replaced by that child; a node with two children is replaced by its inorder successor (the smallest value in its right subtree), which is then deleted from there.',
         },
         {
           kind: 'table',
@@ -645,13 +645,13 @@ def down(node: TreeNode | None) -> int:
         {
           kind: 'check',
           question: 'Why does inorder traversal of a BST produce sorted output?',
-          answer: 'Inorder visits the entire left subtree, then the node, then the right subtree. By the BST invariant everything on the left is smaller and everything on the right is larger, and that holds recursively — so the sequence is sorted by construction.',
+          answer: 'Inorder visits the entire left subtree, then the node, then the right subtree. By the BST invariant everything on the left is smaller and everything on the right is larger, and that holds all the way down, so the sequence comes out sorted.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'The ordered maps in standard libraries — Java\'s `TreeMap`, C++\'s `std::map` — are balanced binary search trees (red-black trees). They are what you reach for when a hash map is not enough because you also need "the next key after this one" or "all keys in a range".',
+            'The ordered maps in standard libraries, like Java\'s `TreeMap` and C++\'s `std::map`, are balanced binary search trees (red-black trees). You use them when a hash map is not enough because you also need "the next key after this one" or "all keys in a range".',
         },
       ],
     },
@@ -661,7 +661,7 @@ def down(node: TreeNode | None) -> int:
       blocks: [
         {
           kind: 'para',
-          text: 'To rebuild a tree from a traversal you need enough information to know where the subtrees end. One traversal alone is not enough — unless it records the nulls.',
+          text: 'To rebuild a tree from a traversal you need enough information to know where the subtrees end. One traversal alone is not enough, unless it records the nulls.',
         },
         {
           kind: 'figure',
@@ -741,7 +741,7 @@ def down(node: TreeNode | None) -> int:
           kind: 'callout',
           tone: 'real',
           text:
-            'Saving a document, sending a UI component tree from a server, or storing a nested comment thread as JSON are all tree serialisation — and the parser on the other side rebuilds the same shape precisely because the format records where each subtree ends.',
+            'Saving a document, sending a UI component tree from a server, or storing a nested comment thread as JSON are all tree serialisation. The parser on the other side can rebuild the same shape because the format records where each subtree ends.',
         },
       ],
     },
@@ -758,8 +758,8 @@ def down(node: TreeNode | None) -> int:
           kind: 'list',
           ordered: true,
           items: [
-            'Which traversal order does this problem actually need?',
-            'Can each node answer from its children alone — that is, is this bottom-up?',
+            'Which traversal order does this problem need?',
+            'Can each node answer from its children alone? In other words, is this bottom-up?',
             'Am I returning one value and recording another?',
             'Have I handled the empty tree, a single node and a skewed tree?',
             'Is my recursion depth the height? On a skewed tree that is `n`.',
@@ -779,7 +779,7 @@ def down(node: TreeNode | None) -> int:
           questions: [
             {
               ask: 'Does a node’s answer depend on its children’s answers (height, diameter, balanced)?',
-              yes: '**Post-order / bottom-up** — return information upwards.',
+              yes: '**Post-order / bottom-up**: return information upwards.',
             },
             {
               ask: 'Do you need level by level, or the shallowest match?',
@@ -798,7 +798,7 @@ def down(node: TreeNode | None) -> int:
               yes: '**Lowest common ancestor**.',
             },
           ],
-          otherwise: 'Start with a DFS, and decide exactly what each call returns.',
+          otherwise: 'Start with a DFS, and decide what each call returns.',
         },
       ],
     },
@@ -807,7 +807,7 @@ def down(node: TreeNode | None) -> int:
     'A tree is `n` nodes and `n - 1` edges with no cycles; balance is what makes operations logarithmic.',
     'Preorder, inorder and postorder differ only in when the node is visited; level order uses a queue.',
     'Take the queue size before the level loop, or levels merge.',
-    'The bottom-up pattern — ask the children, combine, return — solves most tree problems.',
+    'The bottom-up pattern (ask the children, combine, return) solves most tree problems.',
     'Return one value to the parent while recording a different global best.',
     'LCA returns a target or the meeting point; both sides non-null means this node is it.',
     'A BST needs a range check to validate; local comparisons are not enough.',

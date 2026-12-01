@@ -11,7 +11,7 @@ export const HEAPS: Chapter = {
   definition: {
     heading: 'What a heap is',
     text:
-      'A **heap** is a complete binary tree stored in an array, where every parent compares favourably with its children — smallest on top in a min-heap, largest on top in a max-heap. It promises one thing only: constant-time access to the extreme element, with `O(log n)` to insert one or remove it. It does **not** keep the rest sorted, and that is exactly why it is cheaper than a sorted structure.',
+      'A **heap** is a complete binary tree stored in an array, where every parent beats its children: smallest on top in a min-heap, largest on top in a max-heap. It promises only one thing: constant-time access to the extreme element, with `O(log n)` to insert one or remove it. It does **not** keep the rest sorted, and that is why it is cheaper than a sorted structure.',
   },
   summary:
     'A structure that always keeps the smallest (or largest) item on top and repairs itself quickly after every change. It is behind top-K, merging sorted lists, running medians and scheduling.',
@@ -32,20 +32,20 @@ export const HEAPS: Chapter = {
           kind: 'callout',
           tone: 'note',
           title: 'In plain words',
-          text: 'A structure that always knows its smallest item without keeping everything in order. Keeping only that much order is far cheaper than sorting, and it is usually all you actually need.',
+          text: 'A structure that always knows its smallest item without keeping everything in order. Keeping only that much order is much cheaper than sorting, and it is usually all you need.',
         },
         {
           kind: 'para',
-          text: 'A sorted array knows the full order and costs `O(n log n)` to build. Often you only ever need the smallest or largest element. A heap maintains just enough order for that — the **heap property** — and everything else stays unsorted.',
+          text: 'A sorted array knows the full order and costs `O(n log n)` to build. Often you only ever need the smallest or largest element. A heap keeps just enough order for that (the **heap property**) and everything else stays unsorted.',
         },
         {
           kind: 'callout',
           tone: 'key',
-          text: 'Min-heap property: every node is smaller than or equal to both of its children. Nothing is said about siblings or about left versus right. That weaker promise is exactly why maintaining it is cheap.',
+          text: 'Min-heap property: every node is smaller than or equal to both of its children. Nothing is said about siblings or about left versus right. That weaker promise is why keeping it is cheap.',
         },
         {
           kind: 'diagram',
-          caption: 'A valid min-heap. The 8 sitting above the 3 is fine — they are in different subtrees.',
+          caption: 'A valid min-heap. The 8 sitting above the 3 is fine: they are in different subtrees.',
           art: `            [ 1 ]
            /     \\
        [ 3 ]     [ 2 ]
@@ -61,7 +61,7 @@ root is the minimum; no ordering between 8 and 4`,
             ['Peek at the minimum', '`O(1)`', 'it is the root'],
             ['Insert', '`O(log n)`', 'append, then sift up at most the height'],
             ['Remove the minimum', '`O(log n)`', 'swap in the last element, sift down'],
-            ['Build from an array', '`O(n)`', 'sift down from the middle — see below'],
+            ['Build from an array', '`O(n)`', 'sift down from the middle, see below'],
             ['Search for an arbitrary value', '`O(n)`', 'no ordering to guide a search'],
             ['Heap sort', '`O(n log n)`', 'build once, extract `n` times'],
           ],
@@ -130,7 +130,7 @@ rightChild(i)  = 2i + 2`,
               then: 'Swap with the parent, `i = (i − 1) / 2`',
             },
           ],
-          exit: 'Heap order restored — at most `O(log n)` swaps',
+          exit: 'Heap order restored after at most `O(log n)` swaps',
         },
         {
           kind: 'figure',
@@ -272,7 +272,7 @@ rightChild(i)  = 2i + 2`,
       blocks: [
         {
           kind: 'para',
-          text: 'Inserting `n` elements one at a time is `O(n log n)`. Heapifying an existing array is `O(n)` — a genuinely surprising result with a short explanation.',
+          text: 'Inserting `n` elements one at a time is `O(n log n)`. Heapifying an existing array is `O(n)`. That is surprising, and the reason is short.',
         },
         {
           kind: 'code',
@@ -305,18 +305,18 @@ rightChild(i)  = 2i + 2`,
         {
           kind: 'callout',
           tone: 'why',
-          text: 'The intuition: almost all nodes are near the bottom, where sifting is cheap. Sift-**up** would be the opposite — the expensive nodes would be the many leaves — which is exactly why the loop sifts down and runs backwards.',
+          text: 'The idea: almost all nodes are near the bottom, where sifting is cheap. Sift-**up** would be the other way round (the expensive nodes would be the many leaves), which is why the loop sifts down and runs backwards.',
         },
       ],
     },
     {
       id: 'priority-queue',
-      title: 'Priority queues in practice',
+      title: 'Priority queues in real code',
       blocks: [
         {
           kind: 'para',
           text:
-            'You will rarely implement a heap. What you will do constantly is reach for the one your language provides, and the practical knowledge is about its interface rather than its internals: how to get a maximum out of a structure that gives minimums, and how to order by something other than the value itself.',
+            'You will rarely implement a heap. What you will do all the time is use the one your language provides, so what matters is how to use it, not how it works inside: how to get a maximum out of a structure that gives minimums, and how to order by something other than the value itself.',
         },
         {
           kind: 'code',
@@ -352,12 +352,12 @@ heapq.heappush(jobs, (cost, name))`,
         {
           kind: 'para',
           text:
-            'One detail causes more trouble than the rest. A heap is not sorted — iterating it gives you no useful order, and only the element at the top is guaranteed to be the extreme. If you need everything in order, you have to pop repeatedly, which is exactly heapsort and costs `O(n log n)`.',
+            'One detail causes more trouble than the rest. A heap is not sorted. Looping over it gives you no useful order, and only the element at the top is guaranteed to be the extreme. If you need everything in order, you have to pop again and again, which is heapsort and costs `O(n log n)`.',
         },
         {
           kind: 'callout',
           tone: 'trap',
-          text: 'Java gives a min-heap and C++ gives a max-heap by default. Getting this backwards is a silent wrong answer rather than a compile error, so state which you want in a comment when you write it.',
+          text: 'Java gives a min-heap and C++ gives a max-heap by default. Getting this backwards gives a wrong answer, not a compile error, so state which you want in a comment when you write it.',
         },
         {
           kind: 'decide',
@@ -366,11 +366,11 @@ heapq.heappush(jobs, (cost, name))`,
           questions: [
             {
               ask: 'Do you need the K largest or most frequent?',
-              yes: 'A **min-heap of size K** — evict the smallest when it overflows.',
+              yes: 'A **min-heap of size K**: evict the smallest when it gets too big.',
             },
             {
               ask: 'Do you need a running median?',
-              yes: '**Two heaps** — a max-heap low half and a min-heap high half.',
+              yes: '**Two heaps**: a max-heap for the low half and a min-heap for the high half.',
             },
             {
               ask: 'Are you merging K sorted lists?',
@@ -381,7 +381,7 @@ heapq.heappush(jobs, (cost, name))`,
               yes: 'A **priority queue**.',
             },
           ],
-          otherwise: 'You only need the min or max once — a single scan, `O(n)`, beats any heap.',
+          otherwise: 'You only need the min or max once. A single scan, `O(n)`, beats any heap.',
         },
       ],
     },
@@ -443,13 +443,13 @@ for value in a:
         {
           kind: 'check',
           question: 'Why not use a max-heap of size k for the k largest elements?',
-          answer: 'The root of a max-heap is the largest, but the element you need to evict is the smallest of the k kept so far — and a max-heap cannot give you that in `O(log k)`. The min-heap puts the eviction candidate exactly where you can reach it.',
+          answer: 'The root of a max-heap is the largest, but the element you need to evict is the smallest of the k kept so far, and a max-heap cannot give you that in `O(log k)`. The min-heap puts the one to evict right on top.',
         },
         {
           kind: 'callout',
           tone: 'real',
           text:
-            'A "top 10 trending hashtags" feature over a firehose of posts cannot sort everything. It keeps a min-heap of the current ten and evicts the weakest whenever a stronger one arrives — memory fixed at ten entries, however many posts flow past.',
+            'A "top 10 trending hashtags" feature over a firehose of posts cannot sort everything. It keeps a min-heap of the current ten and evicts the weakest whenever a stronger one arrives. Memory stays at ten entries, however many posts come in.',
         },
       ],
     },
@@ -543,7 +543,7 @@ return dummy.next`,
         {
           kind: 'callout',
           tone: 'key',
-          text: 'The heap never holds more than `k` items — one per list. That invariant is what keeps the log factor at `log k` rather than `log n`, and it is the reason this pattern scales.',
+          text: 'The heap never holds more than `k` items, one per list. That keeps the log factor at `log k` rather than `log n`, which is why this pattern scales.',
         },
         {
           kind: 'para',
@@ -681,7 +681,7 @@ return len(ends)                       # rooms needed at peak`,
   keyTakeaways: [
     'A heap maintains only enough order to expose the extreme element, which is why updates are cheap.',
     'Completeness lets it live in a flat array: parent `(i-1)/2`, children `2i+1` and `2i+2`.',
-    'Insert sifts up, remove sifts down — both along one root-to-leaf path, `O(log n)`.',
+    'Insert sifts up, remove sifts down. Both follow one root-to-leaf path, so `O(log n)`.',
     'Building from an array is `O(n)` because almost all nodes are leaves with no work.',
     'For the k largest, keep a min-heap of size k so the eviction candidate is at the root.',
     'K-way merge keeps one candidate per list, giving `O(n log k)`.',

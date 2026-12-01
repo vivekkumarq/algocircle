@@ -57,7 +57,7 @@ export const SLIDING_WINDOW: Chapter = {
           kind: 'callout',
           tone: 'why',
           title: 'Why it is linear',
-          text: 'Both pointers only ever move forward, and neither passes the end. So across the whole run there are at most `n` additions and `n` removals — `O(n)` total, even though the inner `while` looks nested.',
+          text: 'Both pointers only ever move forward, and neither passes the end. So across the whole run there are at most `n` additions and `n` removals. That is `O(n)` in total, even though the inner `while` looks nested.',
         },
         {
           kind: 'callout',
@@ -120,7 +120,7 @@ export const SLIDING_WINDOW: Chapter = {
 <text x="71" y="100" class="dg-s" text-anchor="middle"></text>
 <text x="150" y="176" class="dg-s" text-anchor="middle">drop a[0] = 3</text>
 <text x="330" y="176" class="dg-s" text-anchor="middle">add a[3] = 1</text>
-<text x="0" y="200" class="dg-s" text-anchor="start">one subtraction and one addition — never a fresh loop over the window</text>`,
+<text x="0" y="200" class="dg-s" text-anchor="start">one subtraction and one addition, never a fresh loop over the window</text>`,
         },
         {
           kind: 'code',
@@ -175,7 +175,7 @@ for right in range(k, len(a)):
           cases: [
             {
               when: 'window invalid',
-              then: 'Shrink: remove `a[left]`, `left++` — repeat until valid',
+              then: 'Shrink: remove `a[left]`, `left++`, until valid again',
             },
             {
               when: 'window valid',
@@ -246,7 +246,7 @@ for right in 0 .. n-1:
           kind: 'callout',
           tone: 'real',
           text:
-            'A monitoring system asking "what is the longest period in which the error count stayed under five?" grows the window while the rule holds and shrinks it from the left the moment a burst of errors breaks it — one pass over the log, however long.',
+            'A monitoring system asking "what is the longest period in which the error count stayed under five?" grows the window while the rule holds and shrinks it from the left as soon as a burst of errors breaks it. One pass over the log, however long it is.',
         },
       ],
     },
@@ -329,13 +329,13 @@ L---R                 "abc"      best = 3
       blocks: [
         {
           kind: 'para',
-          text: '"At most K" is a natural window rule: the window shrinks while the count exceeds K. "Exactly K" is not — a window can be valid, then invalid, then valid again, so the two pointers cannot both stay monotonic.',
+          text: '"At most K" is a natural window rule: the window shrinks while the count exceeds K. "Exactly K" is not. A window can be valid, then invalid, then valid again, so the two pointers cannot both stay monotonic.',
         },
         {
           kind: 'figure',
           height: 238,
           label: 'At most K minus at most K minus one equals exactly K',
-          caption: 'The trick is that "at most" is easy to count and "exactly" is not.',
+          caption: '"At most" is easy to count and "exactly" is not.',
           body: `<defs>
   <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path class="dg-head" d="M0 0 L10 5 L0 10 z" />
@@ -353,7 +353,7 @@ L---R                 "abc"      best = 3
 <path class="dg-line" marker-end="url(#ah)" d="M445 128 L445 154" />
 <rect x="180" y="156" width="240" height="46" rx="6" class="dg-fill2" />
 <text x="300" y="183.5" class="dg-on" text-anchor="middle">exactly K</text>
-<text x="0" y="226" class="dg-s" text-anchor="start">one function, called twice — there is no separate "exactly" scan to write</text>`,
+<text x="0" y="226" class="dg-s" text-anchor="start">one function, called twice: no separate "exactly" scan to write</text>`,
         },
         {
           kind: 'para',
@@ -422,7 +422,7 @@ def at_most(a: list[int], k: int) -> int:
           kind: 'callout',
           tone: 'why',
           title: 'Why `right - left + 1` counts subarrays',
-          text: 'Once the window is valid, every subarray ending at `right` and starting anywhere in `[left, right]` is also valid — shorter windows can only have fewer distinct values. There are exactly `right - left + 1` of them.',
+          text: 'Once the window is valid, every subarray ending at `right` and starting anywhere in `[left, right]` is also valid, because shorter windows can only have fewer distinct values. There are exactly `right - left + 1` of them.',
         },
         {
           kind: 'callout',
@@ -502,7 +502,7 @@ for right, value in enumerate(a):
         {
           kind: 'callout',
           tone: 'why',
-          text: 'A smaller value that arrives later can never be the maximum again while the larger, newer value is still in the window — so it is safe to drop it forever. Each index is pushed once and popped once, which is why the total is linear.',
+          text: 'A smaller value that arrives later can never be the maximum again while the larger, newer value is still in the window, so it is safe to drop it for good. Each index is pushed once and popped once, which is why the total is linear.',
         },
         {
           kind: 'callout',
@@ -519,7 +519,7 @@ for right, value in enumerate(a):
         {
           kind: 'para',
           text:
-            'Recognising a window problem is mostly about spotting two things in the statement together: a **contiguous** range — a substring or a subarray, never a subsequence — and a question about the best or the count of such ranges. If the elements are allowed to be non-adjacent, a window cannot help and you are looking at a different technique.',
+            'Recognising a window problem is mostly about spotting two things in the statement together: a **contiguous** range (a substring or a subarray, never a subsequence) and a question about the best or the count of such ranges. If the elements are allowed to be non-adjacent, a window cannot help and you are looking at a different technique.',
         },
         {
           kind: 'table',
@@ -538,12 +538,12 @@ for right, value in enumerate(a):
           kind: 'callout',
           tone: 'trap',
           title: 'When a window does not work',
-          text: 'Sliding windows need the rule to be **monotone**: extending can only make the window worse, and shrinking can only make it better. With negative numbers and a "sum at least S" rule that fails — adding an element can help — so prefix sums with a map or a deque is the correct tool instead.',
+          text: 'Sliding windows need the rule to be **monotone**: extending can only make the window worse, and shrinking can only make it better. With negative numbers and a "sum at least S" rule that breaks, because adding an element can help. Use prefix sums with a map, or a deque, instead.',
         },
         {
           kind: 'para',
           text:
-            'One condition matters more than any keyword: growing the window must move the quantity you are testing in one direction. Adding a positive number always increases a sum, so a window works. Add negative numbers and it does not, because a longer window may have a smaller sum — that problem wants prefix sums with a hash map instead, and this is the single most common way a window is misapplied.',
+            'One condition matters more than any keyword: growing the window must move the quantity you are testing in one direction. Adding a positive number always increases a sum, so a window works. Add negative numbers and it does not, because a longer window may have a smaller sum. That problem needs prefix sums with a hash map instead, and it is the most common place people use a window by mistake.',
         },
         {
           kind: 'check',
@@ -552,12 +552,12 @@ for right, value in enumerate(a):
         },
         {
           kind: 'decide',
-          title: 'Is it a sliding window — and which one?',
+          title: 'Is it a sliding window, and which kind?',
           start: 'A problem about contiguous subarrays or substrings.',
           questions: [
             {
               ask: 'Is the window size fixed at `k`?',
-              yes: '**Fixed window** — add the new element, drop the one `k` behind.',
+              yes: '**Fixed window**: add the new element, drop the one `k` behind.',
             },
             {
               ask: 'Can values be negative, with a target sum?',
@@ -573,7 +573,7 @@ for right, value in enumerate(a):
             },
             {
               ask: 'Longest / shortest window where a condition holds, and growing only makes it “more”?',
-              yes: '**Variable window** — expand right, shrink left while invalid.',
+              yes: '**Variable window**: expand right, shrink left while invalid.',
             },
           ],
           otherwise: 'Not a window problem. Try two pointers, prefix sums or DP.',
@@ -589,6 +589,6 @@ for right, value in enumerate(a):
     '"Exactly K" is `atMost(K) - atMost(K-1)`.',
     'Once a window is valid, `right - left + 1` subarrays ending at `right` are valid too.',
     'A monotonic deque answers max or min per window in linear total time.',
-    'Windows need a monotone rule — negatives with sum conditions break them.',
+    'Windows need a monotone rule. Negative numbers with sum conditions break them.',
   ],
 };
