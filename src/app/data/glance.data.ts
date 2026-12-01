@@ -112,7 +112,7 @@ export const GLANCE: Record<string, Glance> = {
       'Range queries such as "all keys between 10 and 20"',
     ],
     insight:
-      'Trading memory for time: an `O(n)` extra map often turns an `O(n²)` pair search into `O(n)`.',
+      'Spend a little memory to save a lot of time: one extra map often turns an `O(n²)` pair search into `O(n)`.',
   },
   'two-pointers': {
     analogy:
@@ -307,6 +307,6 @@ export const GLANCE: Record<string, Glance> = {
       'Small inputs where a direct loop is fast enough',
     ],
     insight:
-      'Reach for these when a simpler structure is provably too slow for the constraints, not before. Each one trades setup cost for faster repeated operations.',
+      'Only use these when something simpler is clearly too slow for the limits. Each one costs more to build so that the repeated questions get cheap.',
   },
 };

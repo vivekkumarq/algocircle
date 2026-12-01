@@ -14,7 +14,7 @@ export const HEAPS: Chapter = {
       'A **heap** is a complete binary tree stored in an array, where every parent compares favourably with its children — smallest on top in a min-heap, largest on top in a max-heap. It promises one thing only: constant-time access to the extreme element, with `O(log n)` to insert one or remove it. It does **not** keep the rest sorted, and that is exactly why it is cheaper than a sorted structure.',
   },
   summary:
-    'A partial order that hands you the extreme element in constant time and restores itself in logarithmic time. Top-K, k-way merges, streaming medians and scheduling all reduce to picking the right heap.',
+    'A structure that always keeps the smallest (or largest) item on top and repairs itself quickly after every change. It is behind top-K, merging sorted lists, running medians and scheduling.',
   objectives: [
     'Explain why a heap is stored in a flat array with no pointers',
     'Trace sift-up and sift-down and give their costs',

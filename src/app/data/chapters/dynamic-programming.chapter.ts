@@ -14,7 +14,7 @@ export const DYNAMIC_PROGRAMMING: Chapter = {
       '**Dynamic programming** solves a problem by breaking it into overlapping subproblems, solving each one once and reusing the answer. Two things must hold: **optimal substructure** (the best answer is built from best answers to smaller pieces) and **overlapping subproblems** (the same piece is needed again and again). Write it top-down with **memoisation** or bottom-up as a **table** — both compute the same thing.',
   },
   summary:
-    'Recursion with memory. Define the state, write the transition, then trade the call stack for a table. Every classic DP — knapsack, LCS, edit distance, LIS — is that same three-step recipe with a different state.',
+    'Recursion that remembers its answers. Decide what each box in the table means, work out how to fill it from smaller boxes, and the classics (knapsack, LCS, edit distance, LIS) all follow.',
   objectives: [
     'Identify overlapping subproblems and optimal substructure',
     'Define a DP state precisely and write its transition',

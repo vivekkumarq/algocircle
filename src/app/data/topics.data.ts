@@ -50,7 +50,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'Before any code: what data structures and algorithms actually are, why a slow program stays slow no matter how fast your laptop is, and what changes once you can reason about cost.',
+      'Start here, before any code. What data structures and algorithms actually are, why a slow program stays slow even on a faster laptop, and what changes once you can estimate the cost of your code.',
     prerequisites: [],
   },
   {
@@ -75,7 +75,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'The machinery every algorithm is written with: how values live in memory, what a reference really is, why an array is fast, and what the call stack is doing while your recursion runs.',
+      'How your code really runs: where values live in memory, what a reference is, why arrays are fast, and what the call stack is doing while a function calls itself.',
     prerequisites: ['why-dsa'],
   },
   {
@@ -100,7 +100,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'How to predict the cost of code before running it: Big-O and its siblings, the four rules that cover most analysis, amortised cost, recurrences, and reading the constraints to decide what you are allowed to write.',
+      'How to tell whether code will be fast enough before you run it. Big-O in plain terms, the few rules that cover most cases, and how to read a problem\'s limits to know what will pass.',
     prerequisites: ['foundations'],
   },
   {
@@ -124,7 +124,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'The number theory, combinatorics and bit tricks that turn brute-force problems into one-line formulas: GCD, primes, modular arithmetic, counting and XOR.',
+      'The bits of maths that keep coming up: GCD, primes, remainders (mod), counting arrangements and a few bit tricks. Each one can replace a slow brute-force loop.',
     prerequisites: ['complexity'],
   },
   {
@@ -150,7 +150,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'The structure everything else is built on: index arithmetic, in-place work, and the prefix, difference and running-best techniques that collapse nested loops into a single pass.',
+      'The structure most others are built on. Reading by index, working in place, and simple tricks like prefix sums that turn a loop inside a loop into one pass.',
     prerequisites: ['complexity'],
   },
   {
@@ -173,7 +173,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'Character-level reasoning first — frequency, anagrams, palindromes — then the matching algorithms that beat the naive scan: rolling hash, KMP, Z and Manacher.',
+      'Working with text. Counting letters, anagrams and palindromes first, then faster ways to find a pattern in a long string: rolling hash, KMP, Z and Manacher.',
     prerequisites: ['arrays'],
   },
   {
@@ -196,7 +196,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'How a hash table turns a search into a single memory access, what collisions really cost, and the handful of patterns — complement lookup, grouping, prefix hashing — that collapse quadratic solutions to linear.',
+      'How a hash table finds things without searching, what happens when two keys land in the same spot, and the common patterns that turn slow pair-checking into a single pass.',
     prerequisites: ['arrays'],
   },
   {
@@ -219,7 +219,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'Two indices moving under a rule that never rewinds. The cheapest way to turn a nested loop into a single pass — and the foundation the sliding window is built on.',
+      'Two positions moving through the data that never go backwards. A simple way to replace a loop inside a loop with one pass, and the idea that sliding windows grow out of.',
     prerequisites: ['arrays', 'hashing'],
   },
   {
@@ -241,7 +241,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'One window over a contiguous range, maintained incrementally. Almost every "longest", "shortest" or "at most K" question about a contiguous run is this single idea.',
+      'Keep a window over a stretch of the data and update it as it moves instead of starting over. Most "longest", "shortest" or "at most K" questions about a run of items work this way.',
     prerequisites: ['two-pointers', 'hashing'],
   },
   {
@@ -263,7 +263,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'Halving a monotonic search space — first over a sorted array, then over the answer itself, which is what turns many "minimise the maximum" problems from impossible into routine.',
+      'Find things by halving what is left: first in a sorted list, then on the answer itself. That second trick makes many "smallest possible maximum" problems straightforward.',
     prerequisites: ['arrays', 'complexity'],
   },
   {
@@ -287,7 +287,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'How each classic sort works and what it costs, why comparison sorting cannot beat `n log n`, when counting beats comparing, and how to select the kth element without sorting at all.',
+      'How the classic sorts work and what they cost, why comparison sorting cannot beat `n log n`, when counting is faster, and how to find the kth item without sorting everything.',
     prerequisites: ['binary-search'],
   },
   {
@@ -310,7 +310,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'Defining a problem in terms of itself, drawing the recursion tree to see the cost, and pruning a search that would otherwise explode. Trees, graphs and dynamic programming are all this chapter with extra bookkeeping.',
+      'Solving a problem by handing a smaller copy of it to the same function. Draw the call tree to see the cost, and cut branches that cannot lead anywhere. Trees, graphs and DP all build on this.',
     prerequisites: ['sorting'],
   },
   {
@@ -334,7 +334,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'Pointer surgery: reversing, finding the middle, detecting cycles and rebuilding lists without losing a reference. The clearest test of whether you can reason precisely about references.',
+      'Items joined by pointers instead of sitting side by side. Reverse a list, find its middle, spot a loop, and rewire nodes without losing track of any of them.',
     prerequisites: ['recursion'],
   },
   {
@@ -357,7 +357,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'Two containers defined by the order they give things back, and the monotonic variants that answer "next greater element" style questions in a single pass instead of a nested loop.',
+      'Last in, first out, and first in, first out. Plus the monotonic stack, which answers "next greater element" questions in one pass instead of a nested loop.',
     prerequisites: ['linked-lists'],
   },
   {
@@ -380,7 +380,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'Hierarchies, the four traversal orders, and the habit of returning an answer up from the children that solves most tree problems. Then binary search trees, where the ordering does the work.',
+      'Data arranged as a hierarchy. The four ways to walk a tree, the habit of letting each child report back to its parent, and binary search trees, where the ordering does the work.',
     prerequisites: ['recursion', 'stacks-queues'],
   },
   {
@@ -404,7 +404,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'A partial order that hands you the extreme element in constant time and restores itself in logarithmic time. Top-K, k-way merges, streaming medians and scheduling all reduce to picking the right heap.',
+      'A structure that always keeps the smallest (or largest) item on top and repairs itself quickly after every change. It is behind top-K, merging sorted lists, running medians and scheduling.',
     prerequisites: ['trees'],
   },
   {
@@ -432,7 +432,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'Modelling relationships and traversing them: BFS and DFS, cycles and components, topological order, shortest paths, minimum spanning trees and disjoint sets. Many hard-looking problems are ordinary graph problems in disguise.',
+      'Things and the links between them: maps, networks, dependencies. BFS and DFS, cycles and groups, topological order, shortest paths, spanning trees and union-find.',
     prerequisites: ['trees', 'heaps'],
   },
   {
@@ -454,7 +454,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'Making the locally best choice — and, more importantly, proving the local choice is safe. Greedy is short to write and easy to get wrong; the exchange argument is what separates the two.',
+      'Take the best-looking choice at each step and never look back. Quick to write and easy to get wrong, so you also learn how to check that each choice is safe.',
     prerequisites: ['sorting', 'heaps'],
   },
   {
@@ -479,7 +479,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'Recursion with memory. Define the state, write the transition, then trade the call stack for a table. Every classic DP — knapsack, LCS, edit distance, LIS — is that same three-step recipe with a different state.',
+      'Recursion that remembers its answers. Decide what each box in the table means, work out how to fill it from smaller boxes, and the classics (knapsack, LCS, edit distance, LIS) all follow.',
     prerequisites: ['recursion', 'greedy'],
   },
   {
@@ -503,7 +503,7 @@ export const TOPICS: TopicMeta[] = [
       { id: 'in-the-wild', title: 'Where this is used in real products' },
     ],
     summary:
-      'What to reach for when the core toolkit runs out of speed: tries for prefixes, Fenwick and segment trees for range queries, sparse tables for immutable ranges, and the specialised structures behind real systems.',
+      'What to use when the basic tools are too slow: tries for prefixes, Fenwick and segment trees for range queries, sparse tables, and other structures used in real systems.',
     prerequisites: ['dynamic-programming', 'graphs'],
   },
 ];

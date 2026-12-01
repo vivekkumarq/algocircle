@@ -14,7 +14,7 @@ export const TREES: Chapter = {
       'A **tree** is a connected graph with no cycles: `n` nodes and exactly `n - 1` edges, with one node named the root and every other node reachable from it by exactly one path. A **binary tree** gives each node at most two children; a **binary search tree** additionally keeps everything smaller on the left and everything larger on the right, which is what turns a lookup into a descent instead of a search.',
   },
   summary:
-    'Hierarchies, the four traversal orders, and the habit of returning an answer up from the children that solves most tree problems. Then binary search trees, where the ordering does the work.',
+    'Data arranged as a hierarchy. The four ways to walk a tree, the habit of letting each child report back to its parent, and binary search trees, where the ordering does the work.',
   objectives: [
     'Write all four traversals recursively and preorder/level-order iteratively',
     'Choose the traversal order that matches what a problem needs',

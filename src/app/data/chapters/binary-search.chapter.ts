@@ -14,7 +14,7 @@ export const BINARY_SEARCH: Chapter = {
       '**Binary search** repeatedly halves a range that is known to contain the answer, discarding the half that cannot hold it, until one candidate is left — `O(log n)` instead of `O(n)`. It needs a **monotone** predicate: something that is false, false, false, then true, true, true across the range. That range is often a sorted array, but just as often it is the range of possible answers.',
   },
   summary:
-    'Halving a monotonic search space — first over a sorted array, then over the answer itself, which is what turns many "minimise the maximum" problems from impossible into routine.',
+    'Find things by halving what is left: first in a sorted list, then on the answer itself. That second trick makes many "smallest possible maximum" problems straightforward.',
   objectives: [
     'Write a binary search that terminates and has no off-by-one error',
     'Implement lower bound and upper bound and say what each returns',

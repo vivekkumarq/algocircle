@@ -14,7 +14,7 @@ export const COMPLEXITY: Chapter = {
       '**Complexity analysis** describes how the work an algorithm does grows as its input grows, ignoring constants and machine speed. **Big-O** is the notation for it: `O(n)` means the work grows in proportion to the input, `O(n^2)` means doubling the input quadruples the work. It is the one tool that lets you predict whether code will finish before you run it.',
   },
   summary:
-    'How to predict the cost of code before running it: Big-O and its siblings, the four rules that cover most analysis, amortised cost, recurrences, and reading the constraints to decide what you are allowed to write.',
+    'How to tell whether code will be fast enough before you run it. Big-O in plain terms, the few rules that cover most cases, and how to read a problem\'s limits to know what will pass.',
   objectives: [
     'Give the time and space complexity of a piece of code and justify it',
     'Distinguish best, average and worst case, and say which one matters',

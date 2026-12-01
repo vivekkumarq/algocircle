@@ -14,7 +14,7 @@ export const TWO_POINTERS: Chapter = {
       '**Two pointers** is a scan that keeps two indices into the same sequence and moves each one forward at most once, so a search that looks like it needs every pair finishes in a single pass. It works only when moving a pointer changes the quantity you are testing in a predictable direction — usually created by sorting the data first.',
   },
   summary:
-    'Two indices moving under a rule that never rewinds. The cheapest way to turn a nested loop into a single pass — and the foundation the sliding window is built on.',
+    'Two positions moving through the data that never go backwards. A simple way to replace a loop inside a loop with one pass, and the idea that sliding windows grow out of.',
   objectives: [
     'Decide whether opposite-end or same-direction pointers fit a problem',
     'Justify why moving one pointer safely discards a whole set of candidates',

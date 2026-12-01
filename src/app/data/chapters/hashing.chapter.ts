@@ -14,7 +14,7 @@ export const HASHING: Chapter = {
       'A **hash table** stores key-value pairs in an array of buckets, using a **hash function** to compute which bucket a key belongs in. Instead of searching for a key it calculates where the key must be and looks straight there, which makes insert, lookup and delete `O(1)` on average. A **collision** is two keys landing in the same bucket, and how a table resolves collisions is what decides its worst case.',
   },
   summary:
-    'How a hash table turns a search into a single memory access, what collisions really cost, and the handful of patterns — complement lookup, grouping, prefix hashing — that collapse quadratic solutions to linear.',
+    'How a hash table finds things without searching, what happens when two keys land in the same spot, and the common patterns that turn slow pair-checking into a single pass.',
   objectives: [
     'Explain how a hash table finds a key without scanning',
     'Say honestly when lookup is `O(1)` and when it degrades',

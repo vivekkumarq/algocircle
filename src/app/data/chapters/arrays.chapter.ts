@@ -14,7 +14,7 @@ export const ARRAYS: Chapter = {
       'An **array** is a fixed-size row of equally sized slots laid next to each other in memory, numbered from zero. Because the slots are equal and adjacent, the machine computes the address of any element with one multiplication — so reading `a[i]` costs the same whether `i` is 0 or a million. That single property is what every array technique in this topic trades on.',
   },
   summary:
-    'The structure everything else is built on: index arithmetic, in-place work, and the prefix, difference and running-best techniques that collapse nested loops into a single pass.',
+    'The structure most others are built on. Reading by index, working in place, and simple tricks like prefix sums that turn a loop inside a loop into one pass.',
   objectives: [
     'Answer any range-sum query in constant time after linear preprocessing',
     'Apply many range updates in `O(1)` each with a difference array',

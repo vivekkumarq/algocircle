@@ -14,7 +14,7 @@ export const RECURSION: Chapter = {
       '**Recursion** is a function that solves a problem by calling itself on a smaller version of the same problem, with a **base case** that stops the descent; the call stack does the bookkeeping. **Backtracking** is recursion that makes a choice, explores, then undoes the choice before trying the next one — which is how you search every arrangement without ever writing the arrangements down.',
   },
   summary:
-    'Defining a problem in terms of itself, drawing the recursion tree to see the cost, and pruning a search that would otherwise explode. Trees, graphs and dynamic programming are all this chapter with extra bookkeeping.',
+    'Solving a problem by handing a smaller copy of it to the same function. Draw the call tree to see the cost, and cut branches that cannot lead anywhere. Trees, graphs and DP all build on this.',
   objectives: [
     'Write a recursive function by stating its contract instead of tracing it',
     'Draw a recursion tree and read the complexity off it',

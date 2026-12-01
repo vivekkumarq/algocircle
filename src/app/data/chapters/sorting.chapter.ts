@@ -14,7 +14,7 @@ export const SORTING: Chapter = {
       '**Sorting** arranges elements into an order defined by a comparison. The comparison-based limit is `O(n log n)`; counting and radix sorts beat it by not comparing at all. Sorting is rarely the answer on its own — it is the `O(n log n)` step you pay once so that a two-pointer scan, a binary search or a greedy sweep becomes possible afterwards.',
   },
   summary:
-    'How each classic sort works and what it costs, why comparison sorting cannot beat `n log n`, when counting beats comparing, and how to select the kth element without sorting at all.',
+    'How the classic sorts work and what they cost, why comparison sorting cannot beat `n log n`, when counting is faster, and how to find the kth item without sorting everything.',
   objectives: [
     'Describe merge sort and quick sort well enough to code either from scratch',
     'Explain why `O(n log n)` is a lower bound for comparison sorts',

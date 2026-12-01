@@ -14,7 +14,7 @@ export const MATHEMATICS: Chapter = {
       'Not a maths course — four small tools that keep reappearing: **counting** (how many arrangements exist), **modular arithmetic** (remainders, for hashing and for keeping numbers from overflowing), **prime factorisation and GCD** (the arithmetic behind divisibility questions), and **logarithms** (the reason halving something repeatedly is fast). Everything here exists because an algorithm elsewhere in the course needs it.',
   },
   summary:
-    'The number theory, combinatorics and bit tricks that turn brute-force problems into one-line formulas: GCD, primes, modular arithmetic, counting and XOR.',
+    'The bits of maths that keep coming up: GCD, primes, remainders (mod), counting arrangements and a few bit tricks. Each one can replace a slow brute-force loop.',
   objectives: [
     'Compute GCD and LCM efficiently and explain why the Euclidean algorithm terminates',
     'Generate all primes up to a million with a sieve',

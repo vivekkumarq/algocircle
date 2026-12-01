@@ -14,7 +14,7 @@ export const FOUNDATIONS: Chapter = {
       'Every algorithm is built from four things: **variables** (named boxes of memory), **references** (a box holding the address of another box rather than a copy), **functions** (a named block of work you can call), and the **call stack** (the pile of paused functions waiting for the one on top to return). Knowing exactly what each one costs is what lets you reason about an algorithm instead of guessing.',
   },
   summary:
-    'The machinery every algorithm is written with: how values live in memory, what a reference really is, why an array is fast, and what the call stack is doing while your recursion runs.',
+    'How your code really runs: where values live in memory, what a reference is, why arrays are fast, and what the call stack is doing while a function calls itself.',
   objectives: [
     'Predict whether assigning a variable copies data or shares it',
     'Explain why reading `a[i]` costs the same regardless of `i`',

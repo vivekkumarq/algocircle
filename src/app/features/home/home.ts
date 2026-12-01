@@ -70,19 +70,19 @@ export class Home {
     },
     {
       q: 'Do I need an account?',
-      a: 'No. AlgoCircle is a static site with no backend and no sign-up, and every topic is open from the first visit. The topics you mark complete, the problems you solve and the place you were reading are kept in your own browser — nothing is sent anywhere.',
+      a: 'No. AlgoCircle is a static site with no backend and no sign-up, and every topic is open from the first visit. The topics you mark complete, the problems you solve and the place you were reading are kept in your own browser. Nothing is sent anywhere.',
     },
     {
       q: 'Which language should I use?',
-      a: 'Any of them. The explanations are language-neutral, and every code sample comes in both Java and Python — pick one on any snippet and the whole site follows that choice.',
+      a: 'Any of them. The explanations are language-neutral, and every code sample comes in both Java and Python. Pick one on any snippet and the whole site switches to it.',
     },
     {
       q: 'Is this enough on its own?',
-      a: 'It teaches the concepts, the reasoning and the patterns. You still need to solve problems on a judge of your choice — reading about binary search is not the same as writing one that terminates.',
+      a: 'It teaches the concepts, the reasoning and the patterns. You still need to solve problems on a judge of your choice. Reading about binary search is not the same as writing one that terminates.',
     },
     {
       q: 'Is the content copied from other DSA sites?',
-      a: 'No. The curriculum covers the same well-known algorithms every course does, because there is only one Dijkstra — but the explanations, examples and diagrams here are written for this project.',
+      a: 'No. The curriculum covers the same well-known algorithms every course does, because there is only one Dijkstra. The explanations, examples and diagrams here are written for this project.',
     },
     {
       q: 'Does it work offline?',

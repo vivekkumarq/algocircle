@@ -14,7 +14,7 @@ export const WHY_DSA: Chapter = {
       'A **data structure** is a way of arranging data in memory so that certain questions about it become cheap to answer. An **algorithm** is a finite, unambiguous procedure that turns an input into the answer you want. Together they decide how much work your program does — and that amount, not the speed of your laptop, is what separates a program that answers instantly from one that never finishes.',
   },
   summary:
-    'Before any code: what data structures and algorithms actually are, why a slow program stays slow no matter how fast your laptop is, and what changes once you can reason about cost.',
+    'Start here, before any code. What data structures and algorithms actually are, why a slow program stays slow even on a faster laptop, and what changes once you can estimate the cost of your code.',
   objectives: [
     'Explain what a data structure and an algorithm are, in your own words',
     'Show with numbers why one correct program can be unusable and another instant',

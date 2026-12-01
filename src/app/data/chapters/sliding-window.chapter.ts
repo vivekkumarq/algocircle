@@ -14,7 +14,7 @@ export const SLIDING_WINDOW: Chapter = {
       'A **sliding window** is a contiguous range `[left, right]` over a sequence, maintained incrementally: the right edge takes in one element, the left edge gives one up, and the answer for the new range is computed from the old one rather than from scratch. Neither edge ever moves backwards, which is why a loop that looks nested is still linear.',
   },
   summary:
-    'One window over a contiguous range, maintained incrementally. Almost every "longest", "shortest" or "at most K" question about a contiguous run is this single idea.',
+    'Keep a window over a stretch of the data and update it as it moves instead of starting over. Most "longest", "shortest" or "at most K" questions about a run of items work this way.',
   objectives: [
     'Write both the fixed-size and variable-size window templates from memory',
     'State the invariant your window maintains before writing the loop',

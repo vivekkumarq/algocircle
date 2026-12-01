@@ -14,7 +14,7 @@ export const GRAPHS: Chapter = {
       'A **graph** is a set of nodes and the edges between them — the general structure that arrays, lists and trees are all special cases of. Edges may be **directed** or not and **weighted** or not, and those two choices decide which algorithm applies. Almost every graph problem reduces to a traversal: **BFS** explores in rings of increasing distance, **DFS** follows one path to its end before backing up.',
   },
   summary:
-    'Modelling relationships and traversing them: BFS and DFS, cycles and components, topological order, shortest paths, minimum spanning trees and disjoint sets. Many hard-looking problems are ordinary graph problems in disguise.',
+    'Things and the links between them: maps, networks, dependencies. BFS and DFS, cycles and groups, topological order, shortest paths, spanning trees and union-find.',
   objectives: [
     'Choose an adjacency list, matrix or edge list for a given problem',
     'Say precisely when BFS gives a shortest path and when it does not',
