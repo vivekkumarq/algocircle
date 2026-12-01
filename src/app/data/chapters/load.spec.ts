@@ -6,9 +6,11 @@ describe('lesson loader', () => {
     expect([...LOADABLE_SLUGS].sort()).toEqual(CHAPTERS.map((chapter) => chapter.slug).sort());
   });
 
-  it('loads exactly the lesson the full list holds', async () => {
+  it('loads exactly the lesson the full list holds, plus its walkthrough', async () => {
     for (const chapter of CHAPTERS) {
-      expect(await loadChapter(chapter.slug)).toEqual(chapter);
+      const { walk, ...lesson } = (await loadChapter(chapter.slug))!;
+      expect(lesson).toEqual(chapter);
+      expect(walk?.steps.length, chapter.slug).toBeGreaterThan(0);
     }
   });
 

@@ -1,0 +1,198 @@
+<section class="wk" [attr.aria-label]="'Walkthrough: ' + walk().title">
+  <header class="wk__head">
+    <p class="wk__eyebrow">
+      <app-icon name="play" [size]="11" /> Walkthrough · {{ total() }} steps
+    </p>
+    <h2>{{ walk().title }}</h2>
+    <p class="wk__intro" [innerHTML]="walk().intro | rich"></p>
+  </header>
+
+  <div class="stage">
+    @if (walk().stats; as labels) {
+      <dl class="stats">
+        @for (label of labels; track label; let i = $index) {
+          <div class="stat" [class.stat--last]="$last">
+            <dt>{{ label }}</dt>
+            <dd>{{ step().stats?.[i] ?? '–' }}</dd>
+          </div>
+        }
+      </dl>
+    }
+
+    <svg
+      class="stage__art"
+      [attr.viewBox]="frame().view"
+      [style.max-width.px]="frame().w * 1.45"
+      role="img"
+      [attr.aria-label]="step().heading"
+    >
+      @for (s of scene().spans; track s.id) {
+        <g [class]="'wk-span t-' + (s.tone ?? 'active')" [style.transform]="move(s.x, s.y)">
+          <rect [style.width.px]="s.w" [style.height.px]="s.h" rx="14" />
+          @if (s.text) {
+            <text [attr.x]="s.w / 2" [attr.y]="s.h + 17">{{ s.text }}</text>
+          }
+        </g>
+      }
+
+      @for (e of scene().edges; track e.key) {
+        <g [class]="'wk-edge t-' + (e.tone ?? 'idle')" [class.is-dashed]="e.dashed">
+          <line [attr.x1]="e.x1" [attr.y1]="e.y1" [attr.x2]="e.x2" [attr.y2]="e.y2" />
+          @if (e.arrow) {
+            <path class="wk-edge__head" d="M0 0 L-10 -5.5 L-10 5.5 Z" [style.transform]="e.head" />
+          }
+          @if (e.flow && motion) {
+            <circle class="wk-packet" r="4.5">
+              <animateMotion dur="1.4s" repeatCount="indefinite" [attr.path]="e.path" />
+            </circle>
+          }
+          @if (e.text) {
+            <g class="wk-edge__label" [style.transform]="e.mid">
+              <rect [attr.x]="-e.labelW / 2" y="-10" [attr.width]="e.labelW" height="20" rx="10" />
+              <text y="4">{{ e.text }}</text>
+            </g>
+          }
+        </g>
+      }
+
+      @for (n of scene().nodes; track n.id) {
+        <g [class]="'wk-node t-' + (n.tone ?? 'idle')" [style.transform]="move(n.x, n.y)">
+          @if (n.round) {
+            <circle class="wk-node__depth" cy="5" [attr.r]="r" />
+            <g class="wk-node__body">
+              <circle class="wk-node__face" [attr.r]="r" />
+              <text class="wk-node__text" [attr.y]="n.sub ? 0 : 5">{{ n.text }}</text>
+              @if (n.sub) {
+                <text class="wk-node__sub" y="14">{{ n.sub }}</text>
+              }
+            </g>
+          } @else {
+            <rect
+              class="wk-node__depth"
+              [attr.x]="-n.hw"
+              [attr.y]="-n.hh + 5"
+              [attr.width]="n.hw * 2"
+              [attr.height]="n.hh * 2"
+              rx="10"
+            />
+            <g class="wk-node__body">
+              <rect
+                class="wk-node__face"
+                [attr.x]="-n.hw"
+                [attr.y]="-n.hh"
+                [attr.width]="n.hw * 2"
+                [attr.height]="n.hh * 2"
+                rx="10"
+              />
+              <text class="wk-node__text" [attr.y]="n.sub ? 1 : 5">{{ n.text }}</text>
+              @if (n.sub) {
+                <text class="wk-node__sub" y="16">{{ n.sub }}</text>
+              }
+            </g>
+          }
+        </g>
+      }
+
+      @for (t of scene().tags; track t.id) {
+        <g [class]="'wk-tag t-' + (t.tone ?? 'active')" [style.transform]="move(t.x, t.y)">
+          <path [attr.d]="t.below ? 'M-6 -10 L0 -17 L6 -10 Z' : 'M-6 10 L0 17 L6 10 Z'" />
+          <rect [attr.x]="-t.w / 2" y="-11" [attr.width]="t.w" height="22" rx="11" />
+          <text y="4">{{ t.text }}</text>
+        </g>
+      }
+    </svg>
+
+    @if (step().scene.note; as note) {
+      <p class="stage__note" [innerHTML]="note | rich"></p>
+    }
+
+    <div class="stage__foot">
+      <ul class="legend" aria-label="Colour key">
+        @for (item of legend(); track item.tone) {
+          <li><i [class]="'t-' + item.tone"></i>{{ item.text }}</li>
+        }
+      </ul>
+      <button
+        type="button"
+        class="stage__play"
+        [attr.aria-pressed]="playing()"
+        (click)="toggle()"
+      >
+        <app-icon [name]="playing() ? 'pause' : 'play'" [size]="13" />
+        {{ playing() ? 'Pause' : 'Play all' }}
+      </button>
+    </div>
+  </div>
+
+  <ol class="track" aria-label="Steps">
+    @for (s of walk().steps; track $index; let i = $index) {
+      <li [class.is-done]="i < index()" [class.is-current]="i === index()">
+        <button
+          type="button"
+          (click)="go(i)"
+          [attr.aria-current]="i === index() ? 'step' : null"
+          [attr.aria-label]="'Step ' + (i + 1) + ': ' + s.label"
+        >
+          <span class="track__dot">{{ i + 1 }}</span>
+          <span class="track__label">{{ s.label }}</span>
+        </button>
+      </li>
+    }
+  </ol>
+
+  <article class="card" aria-live="polite">
+    <p class="card__top">
+      <span>Step {{ index() + 1 }} / {{ total() }}</span>
+      <span [class]="'kind kind--' + step().kind">{{ kind() }}</span>
+    </p>
+    <h3>{{ step().heading }}</h3>
+    @for (para of step().text; track $index) {
+      <p [innerHTML]="para | rich"></p>
+    }
+    @if (step().key; as key) {
+      <div class="card__key">
+        <app-icon name="zap" [size]="15" />
+        <p><b>Remember</b><span [innerHTML]="key | rich"></span></p>
+      </div>
+    }
+    @if (step().changes; as changes) {
+      <p class="card__label">What changed</p>
+      <ul class="changes">
+        @for (line of changes; track $index) {
+          @let c = change(line);
+          <li>
+            <span class="mark" [attr.data-mark]="c.mark">{{ c.mark }}</span>
+            <span [innerHTML]="c.text | rich"></span>
+          </li>
+        }
+      </ul>
+    }
+  </article>
+
+  <div class="learn">
+    <p class="card__label">You'll pick up</p>
+    <ul>
+      @for (item of walk().learn; track item.text) {
+        <li [class.is-got]="index() >= item.at">
+          <span class="learn__box"><app-icon name="check" [size]="11" /></span>
+          <span [innerHTML]="item.text | rich"></span>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="bar">
+    <button type="button" class="bar__back" (click)="go(index() - 1)" [disabled]="index() === 0">
+      <app-icon name="arrow-left" [size]="15" /> Back
+    </button>
+    @if (upNext(); as n) {
+      <button type="button" class="bar__next" (click)="go(index() + 1)">
+        <span>Next: {{ n.label }}</span> <app-icon name="arrow-right" [size]="15" />
+      </button>
+    } @else {
+      <button type="button" class="bar__next" (click)="go(0)">
+        <span>Start over</span> <app-icon name="repeat" [size]="15" />
+      </button>
+    }
+  </div>
+</section>

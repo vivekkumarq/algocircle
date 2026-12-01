@@ -28,6 +28,7 @@ import { ContentBlocks } from '../../shared/components/content-blocks/content-bl
 import { RailHandle } from '../../shared/components/rail-handle/rail-handle';
 import { RichPipe } from '../../shared/pipes/rich.pipe';
 import { TopicGlance } from './topic-glance';
+import { Walkthrough } from './walkthrough/walkthrough';
 
 /** Sections drawn with the page; the rest follow a couple at a time. */
 const FIRST_SECTIONS = 3;
@@ -36,7 +37,7 @@ const BATCH = 2;
 @Component({
   selector: 'app-chapter-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Icon, ContentBlocks, RailHandle, RichPipe, TopicGlance],
+  imports: [RouterLink, Icon, ContentBlocks, RailHandle, RichPipe, TopicGlance, Walkthrough],
   templateUrl: './chapter-page.html',
   styleUrl: './chapter-page.scss',
 })

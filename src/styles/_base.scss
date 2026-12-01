@@ -93,6 +93,14 @@ ol { margin: 0 0 var(--space-4); padding-left: 1.25rem; }
 
 li { margin-bottom: var(--space-2); color: var(--text-secondary); }
 
+/* Phones: a walkthrough's Back / Next bar sticks to the bottom of the screen,
+   so the back-to-top button floats just above it instead of on top of Next. */
+@media (width < 640px) {
+  body:has(.wk) app-back-to-top {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* No ligatures: a learner copying `<=` by eye must see two characters, not `≤`. */
 code,
 kbd,

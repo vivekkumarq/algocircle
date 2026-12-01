@@ -80,4 +80,93 @@ export interface Chapter {
   keyTakeaways: string[];
   /** Roadmap stage this chapter belongs to. */
   stage: string;
+  /** The illustrated example the page opens with; loaded alongside the lesson. */
+  walk?: Walk;
+}
+
+/* ---------------------------------------------------------------------------
+   Walkthroughs: one small, concrete problem per topic, solved a step at a time
+   over a drawing that changes with each step.
+   --------------------------------------------------------------------------- */
+
+/** How a piece of the drawing reads: being looked at, the answer, ruled out... */
+export type Tone = 'idle' | 'active' | 'found' | 'warn' | 'muted' | 'new';
+
+/** A box (or, with `round`, a circle) centred on x, y. */
+export interface SceneNode {
+  id: string;
+  x: number;
+  y: number;
+  text: string;
+  /** Small second line inside the shape: an index, an address, a count. */
+  sub?: string;
+  round?: boolean;
+  tone?: Tone;
+  /** Box width; 48 by default. */
+  w?: number;
+}
+
+export interface SceneEdge {
+  from: string;
+  to: string;
+  tone?: Tone;
+  text?: string;
+  /** Draw an arrowhead at `to`. */
+  arrow?: boolean;
+  /** A dot travels along the edge, for data on the move. */
+  flow?: boolean;
+  dashed?: boolean;
+}
+
+/** A label pinned above (or below) a node: a pointer name like L, R or mid. */
+export interface SceneTag {
+  id: string;
+  on: string;
+  text: string;
+  below?: boolean;
+  tone?: Tone;
+}
+
+/** A band behind a run of nodes: a window, a search range, a group. */
+export interface SceneSpan {
+  id: string;
+  from: string;
+  to: string;
+  text?: string;
+  tone?: Tone;
+}
+
+export interface Scene {
+  nodes: SceneNode[];
+  edges?: SceneEdge[];
+  tags?: SceneTag[];
+  spans?: SceneSpan[];
+  /** One line under the drawing, like a sum being checked. */
+  note?: string;
+}
+
+export type WalkKind = 'setup' | 'try' | 'problem' | 'idea' | 'step' | 'win' | 'recap';
+
+export interface WalkStep {
+  /** Two or three words for the step track. */
+  label: string;
+  kind: WalkKind;
+  heading: string;
+  text: string[];
+  key?: string;
+  /** Each starts with `+ `, `~ ` or `- `: added, changed, removed. */
+  changes?: string[];
+  /** Values for the walk's `stats`, in the same order. */
+  stats?: (string | number)[];
+  scene: Scene;
+}
+
+export interface Walk {
+  title: string;
+  intro: string;
+  /** Counters shown on the drawing; each step fills in their values. */
+  stats?: string[];
+  /** What the reader picks up, ticked off once step `at` (0-based) is reached. */
+  learn: { text: string; at: number }[];
+  steps: WalkStep[];
 }

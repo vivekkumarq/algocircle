@@ -63,6 +63,19 @@ matrix of every possible pair lose a whole row or column with each move — the 
 is enough — plus read/write deduplication, the Dutch national flag, merging two sorted lists and
 Floyd's fast-and-slow cycle detection.
 
+## Walkthroughs
+
+Every topic opens with a walkthrough: one small, concrete problem solved a step at a time. Examples
+include two prices that use up a gift card, a heap that triages an emergency room, and BFS across a
+metro map. A drawing changes with each step: pointers slide, boxes light up, and data travels along
+the arrows. Under it, a numbered step track and a short card explain what just happened, with a
+"Remember" line and a list of what changed. Back / Next stays pinned to the bottom of the screen
+while the walkthrough is in view, and Play all runs through the steps on its own.
+
+Each walkthrough is plain data in `src/app/data/walkthroughs/<topic>.walk.ts`: nodes, arrows, pointer
+tags and highlighted ranges per step, built with a few helpers in `scene.ts`. A test fails the build
+if any step points at something that is not drawn.
+
 ## Flowcharts
 
 Every topic carries at least one flowchart, of two kinds. A **decision flowchart** you walk with

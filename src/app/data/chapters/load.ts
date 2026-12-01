@@ -1,5 +1,6 @@
 import { Chapter } from '../../core/models/chapter.models';
 import { enrichChapter } from './enrich';
+import { loadWalk } from '../walkthroughs/load';
 
 /**
  * One loader per lesson, so reading a topic downloads that topic only. Each
@@ -34,5 +35,8 @@ export const LOADABLE_SLUGS = Object.keys(LOADERS);
 /** The lesson for a slug, fetched on demand; undefined for an unknown slug. */
 export async function loadChapter(slug: string): Promise<Chapter | undefined> {
   const load = LOADERS[slug];
-  return load ? enrichChapter(await load()) : undefined;
+  if (!load) return undefined;
+  // Fetched side by side, so the walkthrough adds no wait of its own.
+  const [chapter, walk] = await Promise.all([load(), loadWalk(slug)]);
+  return { ...enrichChapter(chapter), walk };
 }

@@ -111,6 +111,10 @@
 
       <div class="body">
         @if (chapter(); as ch) {
+          @if (ch.walk; as walk) {
+            <app-walkthrough [walk]="walk" />
+          }
+
           <section class="definition surface">
             <h2><app-icon name="book" [size]="16" /> {{ ch.definition.heading }}</h2>
             <app-content-blocks [blocks]="definitionBlocks()" />

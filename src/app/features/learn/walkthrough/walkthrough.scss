@@ -1,0 +1,682 @@
+:host {
+  display: block;
+  margin-bottom: var(--space-6);
+  outline: none;
+  --ink: color-mix(in srgb, var(--text-primary) 80%, transparent);
+  --ink-soft: color-mix(in srgb, var(--text-primary) 22%, transparent);
+}
+
+/* Tones, shared by every part of the drawing and the colour key. */
+.t-idle { --face: var(--bg-card); --line: var(--ink); --txt: var(--text-primary); }
+.t-active { --face: var(--accent-soft); --line: var(--accent); --txt: var(--accent-text); }
+.t-found { --face: var(--easy-soft); --line: var(--easy); --txt: var(--easy); }
+.t-warn { --face: var(--hard-soft); --line: var(--hard); --txt: var(--hard); }
+.t-new { --face: var(--medium-soft); --line: var(--medium); --txt: var(--medium); }
+.t-muted { --face: var(--bg-inset); --line: var(--ink-soft); --txt: var(--text-muted); }
+
+.wk {
+  padding: var(--space-5);
+  border: 1.5px solid var(--ink-soft);
+  border-radius: var(--radius-xl);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.wk__eyebrow {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0 0 var(--space-2);
+  padding: 0.2rem 0.6rem;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wk__head h2 {
+  margin: 0 0 var(--space-1);
+  font-size: clamp(1.2rem, 1rem + 1vw, 1.55rem);
+  letter-spacing: -0.01em;
+}
+
+.wk__intro {
+  margin: 0 0 var(--space-4);
+  color: var(--text-secondary);
+}
+
+/* ---- The drawing ---- */
+
+.stage {
+  position: relative;
+  padding: var(--space-3);
+  border: 1.5px solid var(--ink-soft);
+  border-radius: var(--radius-lg);
+  background:
+    repeating-linear-gradient(30deg, var(--grid-line) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(150deg, var(--grid-line) 0 1px, transparent 1px 22px),
+    linear-gradient(160deg, var(--accent-soft), var(--bg-subtle) 70%);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+}
+
+.stat {
+  min-width: 84px;
+  padding: 0.3rem 0.6rem;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+
+.stat--last {
+  border-left: 4px solid var(--accent);
+}
+
+.stat dt {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.stat dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage__art {
+  display: block;
+  width: 100%;
+  max-height: 400px;
+  margin: var(--space-3) auto var(--space-2);
+  overflow: visible;
+  font-family: var(--font-mono);
+}
+
+.stage__note {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto var(--space-2);
+  padding: 0.3rem 0.8rem;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.stage__foot {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.legend li {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.legend i {
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--face);
+}
+
+.stage__play {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.stage__play[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* ---- SVG parts ---- */
+
+.wk-node,
+.wk-tag,
+.wk-span {
+  transition: transform 0.55s cubic-bezier(0.3, 0.8, 0.3, 1);
+  animation: wk-in 0.35s ease-out;
+}
+
+.wk-node__depth {
+  fill: color-mix(in srgb, var(--line) 50%, var(--bg-main));
+  transition: fill 0.3s;
+}
+
+.wk-node__body {
+  transition: transform 0.3s ease-out;
+}
+
+.wk-node.t-active .wk-node__body,
+.wk-node.t-new .wk-node__body {
+  transform: translateY(-3px);
+}
+
+.wk-node__face {
+  fill: var(--face);
+  stroke: var(--line);
+  stroke-width: 2;
+  transition: fill 0.3s, stroke 0.3s;
+}
+
+.wk-node__text {
+  fill: var(--txt);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.wk-node__sub {
+  fill: var(--text-muted);
+  font-size: 9.5px;
+  text-anchor: middle;
+}
+
+.wk-node.t-muted {
+  opacity: 0.55;
+}
+
+/* Answers are filled solid, so they never read as "looking at", even on a
+   topic whose own colour is green. */
+.wk-node.t-found .wk-node__face,
+.legend .t-found {
+  fill: var(--easy);
+  background: var(--easy);
+}
+
+.wk-node.t-found .wk-node__text,
+.wk-node.t-found .wk-node__sub {
+  fill: var(--bg-card);
+}
+
+.wk-edge line {
+  stroke: var(--line);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.wk-edge.is-dashed line {
+  stroke-dasharray: 5 5;
+}
+
+.wk-edge.t-idle line {
+  stroke: var(--ink-soft);
+}
+
+.wk-edge__head {
+  fill: var(--line);
+}
+
+.wk-edge.t-idle .wk-edge__head {
+  fill: color-mix(in srgb, var(--text-primary) 40%, transparent);
+}
+
+.wk-edge__label rect,
+.wk-tag rect {
+  fill: var(--bg-card);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.wk-edge__label text {
+  fill: var(--txt);
+  font-size: 10.5px;
+  text-anchor: middle;
+}
+
+.wk-packet {
+  fill: var(--accent);
+  stroke: var(--bg-card);
+  stroke-width: 1.5;
+}
+
+.wk-tag rect {
+  fill: var(--face);
+}
+
+.wk-tag path {
+  fill: var(--line);
+}
+
+.wk-tag text {
+  fill: var(--txt);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.wk-span rect {
+  fill: color-mix(in srgb, var(--face) 70%, transparent);
+  stroke: var(--line);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+  transition: width 0.55s cubic-bezier(0.3, 0.8, 0.3, 1), height 0.55s;
+}
+
+.wk-span text {
+  fill: var(--txt);
+  font-size: 11px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+@keyframes wk-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- Step track ---- */
+
+.track {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track li {
+  position: relative;
+}
+
+/* The line runs from each dot back to the one before it. */
+.track li + li::before {
+  content: '';
+  position: absolute;
+  top: 13px;
+  right: 50%;
+  left: -50%;
+  height: 2px;
+  background: var(--ink-soft);
+}
+
+.track li.is-done + li::before,
+.track li.is-done + li.is-current::before {
+  background: var(--accent);
+}
+
+.track button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.track__dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--ink-soft);
+  border-radius: 50%;
+  background: var(--bg-card);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: background-color 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.track button:hover .track__dot {
+  border-color: var(--accent);
+}
+
+.is-done .track__dot {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.is-current .track__dot {
+  border-color: var(--ink);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  transform: scale(1.12);
+}
+
+.is-current .track__label {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* ---- The step's card ---- */
+
+.card {
+  margin-top: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 1.5px solid var(--ink-soft);
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+}
+
+.card__top {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.kind {
+  padding: 0.1rem 0.55rem;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.04em;
+}
+
+.kind--setup,
+.kind--recap { color: var(--info); background: var(--info-soft); }
+.kind--try,
+.kind--step { color: var(--accent-text); background: var(--accent-soft); }
+.kind--problem { color: var(--hard); background: var(--hard-soft); }
+.kind--idea { color: var(--medium); background: var(--medium-soft); }
+.kind--win { color: var(--easy); background: var(--easy-soft); }
+
+.card h3 {
+  margin: var(--space-2) 0;
+  font-size: 1.15rem;
+}
+
+.card p {
+  margin: 0 0 var(--space-2);
+}
+
+.card__key {
+  display: flex;
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px solid color-mix(in srgb, var(--info) 45%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--info-soft);
+  color: var(--info);
+}
+
+.card__key p {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.card__key b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--info);
+}
+
+.card__label {
+  margin: var(--space-3) 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.changes,
+.learn ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.changes li,
+.learn li {
+  margin: 0;
+  display: flex;
+  gap: 0.55rem;
+  align-items: baseline;
+}
+
+.mark,
+.learn__box {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  transform: translateY(3px);
+}
+
+.mark[data-mark='+'] { background: var(--easy-soft); color: var(--easy); }
+.mark[data-mark='~'] { background: var(--medium-soft); color: var(--medium); }
+.mark[data-mark='-'] { background: var(--hard-soft); color: var(--hard); }
+
+.learn {
+  margin-top: var(--space-2);
+  padding: 0 var(--space-5);
+}
+
+.learn li {
+  color: var(--text-muted);
+  transition: color 0.25s;
+}
+
+.learn__box {
+  border: 1.5px solid var(--ink-soft);
+  color: transparent;
+}
+
+.learn li.is-got {
+  color: var(--text-primary);
+}
+
+.learn li.is-got .learn__box {
+  border-color: var(--easy);
+  background: var(--easy);
+  color: var(--bg-card);
+}
+
+/* ---- Back / Next, kept in reach while the walkthrough is on screen ---- */
+
+.bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  gap: var(--space-3);
+  margin: var(--space-4) calc(var(--space-5) * -1) calc(var(--space-5) * -1);
+  padding: var(--space-3) var(--space-5) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  border-top: 1.5px solid var(--ink-soft);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  background: var(--glass-strong);
+  backdrop-filter: blur(10px);
+}
+
+.bar button {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: 0 3px 0 var(--ink);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.bar button:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.bar button:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+.bar__next {
+  flex: 1;
+  justify-content: space-between !important;
+  background: var(--accent) !important;
+  color: var(--accent-contrast) !important;
+}
+
+.bar__next span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (width < 640px) {
+  .wk {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .stage {
+    margin-inline: calc(var(--space-2) * -1);
+    padding: var(--space-2) var(--space-1);
+  }
+
+  /* The drawing shrinks to fit a phone; its words shrink less. */
+  .wk-node__text {
+    font-size: 17px;
+  }
+
+  .wk-node__sub {
+    font-size: 10.5px;
+  }
+
+  .wk-tag text {
+    font-size: 13px;
+  }
+
+  .stat {
+    min-width: 0;
+    flex: 1 1 30%;
+  }
+
+  .card {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .learn {
+    padding: 0 var(--space-2);
+  }
+
+  .bar {
+    margin-inline: calc(var(--space-3) * -1);
+    margin-bottom: calc(var(--space-4) * -1);
+    padding-inline: var(--space-3);
+  }
+
+  /* Only the current step keeps its name; the rest are numbered dots. */
+  .track__label {
+    display: none;
+  }
+
+  .is-current .track__label {
+    display: block;
+    position: absolute;
+    top: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .track {
+    padding-bottom: var(--space-5);
+  }
+
+  .track li:first-child .track__label {
+    left: 0;
+    transform: none;
+  }
+
+  .track li:last-child .track__label {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+
+  .track__dot {
+    width: 24px;
+    height: 24px;
+  }
+
+  .track li + li::before {
+    top: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-node,
+  .wk-tag,
+  .wk-span,
+  .wk-node__body,
+  .wk-span rect {
+    transition: none;
+    animation: none;
+  }
+}
