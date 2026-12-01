@@ -36,7 +36,7 @@ export function enrichChapter(chapter: Chapter): Chapter {
           { kind: 'para', text: industry.scale },
           {
             kind: 'table',
-            caption: 'Named companies and products — the same concept, under a latency and scale budget.',
+            caption: 'Named companies and products using the same idea, with real limits on speed and scale.',
             headers: ['Company', 'Where it shows up', 'What the concept is doing'],
             rows: industry.bigTech,
           },
@@ -55,7 +55,7 @@ export function enrichChapter(chapter: Chapter): Chapter {
           { kind: 'para', text: guide.intro },
           {
             kind: 'table',
-            caption: 'Popular systems, not toy examples — the same idea as this topic, in production.',
+            caption: 'Popular systems, not toy examples. They use the same idea as this topic in real products.',
             headers: ['Product / system', 'How this topic shows up'],
             rows: guide.uses,
           },

@@ -84,7 +84,7 @@ function useRich(): (text: string | undefined) => SafeHtml {
         @if (done()) {
           That is the path for your problem. Start over to try another.
         } @else {
-          Answer each question for the problem in front of you — the first “yes” is your approach.
+          Answer each question for the problem in front of you. The first “yes” is your approach.
         }
       </figcaption>
     </figure>
