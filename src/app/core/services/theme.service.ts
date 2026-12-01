@@ -14,7 +14,7 @@ export type ThemeMode =
   | 'ember'
   | 'contrast';
 export type ResolvedTheme = Exclude<ThemeMode, 'system'>;
-export type FontChoice = 'sans' | 'serif' | 'rounded' | 'script' | 'marker' | 'mono';
+export type FontChoice = 'sans' | 'modern' | 'serif' | 'rounded' | 'script' | 'marker' | 'mono';
 export type SizeChoice = 'small' | 'normal' | 'large';
 
 export interface ThemeOption {
@@ -42,6 +42,7 @@ export const THEME_OPTIONS: ThemeOption[] = [
 
 export const FONT_OPTIONS: { id: FontChoice; label: string; sample: string }[] = [
   { id: 'sans', label: 'Sans', sample: 'Aa' },
+  { id: 'modern', label: 'Modern', sample: 'Aa' },
   { id: 'serif', label: 'Serif', sample: 'Aa' },
   { id: 'rounded', label: 'Rounded', sample: 'Aa' },
   { id: 'script', label: 'Script', sample: 'Aa' },

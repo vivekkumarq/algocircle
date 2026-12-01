@@ -215,7 +215,7 @@ export class SearchOverlay {
   async show(): Promise<void> {
     this.open.set(true);
     this.active.set(0);
-    if (typeof document !== 'undefined') document.body.style.overflow = 'hidden';
+    if (typeof document !== 'undefined') document.documentElement.style.overflow = 'hidden';
 
     if (!this.search.ready()) {
       this.indexing.set(true);
@@ -233,7 +233,7 @@ export class SearchOverlay {
   protected close(): void {
     this.open.set(false);
     this.query.set('');
-    if (typeof document !== 'undefined') document.body.style.overflow = '';
+    if (typeof document !== 'undefined') document.documentElement.style.overflow = '';
   }
 
   protected onInput(event: Event): void {

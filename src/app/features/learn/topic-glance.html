@@ -1,0 +1,31 @@
+<section class="glance" aria-labelledby="glance-title">
+  <h2 id="glance-title" class="glance__title">
+    <app-icon name="eye" [size]="16" /> {{ label() }} at a glance
+  </h2>
+  <div class="glance__grid">
+    <div class="glance__tile glance__tile--picture">
+      <h3><app-icon name="bulb" [size]="15" /> Picture it</h3>
+      <p [innerHTML]="glance().analogy | rich"></p>
+    </div>
+    <div class="glance__tile glance__tile--idea">
+      <h3><app-icon name="zap" [size]="15" /> The one idea to keep</h3>
+      <p [innerHTML]="glance().insight | rich"></p>
+    </div>
+    <div class="glance__tile glance__tile--use">
+      <h3><app-icon name="check" [size]="15" /> Reach for it when</h3>
+      <ul>
+        @for (item of glance().useWhen; track item) {
+          <li [innerHTML]="item | rich"></li>
+        }
+      </ul>
+    </div>
+    <div class="glance__tile glance__tile--avoid">
+      <h3><app-icon name="close" [size]="15" /> Think twice when</h3>
+      <ul>
+        @for (item of glance().avoidWhen; track item) {
+          <li [innerHTML]="item | rich"></li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

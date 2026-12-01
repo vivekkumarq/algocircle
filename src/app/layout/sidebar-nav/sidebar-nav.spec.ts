@@ -69,4 +69,26 @@ describe('sidebar navigation', () => {
       trees.sections.map((section) => `/learn/trees#${section.id}`),
     );
   });
+
+  it('filters to matching topics, and opens only the matching sections of the others', () => {
+    const fixture = TestBed.createComponent(SidebarNav);
+    fixture.detectChanges();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('.filter input');
+
+    input.value = 'topological';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    const labels = [...fixture.nativeElement.querySelectorAll('.topic .label')].map((el: Element) =>
+      el.textContent?.trim(),
+    );
+    expect(labels).toEqual(['Graphs']);
+    const sections = [...fixture.nativeElement.querySelectorAll('.outline a')];
+    expect(sections.length).toBeGreaterThan(0);
+    for (const a of sections) expect(a.textContent.toLowerCase()).toContain('topological');
+
+    input.value = 'zzzz';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.empty')).not.toBeNull();
+  });
 });

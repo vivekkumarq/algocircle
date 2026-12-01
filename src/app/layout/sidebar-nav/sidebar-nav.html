@@ -1,4 +1,35 @@
+<div class="progress">
+  <p class="progress__head">
+    <span>Your progress</span>
+    <strong>{{ doneCount() }}<small> / {{ total }}</small></strong>
+  </p>
+  <span class="progress__meter" aria-hidden="true">
+    <span [style.width.%]="percent()"></span>
+  </span>
+  <p class="progress__hint">
+    @if (doneCount() === total) {
+      Every topic done. Revise with the problems.
+    } @else if (nextUp(); as next) {
+      Next up:
+      <a [routerLink]="['/learn', next.slug]" (click)="onNavigate()">{{ next.label }}</a>
+    }
+  </p>
+</div>
+
+<label class="filter">
+  <app-icon name="search" [size]="14" />
+  <input
+    type="search"
+    placeholder="Filter topics…"
+    aria-label="Filter topics and sections"
+    [value]="query()"
+    (input)="query.set($any($event.target).value)"
+    (keydown.escape)="query.set('')"
+  />
+</label>
+
 <div class="shortcuts">
+  <p class="shortcuts__label">Explore</p>
   <a routerLink="/zero-to-hero" routerLinkActive="is-active" (click)="onNavigate()">
     Zero to Hero: logic to code
   </a>
@@ -30,12 +61,12 @@
 
 <p class="title">DSA Topics</p>
 
-@for (group of groups; track group.level) {
+@for (group of visibleGroups(); track group.level) {
   <section class="group">
     <h2 class="group__label">{{ group.level }}</h2>
     <ul>
       @for (topic of group.topics; track topic.slug) {
-        <li class="topic" [class.is-open]="isOpen(topic.slug)" [class.is-done]="done().has(topic.slug)">
+        <li class="topic" [class.is-open]="isOpen(topic.slug) || !!topic.hits" [class.is-done]="done().has(topic.slug)">
           <div class="topic__row">
             <a
               [routerLink]="['/learn', topic.slug]"
@@ -48,6 +79,9 @@
                 <span class="num">{{ pad(topic.order) }}</span>
               }
               <span class="label">{{ topic.label }}</span>
+              <span class="count" [attr.aria-label]="topic.sections.length + ' sections'">{{
+                topic.sections.length
+              }}</span>
             </a>
             <button
               type="button"
@@ -63,9 +97,9 @@
             </button>
           </div>
 
-          @if (isOpen(topic.slug)) {
+          @if (isOpen(topic.slug) || topic.hits) {
             <ul class="outline" [id]="'outline-' + topic.slug">
-              @for (section of topic.sections; track section.id) {
+              @for (section of topic.hits ?? topic.sections; track section.id) {
                 <li>
                   <a
                     [routerLink]="['/learn', topic.slug]"
@@ -82,4 +116,8 @@
       }
     </ul>
   </section>
+}
+
+@if (!visibleGroups().length) {
+  <p class="empty">No topic or section matches “{{ query() }}”.</p>
 }

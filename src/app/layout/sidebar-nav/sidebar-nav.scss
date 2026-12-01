@@ -1,6 +1,144 @@
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
   padding: var(--space-5) var(--space-3) var(--space-6);
+}
+
+/* ---------- Progress: how far through the curriculum, and what is next ---------- */
+
+.progress {
+  margin: 0 var(--space-3) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  background-image: var(--sheen);
+}
+
+.progress__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 var(--space-2);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.progress__head strong {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  color: var(--accent-text);
+}
+
+.progress__head small {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.progress__meter {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--bg-inset);
+}
+
+.progress__meter span {
+  display: block;
+  height: 100%;
+  min-width: 6px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--easy));
+  transition: width var(--dur-slow, 400ms) var(--ease);
+}
+
+.progress__hint {
+  margin: var(--space-2) 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.progress__hint a {
+  color: var(--accent-text);
+  font-weight: 560;
+}
+
+/* ---------- Filter ---------- */
+
+.filter {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0 var(--space-3) var(--space-5);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-inset);
+  color: var(--text-muted);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.filter:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.filter input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.84rem;
+}
+
+.empty {
+  margin: var(--space-2) var(--space-3);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* The section count, a quiet pill at the end of the row. */
+.count {
+  flex: none;
+  margin-left: auto;
+  padding: 0 0.45em;
+  border-radius: var(--radius-pill);
+  background: var(--bg-inset);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.is-active .count {
+  background: var(--bg-card);
+  color: var(--accent-text);
+}
+
+/* On a wide screen the header already carries these links, so they move
+   below the curriculum; in the phone drawer they stay on top as the site map. */
+@media (min-width: 1024px) {
+  .shortcuts {
+    order: 1;
+    margin-top: var(--space-6);
+  }
+}
+
+.shortcuts__label {
+  margin: var(--space-1) var(--space-3) var(--space-1);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .shortcuts {

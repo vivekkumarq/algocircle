@@ -73,6 +73,9 @@ export class LayoutService {
 
   private lockScroll(locked: boolean): void {
     if (typeof document === 'undefined') return;
-    document.body.style.overflow = locked ? 'hidden' : '';
+    // On <html>, not <body>: the root has `overflow-x: clip`, so a body lock
+    // never reaches the viewport. It turns <body> into its own scroll box,
+    // the sticky header scrolls away with it, and the page still scrolls.
+    document.documentElement.style.overflow = locked ? 'hidden' : '';
   }
 }

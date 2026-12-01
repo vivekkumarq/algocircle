@@ -68,6 +68,10 @@
           >
             <app-icon name="check" [size]="12" /> {{ done() ? 'Completed' : 'Mark complete' }}
           </button>
+          <button type="button" class="tag tag--toggle" (click)="share()">
+            <app-icon [name]="copied() ? 'check' : 'link'" [size]="12" />
+            <span aria-live="polite">{{ copied() ? 'Link copied' : 'Share' }}</span>
+          </button>
           @if (prerequisites().length) {
             <span class="tag">
               After:
@@ -111,6 +115,10 @@
             <h2><app-icon name="book" [size]="16" /> {{ ch.definition.heading }}</h2>
             <app-content-blocks [blocks]="definitionBlocks()" />
           </section>
+
+          @if (glance(); as g) {
+            <app-topic-glance [glance]="g" [label]="m.label" />
+          }
 
           <section class="objectives surface">
             <h2><app-icon name="target" [size]="16" /> By the end of this topic you can</h2>

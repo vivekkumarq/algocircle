@@ -1,0 +1,124 @@
+:host {
+  display: block;
+}
+
+/* ---------- At a glance: the topic on one screen ----------
+   Four tiles, each with its own tone, so the eye finds "when to use it" and
+   "when not to" without reading the rest. */
+.glance {
+  margin-bottom: var(--space-4);
+}
+
+.glance__title {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0 0 var(--space-3);
+  font-size: 0.95rem;
+}
+
+.glance__title app-icon {
+  color: var(--accent);
+}
+
+.glance__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-3);
+}
+
+.glance__tile {
+  --tone: var(--accent);
+  --tone-soft: var(--accent-soft);
+  position: relative;
+  padding: var(--space-4) var(--space-5);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--tone) 26%, var(--border));
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--tone-soft), transparent 70%), var(--bg-card);
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.glance__tile:hover {
+  border-color: color-mix(in srgb, var(--tone) 55%, var(--border));
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.glance__tile--idea {
+  --tone: var(--medium);
+  --tone-soft: var(--medium-soft);
+}
+
+.glance__tile--use {
+  --tone: var(--easy);
+  --tone-soft: var(--easy-soft);
+}
+
+.glance__tile--avoid {
+  --tone: var(--hard);
+  --tone-soft: var(--hard-soft);
+}
+
+.glance__tile h3 {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0 0 var(--space-2);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tone);
+}
+
+.glance__tile h3 app-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+}
+
+.glance__tile p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.glance__tile ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.glance__tile li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.glance__tile li::before {
+  content: '';
+  position: absolute;
+  top: 0.6em;
+  left: 0.15rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glance__tile,
+  .glance__tile:hover {
+    transform: none;
+  }
+}

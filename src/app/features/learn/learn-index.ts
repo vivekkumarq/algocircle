@@ -6,6 +6,7 @@ import {
   ElementRef,
   afterNextRender,
   inject,
+  signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TOPIC_GROUPS } from '../../data/navigation.data';
@@ -20,6 +21,33 @@ import { Icon } from '../../shared/components/icon/icon';
 import { TopicGraph } from '../../shared/components/topic-graph/topic-graph';
 import { RichPipe } from '../../shared/pipes/rich.pipe';
 import { ProgressService } from '../../core/services/progress.service';
+import { Level } from '../../core/models';
+
+type LevelChoice = 'All' | Level;
+
+const PLANS = [
+  {
+    name: 'Interview sprint',
+    hue: 25,
+    days: '2 weeks',
+    text: 'Already know the basics? Revise the patterns interviews lean on most.',
+    slugs: ['arrays', 'hashing', 'two-pointers', 'sliding-window', 'binary-search', 'stacks-queues', 'trees', 'graphs', 'dynamic-programming'],
+  },
+  {
+    name: 'Solid foundations',
+    hue: 155,
+    days: '30 days',
+    text: 'New to DSA or rusty? The foundations and every core structure, about two days each.',
+    slugs: TOPICS.filter((t) => t.level === 'Foundations' || t.level === 'Core').map((t) => t.slug),
+  },
+  {
+    name: 'The whole path',
+    hue: 265,
+    days: '60 days',
+    text: 'Every topic in order, through graphs, DP and segment trees. Built for product-company rounds.',
+    slugs: TOPICS.map((t) => t.slug),
+  },
+];
 
 /** Sections every topic ends with; the preview shows what is specific to it. */
 const SHARED_SECTIONS = new Set(['at-big-tech', 'in-the-wild']);
@@ -53,6 +81,37 @@ export class LearnIndex {
   protected readonly done = inject(ProgressService).doneTopics;
   protected readonly doneCount = computed(
     () => TOPICS.filter((topic) => this.done().has(topic.slug)).length,
+  );
+
+  /** The four habits each lesson is built to support. */
+  protected readonly method = [
+    { icon: 'eye', title: 'Read the glance', text: 'The picture, when to use it and when not to, before any detail.' },
+    { icon: 'repeat', title: 'Watch it run', text: 'Play the step-by-step diagrams. Scrub back to any step that surprised you.' },
+    { icon: 'network', title: 'Walk the flowchart', text: 'Answer the yes/no chart to practise choosing the technique.' },
+    { icon: 'code', title: 'Solve, then check', text: 'Try the worked problems with graded hints before opening a solution.' },
+  ];
+
+  protected readonly levels: LevelChoice[] = ['All', ...TOPIC_GROUPS.map((group) => group.level)];
+  protected readonly level = signal<LevelChoice>('All');
+
+  protected countFor(choice: LevelChoice): number {
+    return choice === 'All' ? TOPICS.length : TOPICS.filter((t) => t.level === choice).length;
+  }
+
+  protected readonly shownGroups = computed(() =>
+    this.level() === 'All' ? this.groups : this.groups.filter((g) => g.level === this.level()),
+  );
+
+  protected readonly plans = computed(() =>
+    PLANS.map((plan) => {
+      const topics = plan.slugs.map((slug) => TOPICS.find((t) => t.slug === slug)!);
+      return {
+        ...plan,
+        topics,
+        done: topics.filter((t) => this.done().has(t.slug)).length,
+        next: topics.find((t) => !this.done().has(t.slug)),
+      };
+    }),
   );
 
   protected readonly groups = TOPIC_GROUPS.map((group) => ({

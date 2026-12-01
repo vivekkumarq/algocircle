@@ -20,6 +20,20 @@
   </dl>
 </header>
 
+<section class="method" aria-labelledby="method-title">
+  <h2 id="method-title" class="method__title">How to study a topic</h2>
+  <ol class="method__steps">
+    @for (step of method; track step.title; let i = $index) {
+      <li class="method__step">
+        <span class="method__num">{{ i + 1 }}</span>
+        <span class="method__icon"><app-icon [name]="step.icon" [size]="18" /></span>
+        <strong>{{ step.title }}</strong>
+        <span>{{ step.text }}</span>
+      </li>
+    }
+  </ol>
+</section>
+
 <details class="map-toggle">
   <summary>
     <app-icon name="network" [size]="15" />
@@ -28,7 +42,22 @@
   <app-topic-graph />
 </details>
 
-@for (group of groups; track group.level) {
+<div class="chips" role="group" aria-label="Show topics by level">
+  @for (choice of levels; track choice) {
+    <button
+      type="button"
+      class="chip"
+      [class.is-active]="level() === choice"
+      [attr.aria-pressed]="level() === choice"
+      (click)="level.set(choice)"
+    >
+      {{ choice }}
+      <span class="chip__count">{{ countFor(choice) }}</span>
+    </button>
+  }
+</div>
+
+@for (group of shownGroups(); track group.level) {
   <section class="level">
     <header class="level__head">
       <h2 class="level__title">{{ group.level }}</h2>
@@ -82,3 +111,42 @@
     </ul>
   </section>
 }
+
+<section class="plans" aria-labelledby="plans-title">
+  <header class="plans__head">
+    <h2 id="plans-title">Pick a pace</h2>
+    <p>Three ways through the same topics. Each plan tracks the topics you have ticked off.</p>
+  </header>
+  <ul class="plans__grid">
+    @for (plan of plans(); track plan.name) {
+      <li class="plan topic-tint" [style.--hue]="plan.hue">
+        <span class="plan__days">{{ plan.days }}</span>
+        <h3>{{ plan.name }}</h3>
+        <p>{{ plan.text }}</p>
+        <span class="plan__topics">
+          @for (topic of plan.topics; track topic.slug) {
+            <a
+              class="plan__topic"
+              [class.is-done]="done().has(topic.slug)"
+              [routerLink]="['/learn', topic.slug]"
+              >{{ topic.label }}</a
+            >
+          }
+        </span>
+        <span class="plan__meter" aria-hidden="true"
+          ><span [style.width.%]="(plan.done / plan.topics.length) * 100"></span
+        ></span>
+        <span class="plan__foot">
+          <span>{{ plan.done }} / {{ plan.topics.length }} done</span>
+          @if (plan.next; as next) {
+            <a class="btn btn--primary" [routerLink]="['/learn', next.slug]">
+              {{ plan.done ? 'Continue' : 'Start' }}: {{ next.label }}
+            </a>
+          } @else {
+            <span class="plan__complete"><app-icon name="check" [size]="14" /> Complete</span>
+          }
+        </span>
+      </li>
+    }
+  </ul>
+</section>

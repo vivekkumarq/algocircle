@@ -350,3 +350,244 @@
 .card.is-done .card__num {
   color: var(--text-muted);
 }
+
+/* ---- How to study: four numbered habits joined by a rail ---- */
+
+.method {
+  margin-bottom: var(--space-6);
+}
+
+.method__title,
+.plans__head h2 {
+  margin: 0 0 var(--space-4);
+  font-size: 1.15rem;
+}
+
+.method__steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.method__step {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  background-image: var(--sheen);
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.method__step:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  transform: translateY(-2px);
+}
+
+.method__step strong {
+  margin-top: var(--space-2);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.method__num {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.method__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+/* ---- Level filter ---- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.chip {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: 36px;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease);
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.chip__count {
+  padding: 0 0.45em;
+  border-radius: var(--radius-pill);
+  background: var(--bg-inset);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+/* ---- Pace plans ---- */
+
+.plans {
+  margin-top: var(--space-8);
+}
+
+.plans__head p {
+  margin: calc(-1 * var(--space-2)) 0 var(--space-5);
+  color: var(--text-secondary);
+}
+
+.plans__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  border-radius: var(--radius-xl, 18px);
+  background: linear-gradient(165deg, var(--accent-soft), transparent 55%), var(--bg-card);
+}
+
+.plan__days {
+  align-self: flex-start;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.plan h3 {
+  margin: var(--space-1) 0 0;
+  font-size: 1.1rem;
+}
+
+.plan p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.plan__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: var(--space-2) 0;
+}
+
+.plan__topic {
+  padding: 0.12rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.plan__topic:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.plan__topic.is-done {
+  border-color: color-mix(in srgb, var(--easy) 45%, var(--border));
+  background: var(--easy-soft);
+  color: var(--easy);
+}
+
+.plan__meter {
+  display: block;
+  height: 5px;
+  margin-top: auto;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--bg-inset);
+}
+
+.plan__meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width var(--dur-slow) var(--ease);
+}
+
+.plan__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.plan__foot .btn {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+}
+
+.plan__complete {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  font-weight: 600;
+  color: var(--easy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .method__step,
+  .method__step:hover {
+    transform: none;
+  }
+}

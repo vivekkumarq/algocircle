@@ -18,6 +18,7 @@ import { Router, RouterLink, Scroll } from '@angular/router';
 import { isPlainKey } from '../../layout/shortcuts/shortcuts';
 import { loadChapter } from '../../data/chapters/load';
 import { TOPICS, topicHue } from '../../data/topics.data';
+import { GLANCE } from '../../data/glance.data';
 import { Block, Chapter } from '../../core/models/chapter.models';
 import { SeoService } from '../../core/services/seo.service';
 import { LayoutService } from '../../core/services/layout.service';
@@ -26,6 +27,7 @@ import { Icon } from '../../shared/components/icon/icon';
 import { ContentBlocks } from '../../shared/components/content-blocks/content-blocks';
 import { RailHandle } from '../../shared/components/rail-handle/rail-handle';
 import { RichPipe } from '../../shared/pipes/rich.pipe';
+import { TopicGlance } from './topic-glance';
 
 /** Sections drawn with the page; the rest follow a couple at a time. */
 const FIRST_SECTIONS = 3;
@@ -34,7 +36,7 @@ const BATCH = 2;
 @Component({
   selector: 'app-chapter-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Icon, ContentBlocks, RailHandle, RichPipe],
+  imports: [RouterLink, Icon, ContentBlocks, RailHandle, RichPipe, TopicGlance],
   templateUrl: './chapter-page.html',
   styleUrl: './chapter-page.scss',
 })
@@ -112,6 +114,32 @@ export class ChapterPage {
     const text = this.chapter()?.definition.text;
     return text ? [{ kind: 'para', text }] : [];
   });
+
+  /** The one-screen summary: analogy, when to use it, when not to, the key idea. */
+  protected readonly glance = computed(() => GLANCE[this.slug()]);
+
+  /** "Link copied" shows for a moment after the share button is used. */
+  protected readonly copied = signal(false);
+  private copiedTimer = 0;
+
+  /** The phone share sheet where there is one; otherwise the link goes to the clipboard. */
+  protected async share(): Promise<void> {
+    const meta = this.meta();
+    if (!meta) return;
+    const url = `${location.origin}/learn/${meta.slug}`;
+    try {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        await navigator.share({ title: `${meta.title} · AlgoCircle`, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      this.copied.set(true);
+      clearTimeout(this.copiedTimer);
+      this.copiedTimer = window.setTimeout(() => this.copied.set(false), 2000);
+    } catch {
+      // Dismissing the share sheet rejects; nothing to report.
+    }
+  }
 
   /** Ticked off by the reader, in the topic list, the sidebar and here. */
   protected readonly done = computed(() => this.progress.doneTopics().has(this.slug()));
