@@ -16,7 +16,7 @@ export interface RealWorldGuide {
 export const REAL_WORLD: Record<string, RealWorldGuide> = {
   'why-dsa': {
     projectHook:
-      'Google Search, WhatsApp delivery, and Uber matching are not magic — they are data laid out well, plus a procedure that stays cheap as the data grows. That is this whole course, in production.',
+      'Google Search, WhatsApp delivery, and Uber matching are not magic. They are data laid out well, plus a procedure that stays cheap as the data grows. That is this whole course, running in real products.',
     intro:
       'You already live inside DSA. The rest of the curriculum names the pieces. Here is where the *idea* of cost and structure shows up before you write a line of interview code.',
     uses: [
@@ -28,7 +28,7 @@ export const REAL_WORLD: Record<string, RealWorldGuide> = {
   },
   foundations: {
     projectHook:
-      'When Chrome feels fast and a badly written script freezes, the difference is often how values sit in memory — arrays packed together versus chasing pointers across the heap.',
+      'When Chrome feels fast and a badly written script freezes, the difference is often how values sit in memory: arrays packed together versus chasing pointers across the heap.',
     intro:
       'Memory layout is not academic. Game engines, databases and browsers spend years on it because cache misses and extra copies show up as dropped frames and slow queries.',
     uses: [
@@ -40,11 +40,11 @@ export const REAL_WORLD: Record<string, RealWorldGuide> = {
   },
   complexity: {
     projectHook:
-      'Instagram cannot open your feed by comparing you to every user on Earth. Constraints (`n` likes, `n` posts) decide which code is allowed — the same skill as reading `n ≤ 10^5` on a problem.',
+      'Instagram cannot open your feed by comparing you to every user on Earth. Constraints (`n` likes, `n` posts) decide which code is allowed. It is the same skill as reading `n ≤ 10^5` on a problem.',
     extra: [
       {
         kind: 'para',
-        text: 'A useful picture: a restaurant with one cook. **O(n)** is plating each dish once. **O(n²)** is re-checking every earlier order for every new ticket — fine for ten tables, catastrophic for a stadium. **O(log n)** is opening the reservation book in the middle and throwing away half the pages each time. You are not timing the cook with a stopwatch; you are asking how the work *grows* when the dining room grows.',
+        text: 'A useful picture: a restaurant with one cook. **O(n)** is plating each dish once. **O(n²)** is re-checking every earlier order for every new ticket. Fine for ten tables, hopeless for a stadium. **O(log n)** is opening the reservation book in the middle and throwing away half the pages each time. You are not timing the cook with a stopwatch; you are asking how the work *grows* when the dining room grows.',
       },
       {
         kind: 'callout',
@@ -54,7 +54,7 @@ export const REAL_WORLD: Record<string, RealWorldGuide> = {
       },
     ],
     intro:
-      'Product teams use complexity the way you will in interviews: to reject an idea before writing it. These are systems that would simply not ship if someone had picked the slower algorithm.',
+      'Product teams use complexity the way you will in interviews: to reject an idea before writing it. These systems would not work if someone had picked the slower algorithm.',
     uses: [
       ['YouTube recommendations', 'Candidate generation must be sub-linear in the catalogue. A nested loop over all videos is not a product.'],
       ['Git', '`git log` and `git merge` stay usable on Linux-sized histories because they do not rescan every commit naively for every command.'],
@@ -64,7 +64,7 @@ export const REAL_WORLD: Record<string, RealWorldGuide> = {
   },
   mathematics: {
     projectHook:
-      'TLS certificates, UPI payments and Git commit hashes all rest on modular arithmetic and primes — the same GCD and remainder ideas in this topic, just with bigger numbers.',
+      'TLS certificates, UPI payments and Git commit hashes all rest on modular arithmetic and primes. They use the same GCD and remainder ideas as this topic, just with bigger numbers.',
     intro:
       'Number theory in this course is the same toolkit used to keep money, identities and file integrity honest.',
     uses: [
@@ -78,7 +78,7 @@ export const REAL_WORLD: Record<string, RealWorldGuide> = {
     projectHook:
       'A news feed, a stock candlestick chart, and a video buffer are arrays: a contiguous list you index in constant time. Prefix sums power “likes in the last 24 hours” without rescanning the day.',
     intro:
-      'Almost every product that shows a list, a timeline or a buffer of samples is an array — plus the prefix and sliding tricks from later topics.',
+      'Almost every product that shows a list, a timeline or a buffer of samples is an array, often with the prefix and sliding tricks from later topics.',
     uses: [
       ['Spotify / Apple Music', 'A playlist is an array of track ids. Reordering, shuffle and “play from here” are index arithmetic.'],
       ['Bloomberg / trading UIs', 'Price series are arrays; moving averages and range totals are prefix-sum cousins.'],
@@ -90,7 +90,7 @@ export const REAL_WORLD: Record<string, RealWorldGuide> = {
     projectHook:
       'Gmail search, VS Code find-in-file, and WhatsApp message search are string algorithms. Naive `indexOf` in a loop is why a laptop fans when a bad script scans a huge log.',
     intro:
-      'Any product that searches, autocompletes or validates text is running the ideas in this topic — often KMP, tries (later) or a rolling hash under the hood.',
+      'Any product that searches, autocompletes or validates text is running the ideas in this topic, often KMP, tries (later) or a rolling hash.',
     uses: [
       ['VS Code / IntelliJ', 'Find, replace and syntax highlighting walk strings; large files need linear or better matching.'],
       ['Gmail', 'Search and spam rules scan subject and body without a full quadratic compare against every template.'],
@@ -104,13 +104,13 @@ export const REAL_WORLD: Record<string, RealWorldGuide> = {
     extra: [
       {
         kind: 'para',
-        text: 'Think of a cloakroom: you do not search every hook for your ticket. You hash the ticket number to a hook index. Two tickets landing on one hook is a **collision** — you hang a second coat on the same hook and check the labels. A good hash spreads coats evenly so hooks stay short. That picture is Redis, a language `Map`, and session storage.',
+        text: 'Think of a cloakroom: you do not search every hook for your ticket. You hash the ticket number to a hook index. Two tickets landing on one hook is a **collision**: you hang a second coat on the same hook and check the labels. A good hash spreads coats evenly so hooks stay short. That picture is Redis, a language `Map`, and session storage.',
       },
     ],
     intro:
       'If a product answers “have I seen this key?” millions of times a second, it is almost certainly a hash table (or a close cousin).',
     uses: [
-      ['Redis / Memcached', 'The default mental model of a cache is a giant hash map from key to value.'],
+      ['Redis / Memcached', 'A cache is basically a giant hash map from key to value.'],
       ['Python / Java / JS objects', '`dict`, `HashMap` and `{}` are this topic. Your application code already depends on it.'],
       ['CDN cache keys (Cloudflare)', 'URL plus headers hashed to a cache slot so the same page is not fetched twice.'],
       ['Password dumps / Have I Been Pwned', 'Lookups by hash, not by scanning every leaked password as plain text.'],
@@ -130,7 +130,7 @@ export const REAL_WORLD: Record<string, RealWorldGuide> = {
   },
   'sliding-window': {
     projectHook:
-      '“Active users in the last 5 minutes”, a chat that keeps the last 50 messages on screen, and rate limiting (max 100 requests per minute) are a window that slides. You add the new event and drop the one that aged out — you do not recount from scratch.',
+      '“Active users in the last 5 minutes”, a chat that keeps the last 50 messages on screen, and rate limiting (max 100 requests per minute) are a window that slides. You add the new event and drop the one that is too old. You do not recount from scratch.',
     intro:
       'Any metric over a recent interval is a sliding window if it must stay fast as the stream never ends.',
     uses: [
@@ -155,7 +155,7 @@ export const REAL_WORLD: Record<string, RealWorldGuide> = {
       ['git bisect', 'Halves the commit range until the first bad commit remains.'],
       ['Play Store / App Store updates', 'Finding a compatible binary in a sorted list of versions.'],
       ['Game matchmaking (Valorant, ranked queues)', 'Search a rating range for an opponent; the range is ordered.'],
-      ['CDN / video bitrate ladders', 'Pick the highest quality that still fits the bandwidth budget — search on bitrate.'],
+      ['CDN / video bitrate ladders', 'Pick the highest quality that still fits the bandwidth budget: a search on bitrate.'],
     ],
   },
   sorting: {
@@ -166,17 +166,17 @@ export const REAL_WORLD: Record<string, RealWorldGuide> = {
     uses: [
       ['Gmail / Outlook', 'Messages ordered by time or sender; the list is an array plus a sort (or an index already ordered).'],
       ['Amazon / Flipkart listings', 'Rank and filter are sorts and partial sorts (top-K) over huge catalogues.'],
-      ['PostgreSQL `ORDER BY`', 'May sort in memory or use an index that is already sorted — same algorithms, different layer.'],
+      ['PostgreSQL `ORDER BY`', 'May sort in memory or use an index that is already sorted. Same algorithms, different layer.'],
       ['Linux `sort` / log analysis', 'Huge text files sorted so you can uniq, merge and binary-search later.'],
     ],
   },
   recursion: {
     projectHook:
-      'The file picker that expands folders, React’s component tree, and a chess engine looking a few moves ahead are recursion: the same function on a smaller tree. Backtracking is “try, undo, try the next door” — Sudoku, package dependency solvers, and map colouring.',
+      'The file picker that expands folders, React’s component tree, and a chess engine looking a few moves ahead are recursion: the same function on a smaller tree. Backtracking is “try, undo, try the next door”, as in Sudoku, package dependency solvers and map colouring.',
     extra: [
       {
         kind: 'para',
-        text: 'Do not simulate the whole call stack. Write the **contract**: “`size(folder)` is 1 plus the sum of `size` on each child.” The empty folder is the base case. Nested folders in Finder, nested comments on Reddit, and HTML’s DOM are that contract. Backtracking adds **undo**: place a queen, recurse, take the queen back — the same skeleton as generating outfits or resolving npm versions.',
+        text: 'Do not simulate the whole call stack. Write the **contract**: “`size(folder)` is 1 plus the sum of `size` on each child.” The empty folder is the base case. Nested folders in Finder, nested comments on Reddit, and HTML’s DOM are that contract. Backtracking adds **undo**: place a queen, recurse, take the queen back. It is the same skeleton as generating outfits or resolving npm versions.',
       },
     ],
     intro:
@@ -202,7 +202,7 @@ export const REAL_WORLD: Record<string, RealWorldGuide> = {
   },
   'stacks-queues': {
     projectHook:
-      'Undo is a stack. A printer queue, Kafka, and Celery workers are queues: first in, first out. The call stack in every language is literally a stack. Browser history Back is a stack; a chat server’s inbound messages are a queue.',
+      'Undo is a stack. A printer queue, Kafka, and Celery workers are queues: first in, first out. The call stack in every language is a real stack. Browser history Back is a stack; a chat server’s inbound messages are a queue.',
     intro:
       'If the rule is “last thing I did” it is a stack. If the rule is “fair order of arrival” it is a queue. Most backends are queues with extra names.',
     uses: [
@@ -233,7 +233,7 @@ export const REAL_WORLD: Record<string, RealWorldGuide> = {
       ['Google Maps / Apple Maps routing', 'Dijkstra with a heap: always expand the currently cheapest path.'],
       ['Linux Completely Fair Scheduler (ideas)', 'Picking the next task by vruntime is a priority problem.'],
       ['Kubernetes / job schedulers', 'Which pod or job runs next is a priority queue of pending work.'],
-      ['Spotify / YouTube “trending”', 'Top-K over a sliding window of plays — often a heap of size K.'],
+      ['Spotify / YouTube “trending”', 'Top-K over a sliding window of plays, often a heap of size K.'],
     ],
   },
   graphs: {
@@ -242,11 +242,11 @@ export const REAL_WORLD: Record<string, RealWorldGuide> = {
     extra: [
       {
         kind: 'para',
-        text: 'If you can draw **dots and arrows**, you can model it as a graph. BFS is “wave out from the start” — the way a game fog-of-war fills, or how LinkedIn finds 2nd-degree connections. DFS is “go deep down one corridor, then backtrack” — compilers walking ASTs, or detecting a cycle in package dependencies (“A needs B needs A”). Shortest path is Maps. Topological sort is “compile this after its imports” and “run these Airflow tasks in order”.',
+        text: 'If you can draw **dots and arrows**, you can model it as a graph. BFS is “wave out from the start”, like the way fog-of-war clears in a game, or how LinkedIn finds 2nd-degree connections. DFS is “go deep down one corridor, then backtrack”, like compilers walking ASTs, or detecting a cycle in package dependencies (“A needs B needs A”). Shortest path is Maps. Topological sort is “compile this after its imports” and “run these Airflow tasks in order”.',
       },
     ],
     intro:
-      'Any product about *relationships* — places, people, packages, pages — is a graph problem wearing a UI.',
+      'Any product about *relationships* (places, people, packages, pages) is a graph problem with a UI on top.',
     uses: [
       ['Google Maps', 'Road network graph; Dijkstra / A* for ETA; traffic as edge weights.'],
       ['LinkedIn / Facebook', 'People and edges; BFS for “people you may know” within a few hops.'],
@@ -256,18 +256,18 @@ export const REAL_WORLD: Record<string, RealWorldGuide> = {
   },
   greedy: {
     projectHook:
-      'Huffman coding (zip files, MP3), Kruskal’s MST for cheap network design, and interval scheduling (“book the meeting rooms with no overlap”) are greedy: the locally best choice is globally correct — after you prove it.',
+      'Huffman coding (zip files, MP3), Kruskal’s MST for cheap network design, and interval scheduling (“book the meeting rooms with no overlap”) are greedy: the locally best choice is also correct overall, once you prove it.',
     extra: [
       {
         kind: 'para',
-        text: 'Greedy feels like cheating: never undo, just pick the best next step. It is correct only when an **exchange argument** exists: any optimal solution can be turned into yours without getting worse. Huffman does this for compression. Activity selection does this for rooms. If you cannot sketch why the first pick is safe, it is probably DP instead — knapsack with weights is the classic trap.',
+        text: 'Greedy can feel too easy: never undo, just pick the best next step. It is correct only when an **exchange argument** exists: any optimal solution can be turned into yours without getting worse. Huffman does this for compression. Activity selection does this for rooms. If you cannot sketch why the first pick is safe, it is probably DP instead. Knapsack with weights is the usual trap.',
       },
     ],
     intro:
       'Compression, networking and scheduling use greedy because it is fast and, for those problems, provably optimal.',
     uses: [
       ['zip / gzip / MP3 / JPEG', 'Huffman and related codes: frequent symbols get shorter bits.'],
-      ['Network design / spanning trees', 'Connect sites with minimum cable (Kruskal / Prim) — ISPs and datacenter fabrics.'],
+      ['Network design / spanning trees', 'Connect sites with minimum cable (Kruskal / Prim), as ISPs and datacenters do.'],
       ['Calendar / meeting rooms (Google Calendar ideas)', 'Schedule the request that finishes first so more meetings fit.'],
       ['CPU / GPU job packing', 'Some schedulers place the next-fit or best-fit task greedily for speed.'],
     ],
@@ -278,7 +278,7 @@ export const REAL_WORLD: Record<string, RealWorldGuide> = {
     extra: [
       {
         kind: 'para',
-        text: 'Start from a slow recursion you understand. Fibonacci is the mascot: `fib(5)` calls `fib(4)` and `fib(3)`, and `fib(4)` calls `fib(3)` again. Write `fib(3)` in a notebook the first time — that is memoisation. Filling a row left-to-right is tabulation. **Git diff** is the same idea on two strings: `dp[i][j]` = “how do I turn the first *i* characters of A into the first *j* of B?” **Knapsack** is “each item: take or skip, given remaining capacity.” Name the cell in one sentence before you write loops.',
+        text: 'Start from a slow recursion you understand. Fibonacci is the usual example: `fib(5)` calls `fib(4)` and `fib(3)`, and `fib(4)` calls `fib(3)` again. Write `fib(3)` in a notebook the first time. That is memoisation. Filling a row left-to-right is tabulation. **Git diff** is the same idea on two strings: `dp[i][j]` = “how do I turn the first *i* characters of A into the first *j* of B?” **Knapsack** is “each item: take or skip, given remaining capacity.” Name the cell in one sentence before you write loops.',
       },
     ],
     intro:
@@ -296,7 +296,7 @@ export const REAL_WORLD: Record<string, RealWorldGuide> = {
     extra: [
       {
         kind: 'para',
-        text: 'These exist because **the same question is asked thousands of times**. A trie shares prefixes so “alg” jumps to algorithm, not a scan of every word. A Fenwick or segment tree answers “sum of this range” after updates, which is what analytics dashboards need. A Bloom filter is a gossip-y set: it can say “definitely not here” in a few bits — used so a browser does not download a huge malware list.',
+        text: 'These exist because **the same question is asked thousands of times**. A trie shares prefixes so “alg” jumps to algorithm, not a scan of every word. A Fenwick or segment tree answers “sum of this range” after updates, which is what analytics dashboards need. A Bloom filter is a rough set: it can say “definitely not here” in a few bits, which is how a browser avoids downloading a huge malware list.',
       },
     ],
     intro:

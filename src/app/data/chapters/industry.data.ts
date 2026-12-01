@@ -19,14 +19,14 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
     think:
       'A program is only “correct” if it also finishes in time and fits in memory. Data structures are how you store the facts; algorithms are the steps you take. Pick a bad pair and the product still “works” on your laptop and dies with a million users. This topic is the habit of asking “what happens when n is huge?” before you write a loop.',
     analogy:
-      'A library with a million books: dumping them in a pile (bad structure) versus the Dewey decimal system (good structure). The question “where is this title?” is the algorithm. Same books, wildly different waiting time.',
+      'A library with a million books: dumping them in a pile (bad structure) versus the Dewey decimal system (good structure). The question “where is this title?” is the algorithm. Same books, very different waiting time.',
     mistake:
       'Treating DSA as trivia to memorise for interviews. Companies hire it because production traffic is the exam: Google cannot scan the web on every search; Uber cannot brute-force every driver on Earth.',
     walk: [
-      { title: 'Name the data', text: 'What are the things — users, posts, roads, packets?' },
+      { title: 'Name the data', text: 'What are the things: users, posts, roads, packets?' },
       { title: 'Name the question', text: 'Lookup, nearest, shortest, top-K, “have I seen this?”' },
       { title: 'Name the growth', text: 'If users 10×, does the work 10×, 100×, or barely change?' },
-      { title: 'Only then pick a structure', text: 'Array, hash, tree, graph, heap — whichever makes that question cheap.' },
+      { title: 'Only then pick a structure', text: 'Array, hash, tree, graph, heap: whichever makes that question cheap.' },
     ],
     scale:
       'At big tech the same habit is a design review: latency budgets (p99 under 200ms), capacity (this shard holds 1/N of the world), and an explicit “this is O(log n) per request”.',
@@ -40,11 +40,11 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
   },
   foundations: {
     think:
-      'Every value lives somewhere: a stack frame (short-lived, nested calls) or the heap (objects that outlive a line of code). An array is a block of slots next to each other, so index `i` is address + i × size. A linked structure is “here is a pointer to the next piece” — extra jumps, extra cache misses. References are not copies: two variables can name the same object, which is why mutating through one surprises the other.',
+      'Every value lives somewhere: a stack frame (short-lived, nested calls) or the heap (objects that outlive a line of code). An array is a block of slots next to each other, so index `i` is address + i × size. A linked structure is “here is a pointer to the next piece”, which means extra jumps and extra cache misses. References are not copies: two variables can name the same object, which is why changing it through one surprises the other.',
     analogy:
       'The stack is a pile of plates (the current function is the top plate). The heap is a warehouse with numbered aisles. An array is one long shelf; a linked list is sticky notes that say “next box is in aisle 14”.',
     mistake:
-      'Drawing objects as isolated boxes and forgetting that assignment of an object copies the *address*, not the bytes. That bug shows up in every language with references — Java, Python, JS, C++.',
+      'Drawing objects as isolated boxes and forgetting that assignment of an object copies the *address*, not the bytes. That bug shows up in every language with references: Java, Python, JS, C++.',
     walk: [
       { title: 'Draw the stack', text: 'Each call adds a frame; return pops it. Recursion depth is stack height.' },
       { title: 'Draw the heap', text: 'new / objects live here until nothing points at them.' },
@@ -52,22 +52,22 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
       { title: 'Ask who mutates', text: 'If two names point at one array, a write is visible through both.' },
     ],
     scale:
-      'Browsers, VMs and game engines are obsessed with this because a cache miss is tens of nanoseconds × billions of operations.',
+      'Browsers, VMs and game engines care a lot about this because a cache miss is tens of nanoseconds × billions of operations.',
     bigTech: [
-      ['Google', 'V8 / Chrome', 'Hidden classes, packed arrays and generational GC — layout decides whether a page janks.'],
+      ['Google', 'V8 / Chrome', 'Hidden classes, packed arrays and generational GC. Layout decides whether a page stutters.'],
       ['Meta', 'HHVM / React Native', 'Object models and bridging cost: extra copies between JS and native kill scroll FPS.'],
       ['Microsoft', '.NET / Windows', 'Value types vs references, stackalloc, and GC generations in high-throughput services.'],
       ['Apple', 'Swift / ARC', 'Value semantics vs class references; copy-on-write arrays so UI lists stay cheap.'],
-      ['Amazon', 'Java services', 'Heap sizing and allocation rate on Prime-day boxes — GC pauses are a production incident.'],
+      ['Amazon', 'Java services', 'Heap sizing and allocation rate on Prime Day servers, where a GC pause is a production incident.'],
     ],
   },
   complexity: {
     think:
-      'Big-O is a growth story, not a stopwatch. Drop constants and slower terms so you can compare ideas: “this nested loop is n²; this hash lookup is 1 on average.” Best / average / worst case matter when the input is adversarial (sorted vs reverse-sorted). Amortised cost is “expensive sometimes, cheap on average” — like a dynamic array that copies when it doubles. Recurrences describe divide-and-conquer: T(n) = 2T(n/2) + n is merge sort’s n log n.',
+      'Big-O is a growth story, not a stopwatch. Drop constants and slower terms so you can compare ideas: “this nested loop is n²; this hash lookup is 1 on average.” Best / average / worst case matter when the input is adversarial (sorted vs reverse-sorted). Amortised cost is “expensive sometimes, cheap on average”, like a dynamic array that copies when it doubles. Recurrences describe divide-and-conquer: T(n) = 2T(n/2) + n is merge sort’s n log n.',
     analogy:
       'A stadium gate: O(1) is a VIP pass. O(log n) is binary search of seat rows. O(n) is checking every ticket once. O(n²) is every guest introducing themselves to every other guest. Fine for a dinner party; lethal for a cup final.',
     mistake:
-      'Saying “this is O(n)” because there is one loop, while the loop body does O(n) work (another scan, a sort, a string copy). Always multiply nested work. Also: O(n log n) beats O(n²) long before n = 10⁵ — that is why interview constraints exist.',
+      'Saying “this is O(n)” because there is one loop, while the loop body does O(n) work (another scan, a sort, a string copy). Always multiply nested work. Also: O(n log n) beats O(n²) long before n = 10⁵. That is why interview constraints exist.',
     walk: [
       { title: 'Count loops', text: 'Independent loops add; nested loops multiply.' },
       { title: 'Count extra work inside', text: 'Hash O(1) average; sort O(n log n); another scan O(n).' },
@@ -75,7 +75,7 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
       { title: 'Name worst case', text: 'Hash tables degrade if hashed badly; quicksort degrades if pivoted badly.' },
     ],
     scale:
-      'SRE and capacity docs at big tech are complexity in disguise: “this endpoint is O(edges) per user; we shard so edges stay bounded.”',
+      'SRE and capacity docs at big tech are really about complexity: “this endpoint is O(edges) per user; we shard so edges stay bounded.”',
     bigTech: [
       ['Google', 'Ads / Search serving', 'Per-query work must be sub-linear in the corpus; nested loops over the web are not a design.'],
       ['Meta', 'TAO graph store', 'Friend-of-friend style reads are budgeted; unbounded graph walks get caches and limits.'],
@@ -86,15 +86,15 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
   },
   mathematics: {
     think:
-      'DSA maths is discrete: integers, remainders, bits, counting. GCD (Euclid) is “subtract or remainder until the numbers share a factor” — used in fractions and in crypto. Primes and modular multiply power public-key crypto. XOR is addition without carry: swapping, parity, “find the unique number”. Combinatorics (nCk) tells you how big a search is before you start backtracking.',
+      'DSA maths is discrete: integers, remainders, bits, counting. GCD (Euclid) is “subtract or remainder until the numbers share a factor”, used in fractions and in crypto. Primes and modular multiply power public-key crypto. XOR is addition without carry: swapping, parity, “find the unique number”. Combinatorics (nCk) tells you how big a search is before you start backtracking.',
     analogy:
-      'A clock is mod 12: 10 + 3 = 1. RSA is a clock with a gigantic face. XOR is a light switch: flip twice and you are back. Counting combinations is “how many teams of 5 from 40 people” — if that number is 658,008, brute force is a joke.',
+      'A clock is mod 12: 10 + 3 = 1. RSA is a clock with a huge face. XOR is a light switch: flip twice and you are back. Counting combinations is “how many teams of 5 from 40 people”. If that number is 658,008, brute force is hopeless.',
     mistake:
       'Using floating point for “mod” money or hashes. Overflow: in 32-bit, `n * n` wraps. Always take mod at each step when the problem asks for “answer modulo 1e9+7”.',
     walk: [
       { title: 'Reduce with remainder', text: 'GCD, cycles, wrapping indexes: `i % n`.' },
       { title: 'Count before you search', text: 'If 2ⁿ states and n=40, you need a better model than recursion.' },
-      { title: 'Bit tricks with a reason', text: '`x & -x` isolates a bit — Fenwick trees and flags, not cleverness for its own sake.' },
+      { title: 'Bit tricks with a reason', text: '`x & -x` isolates a bit. Use it for Fenwick trees and flags, not to look clever.' },
       { title: 'Modulo as you go', text: 'Never wait until the end to `% MOD` on a product of large numbers.' },
     ],
     scale:
@@ -104,20 +104,20 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
       ['Apple', 'iMessage / Secure Enclave', 'Device keys and Signal-style ratchets rest on the same number theory.'],
       ['Microsoft', 'Azure Key Vault / BitLocker', 'Key wrapping and disk encryption are modular arithmetic and block ciphers.'],
       ['Amazon', 'AWS KMS / payments', 'HSM-backed keys; checksums and identifiers on orders use modular checks.'],
-      ['Meta', 'WhatsApp E2E', 'The Signal protocol’s DH and ratchets — discrete math under every lock icon.'],
+      ['Meta', 'WhatsApp E2E', 'The Signal protocol’s DH and ratchets: discrete maths under every lock icon.'],
     ],
   },
   arrays: {
     think:
-      'An array is index → value in O(1). The power tricks are *derived* arrays: prefix sums (`pref[i]` = sum of first i) so a range sum is two lookups; difference arrays so a range increment is two writes; kadane so a best subarray is one pass. In-place two-index writes avoid extra memory. You pay O(n) to shift if you insert at the front — that is why ArrayList append is cheap and unshift is not.',
+      'An array is index → value in O(1). The useful tricks are *derived* arrays: prefix sums (`pref[i]` = sum of first i) so a range sum is two lookups; difference arrays so a range increment is two writes; kadane so a best subarray is one pass. In-place two-index writes avoid extra memory. You pay O(n) to shift if you insert at the front. That is why ArrayList append is cheap and unshift is not.',
     analogy:
-      'A numbered row of lockers. Prefix sums: each locker also stores “total money from locker 1 to here”. Asking “how much in lockers 10–20?” is locker 20 minus locker 9 — not opening eleven doors.',
+      'A numbered row of lockers. Prefix sums: each locker also stores “total money from locker 1 to here”. Asking “how much in lockers 10–20?” is locker 20 minus locker 9, not opening eleven doors.',
     mistake:
-      'Creating a new array on every step of a loop (O(n²) copies). Off-by-one on slices (`i` inclusive vs exclusive). Assuming `remove(0)` is O(1) in a dynamic array — it is O(n).',
+      'Creating a new array on every step of a loop (O(n²) copies). Off-by-one on slices (`i` inclusive vs exclusive). Assuming `remove(0)` is O(1) in a dynamic array. It is O(n).',
     walk: [
       { title: 'Need a range sum many times?', text: 'Build prefix once, answer in O(1).' },
       { title: 'Need many range updates, few queries?', text: 'Difference array, then prefix to materialise.' },
-      { title: 'Need the best stretch?', text: 'Kadane / running best — one pass, O(1) extra memory.' },
+      { title: 'Need the best stretch?', text: 'Kadane / running best: one pass, O(1) extra memory.' },
       { title: 'Need to delete from the front often?', text: 'Deque or linked list, not a compact array.' },
     ],
     scale:
@@ -127,7 +127,7 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
       ['Netflix', 'Playback buffers', 'Decoded frames in a ring/array; index math, not a linked list of pixels.'],
       ['Google', 'Sheets / Ads time series', 'Columnar blocks and prefix-like aggregates for charts over huge ranges.'],
       ['Amazon', 'Inventory snapshots', 'Per-warehouse counts in dense arrays/columns for fast “how many left?”'],
-      ['Spotify (via major clouds)', 'Playback clients', 'Playlists as arrays of track ids — shuffle and “play from #47” are indexes.'],
+      ['Spotify (via major clouds)', 'Playback clients', 'Playlists as arrays of track ids. Shuffle and “play from #47” are just indexes.'],
     ],
   },
   strings: {
@@ -148,7 +148,7 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
     bigTech: [
       ['Google', 'Search query & Safe Browsing', 'Query rewriting, spelling, and pattern matching at corpus scale.'],
       ['Microsoft', 'VS Code / Office', 'Find-in-files and grammar; large buffers cannot use naive n·m search as the default.'],
-      ['Meta', 'Integrity / spam', 'Matching bad patterns in posts and ads — automata and hashes, not nested scans of the whole corpus per rule.'],
+      ['Meta', 'Integrity / spam', 'Matching bad patterns in posts and ads with automata and hashes, not a nested scan of everything per rule.'],
       ['Apple', 'Spotlight / Safari', 'Prefix and substring search over on-device indexes.'],
       ['Amazon', 'Product search', 'Tokenisation, prefix completion, and matching titles/ASIN strings under tight latency.'],
     ],
@@ -157,9 +157,9 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
     think:
       'A hash function sprays keys across buckets. Average lookup O(1) if the spray is even and load factor is bounded. Collisions are normal: chaining (list per bucket) or open addressing (probe neighbours). Equality must match hashing: if two keys are “the same”, they need the same hash. Prefix hashes turn substring equality into integer compares. Bloom filters (advanced) trade a little error for tiny memory.',
     analogy:
-      'Coat-check tickets: ticket number → hook. Two coats on one hook = collision; you check labels. A terrible hash is “everyone born in January” — one overloaded hook. Redis and Python `dict` are this cloakroom with automatic extra hooks as the party grows.',
+      'Coat-check tickets: ticket number → hook. Two coats on one hook = collision; you check labels. A terrible hash is “everyone born in January”: one overloaded hook. Redis and Python `dict` are this cloakroom with automatic extra hooks as the party grows.',
     mistake:
-      'Using a mutable object as a key after you put it in the map (hash changes, entry vanishes). Assuming O(1) worst case — attacks and bad hashes exist; languages randomise seeds for a reason. Using hash maps when you needed order (then you wanted a tree / LinkedHashMap).',
+      'Using a mutable object as a key after you put it in the map (hash changes, entry vanishes). Assuming O(1) worst case. Attacks and bad hashes exist; languages randomise seeds for a reason. Using hash maps when you needed order (then you wanted a tree / LinkedHashMap).',
     walk: [
       { title: 'Need “have I seen this?”', text: 'Set / map. That is the default interview upgrade from a nested loop.' },
       { title: 'Need the complement', text: 'Two-sum: store `target - x` as you go.' },
@@ -169,7 +169,7 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
     scale:
       'Caches, session stores and feature stores are hash maps with TTLs and eviction. If lookup is not O(1), the site is down.',
     bigTech: [
-      ['Amazon', 'DynamoDB', 'Partition key hashed to a shard — the whole product is “hash then local structure”.'],
+      ['Amazon', 'DynamoDB', 'Partition key hashed to a shard. The whole product is “hash, then a local structure”.'],
       ['Google', 'Bigtable / caches', 'Row keys and memcache-style lookups; consistent hashing in some serving stacks.'],
       ['Meta', 'Memcache / TAO cache', 'Hot objects live in giant hash maps in RAM in front of slower stores.'],
       ['Netflix', 'EVCache', 'Distributed memcached: hash the key, pick a node, O(1) get/set for playback metadata.'],
@@ -180,14 +180,14 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
     think:
       'Two indices move according to a rule that never needs to rewind. Sorted two-sum: left++ if sum too small, right-- if too big. Merge two sorted lists: always take the smaller head. Opposite directions vs same direction (fast/slow for cycles, read/write for in-place compact). The invariant is “everything outside the pointers is already decided”.',
     analogy:
-      'Two people walking a bookshelf: one from the cheap end, one from the expensive end, looking for a pair that sums to your budget. They only step inward. Meeting in the middle means no such pair — you never walk backwards.',
+      'Two people walking a bookshelf: one from the cheap end, one from the expensive end, looking for a pair that sums to your budget. They only step inward. Meeting in the middle means no such pair. You never walk backwards.',
     mistake:
-      'Moving both pointers without a proven invariant (you skip the answer). Using two pointers on an unsorted array for two-sum without a hash — that only works sorted. Off-by-one when they cross.',
+      'Moving both pointers without a proven invariant (you skip the answer). Using two pointers on an unsorted array for two-sum without a hash. That only works when sorted. Off-by-one when they cross.',
     walk: [
       { title: 'Is the array sorted (or can it be)?', text: 'Opposite-ends two pointers or binary search.' },
       { title: 'Merging two ordered streams?', text: 'One pointer per stream, always advance the smaller.' },
       { title: 'In-place keep/drop?', text: 'Read pointer and write pointer, same direction.' },
-      { title: 'Cycle in a list?', text: 'Fast and slow — a later topic, same family.' },
+      { title: 'Cycle in a list?', text: 'Fast and slow pointers. A later topic, same family.' },
     ],
     scale:
       'Database engines merge sorted runs this way; video editors walk in/out points this way.',
@@ -196,14 +196,14 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
       ['Microsoft', 'SQL Server / Excel', 'Merge-style combining of ordered ranges; two-index compaction in filters.'],
       ['Amazon', 'Log pipelines', 'Merging sorted Kinesis/Kafka shards into a time-ordered view.'],
       ['Meta', 'Photo/video trim tools', 'Start and end handles are two indices over a frame array.'],
-      ['Apple', 'Photos memories', 'Selecting a time range on a timeline — two pointers over assets ordered by date.'],
+      ['Apple', 'Photos memories', 'Selecting a time range on a timeline: two pointers over assets ordered by date.'],
     ],
   },
   'sliding-window': {
     think:
       'A window is a contiguous slice `[left, right]` with a running summary (sum, counts, max). Expand right to include new data; shrink left when the invariant breaks (“at most k distinct”, “sum ≤ budget”). Each index enters and leaves at most once → O(n). Fixed size k is a special case: add `a[i]`, drop `a[i-k]`.',
     analogy:
-      'A subway car that holds at most k people: as a new rider boards at the front, if you are over capacity the oldest rider at the back gets off. You never recount the whole car — you maintain the count. Rate limits (“100 requests / minute”) are the same car, measured in time.',
+      'A subway car that holds at most k people: as a new rider boards at the front, if you are over capacity the oldest rider at the back gets off. You never recount the whole car. You just keep the count up to date. Rate limits (“100 requests / minute”) are the same car, measured in time.',
     mistake:
       'Restarting the window from scratch each step (back to O(n²)). Shrinking too much and skipping a valid window. Using a window for non-contiguous problems (subsequences, not subarrays).',
     walk: [
@@ -224,11 +224,11 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
   },
   'binary-search': {
     think:
-      'If the search space is sorted or *monotonic* (false, false, … true, true), you can throw away half each test. On an array: compare mid. On “the answer”: mid is a candidate capacity / wait time / cutoff — simulate whether it works, then search left or right. The loop must shrink `[lo, hi]` every time or you infinite-loop. Decide whether you want first true or last true; that choice is the only hard part.',
+      'If the search space is sorted or *monotonic* (false, false, … true, true), you can throw away half each test. On an array: compare mid. On “the answer”: mid is a candidate capacity / wait time / cutoff, so check whether it works, then search left or right. The loop must shrink `[lo, hi]` every time or it never ends. Decide whether you want first true or last true; that choice is the only hard part.',
     analogy:
       'Guess a number 1–100: “too low / too high” halves the range. Git bisect is that game on commits. “Smallest server size that still hits p99 SLA” is the same game on integers of RAM.',
     mistake:
-      '`while (lo <= hi)` with `mid` updates that do not shrink (off-by-one forever). Binary searching an unsorted array. Using overflow-unsafe `(lo+hi)/2` on huge indexes — prefer `lo + (hi-lo)/2`.',
+      '`while (lo <= hi)` with `mid` updates that do not shrink (off-by-one forever). Binary searching an unsorted array. Using overflow-unsafe `(lo+hi)/2` on huge indexes. Prefer `lo + (hi-lo)/2`.',
     walk: [
       { title: 'Is it monotonic?', text: 'If you cannot say “left is all bad, right is all good”, do not binary search.' },
       { title: 'Array or answer space?', text: 'Answer-space: write `ok(mid)` first, then wrap the search.' },
@@ -242,7 +242,7 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
       ['Microsoft', 'Windows Update / VS', 'Picking a compatible binary from a sorted version list.'],
       ['Meta', 'Canary / gatekeepers', 'Rollout percentages and monotonic “does this break metric X?” probes.'],
       ['Amazon', 'Capacity / autoscaling knobs', 'Search for the cheapest instance shape that still holds latency SLOs.'],
-      ['Netflix', 'Encoding ladders', 'Highest quality rung that fits the measured bandwidth — search on bitrate.'],
+      ['Netflix', 'Encoding ladders', 'Highest quality rung that fits the measured bandwidth: a search on bitrate.'],
     ],
   },
   sorting: {
@@ -272,7 +272,7 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
     think:
       'A recursive function has a contract (“this returns the size of this folder”) and a base case (empty folder → 0). You assume the contract already works on smaller inputs. The call tree’s size is the complexity: if each call does O(1) and branches into 2 on n/2, you get n. Backtracking is recursion plus undo: choose, recurse, un-choose. Pruning deletes a branch when you can prove it cannot beat the best so far (or violates a constraint).',
     analogy:
-      'Russian dolls: to paint a doll you paint the smaller one inside first. Backtracking is a maze: walk a corridor, if it is a dead end you walk back and try the next door — you do not knock down walls, you *undo* the last step. npm resolving versions is that maze through package trees.',
+      'Russian dolls: to paint a doll you paint the smaller one inside first. Backtracking is a maze: walk a corridor, if it is a dead end you walk back and try the next door. You do not knock down walls, you *undo* the last step. npm resolving versions is that maze through package trees.',
     mistake:
       'Tracing every call in your head past depth 4. Missing the base case (infinite recursion / stack overflow). Forgetting to undo (the next branch sees leftover state). Recursing on overlapping subproblems without memo (then you wanted DP).',
     walk: [
@@ -307,20 +307,20 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
     scale:
       'Kernels and caches use lists because moving a node is pointer writes, not memcpy of a million elements.',
     bigTech: [
-      ['Microsoft', 'Windows kernel', 'IRQL / dispatcher lists — threads wait on linked lists of queues.'],
+      ['Microsoft', 'Windows kernel', 'IRQL / dispatcher lists: threads wait on linked lists of queues.'],
       ['Google', 'Linux contributions / Borg leftovers', 'Runqueues and LRU-style lists in systems code across the industry, including Google’s Linux work.'],
       ['Amazon', 'ElastiCache Redis', 'Redis objects and LRU/LFU eviction: dict + linked list (or approximations) for recency.'],
-      ['Meta', 'HHVM / custom allocators', 'Free lists of memory chunks — classic linked structures in runtimes.'],
+      ['Meta', 'HHVM / custom allocators', 'Free lists of memory chunks, a common linked structure in runtimes.'],
       ['Apple', 'XNU kernel', 'Wait queues and some scheduler structures are list-based.'],
     ],
   },
   'stacks-queues': {
     think:
-      'Stack: last in, first out (undo, DFS, matching brackets, call stack). Queue: first in, first out (BFS, printers, fair workers). Monotonic stack: you pop while the new element breaks “increasing/decreasing”, which yields next-greater in O(n). Deques give both ends. Priority queues are heaps, next topic — not FIFO.',
+      'Stack: last in, first out (undo, DFS, matching brackets, call stack). Queue: first in, first out (BFS, printers, fair workers). Monotonic stack: you pop while the new element breaks “increasing/decreasing”, which yields next-greater in O(n). Deques give both ends. Priority queues are heaps (next topic), not FIFO.',
     analogy:
       'Stack = plates, or a browser Back button. Queue = a ticket line, or a printer. Kafka is a line of events; consumers walk it in order. Monotonic stack = skyline of buildings: when a taller one arrives, shorter ones in front can never be “next greater” and leave the stack.',
     mistake:
-      'Using a stack when order of arrival must be preserved (that is a queue). BFS with a stack (that is DFS). Forgetting that `pop` on empty is a bug — interviews love it.',
+      'Using a stack when order of arrival must be preserved (that is a queue). BFS with a stack (that is DFS). Forgetting that `pop` on empty is a bug. Interviewers love to check it.',
     walk: [
       { title: 'Undo / nested matching?', text: 'Stack.' },
       { title: 'Fair processing / BFS layers?', text: 'Queue.' },
@@ -339,11 +339,11 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
   },
   trees: {
     think:
-      'A tree is a graph with no cycles and one path from the root to any node. Binary trees: up to two children. BST: left < node < right, so search is binary search on a tree. Traversals: pre (node then children), in (left, node, right — sorted for BST), post (children then node — compute size/height), level-order (BFS, a queue). Most interview tree problems are “recurse on children, combine answers, return”.',
+      'A tree is a graph with no cycles and one path from the root to any node. Binary trees: up to two children. BST: left < node < right, so search is binary search on a tree. Traversals: pre (node then children), in (left, node, right; sorted for a BST), post (children then node; good for size/height), level-order (BFS, a queue). Most interview tree problems are “recurse on children, combine answers, return”.',
     analogy:
       'A family tree or a company org chart. HTML is a tree: `<body>` contains `<div>` contains `<p>`. A BST is a phone book split into “before this name / after this name” at every page. File Explorer is a tree of folders.',
     mistake:
-      'Confusing a general tree with a BST (search is O(n) if unsorted). Recursing without combining child results. Stack overflow on skewed trees (a linked list in disguise) — know O(n) worst-case BST without balancing.',
+      'Confusing a general tree with a BST (search is O(n) if unsorted). Recursing without combining child results. Stack overflow on skewed trees (really a linked list). Know that an unbalanced BST is O(n) in the worst case.',
     walk: [
       { title: 'Is there BST order?', text: 'Use it; do not scan the whole tree.' },
       { title: 'What must a node return?', text: 'Height, size, “best in this subtree”, validity flags.' },
@@ -377,7 +377,7 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
       'Maps routing, job schedulers and ranking “top stories” are heaps on the hot path.',
     bigTech: [
       ['Google', 'Maps / Ads auction-ish ranking', 'Dijkstra/A* with a priority queue; retrieval keeps a bounded best set.'],
-      ['Uber', 'Dispatch', 'Priority among candidate drivers/trips under a time budget — heap-like selection.'],
+      ['Uber', 'Dispatch', 'Priority among candidate drivers/trips under a time budget: heap-like selection.'],
       ['Microsoft', 'Windows / Azure schedulers', 'Next-run timers and jobs in priority queues.'],
       ['Amazon', 'Warehouse / routing', 'Next-best pick or route fragment under constraints.'],
       ['Netflix', 'Top-N rows on a page', 'Bounded heaps / partial sort for “top 10 in your country” style lists.'],
@@ -385,11 +385,11 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
   },
   graphs: {
     think:
-      'Vertices + edges. Undirected vs directed, weighted vs not. Store as adjacency list (sparse, the default) or matrix (dense, O(1) edge check, O(n²) memory). BFS = queue = shortest unweighted path. DFS = stack/recursion = cycles, components, topo on DAGs. Dijkstra = BFS with a heap when weights are ≥ 0. Bellman-Ford allows negatives. Union-Find tracks connectivity for Kruskal MST. Many “word ladder / course schedule / accounts merge” problems are graphs in disguise: name the nodes, name the edges, then walk.',
+      'Vertices + edges. Undirected vs directed, weighted vs not. Store as adjacency list (sparse, the default) or matrix (dense, O(1) edge check, O(n²) memory). BFS = queue = shortest unweighted path. DFS = stack/recursion = cycles, components, topo on DAGs. Dijkstra = BFS with a heap when weights are ≥ 0. Bellman-Ford allows negatives. Union-Find tracks connectivity for Kruskal MST. Many “word ladder / course schedule / accounts merge” problems are really graphs: name the nodes, name the edges, then walk.',
     analogy:
-      'A metro map. BFS is “fewest stops”. Dijkstra is “shortest time” if lines have different speeds. Topological sort is “put on socks before shoes” — an order that never uses something before it is ready. Union-Find is “are these two train systems already connected if we keep adding tracks?”',
+      'A metro map. BFS is “fewest stops”. Dijkstra is “shortest time” if lines have different speeds. Topological sort is “put on socks before shoes”: an order that never uses something before it is ready. Union-Find is “are these two train systems already connected if we keep adding tracks?”',
     mistake:
-      'BFS for weighted shortest paths (wrong if weights vary). Dijkstra with negatives (wrong). Forgetting visited (infinite loops). Modelling the wrong graph (states as nodes, not just cities — e.g. “city + fuel”).',
+      'BFS for weighted shortest paths (wrong if weights vary). Dijkstra with negatives (wrong). Forgetting visited (infinite loops). Modelling the wrong graph (states as nodes, not just cities, e.g. “city + fuel”).',
     walk: [
       { title: 'What is a node? What is an edge?', text: 'Write it down. If stuck, you have not modelled it.' },
       { title: 'Weighted? Directed? Cyclic?', text: 'Picks BFS vs Dijkstra vs topo vs Union-Find.' },
@@ -399,7 +399,7 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
     scale:
       'Social networks, road networks, microservice meshes and the web are graphs. Big tech spends billions on storing and walking them without touching every node.',
     bigTech: [
-      ['Google', 'Maps / Knowledge Graph / PageRank', 'Road graphs, entity graphs, and the original web graph — shortest path, ranking, connectivity.'],
+      ['Google', 'Maps / Knowledge Graph / PageRank', 'Road graphs, entity graphs, and the original web graph: shortest path, ranking, connectivity.'],
       ['Meta', 'Social graph / TAO', 'Friends and follows; BFS-limited “people you may know”; careful fan-out so a celebrity node does not melt a datacenter.'],
       ['Microsoft', 'LinkedIn (Microsoft) / Azure', 'Professional graph; service dependency graphs in cloud.'],
       ['Amazon', 'Supply chain / recommendations', 'Item–item graphs; warehouse and delivery networks as weighted graphs.'],
@@ -408,11 +408,11 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
   },
   greedy: {
     think:
-      'Greedy picks the locally best option and never backtracks. It is correct only with a proof (exchange: any optimal solution can swap toward yours without getting worse) or a clear matroid/structure. Huffman: always merge two rarest symbols. Interval scheduling: always take the meeting that *finishes first*. Kruskal: add the cheapest edge that does not cycle. Fractional knapsack: value/weight density. 0/1 knapsack is **not** greedy — that is DP.',
+      'Greedy picks the locally best option and never backtracks. It is correct only with a proof (exchange: any optimal solution can swap toward yours without getting worse) or a clear matroid/structure. Huffman: always merge two rarest symbols. Interval scheduling: always take the meeting that *finishes first*. Kruskal: add the cheapest edge that does not cycle. Fractional knapsack: value/weight density. 0/1 knapsack is **not** greedy. That one is DP.',
     analogy:
-      'Making change with US coins is greedy (quarters then dimes…). Making change with weird coin systems can fail — that is why you need a proof. Booking rooms: always slot the meeting that frees the room soonest, and you fit the maximum number.',
+      'Making change with US coins is greedy (quarters then dimes…). Making change with odd coin systems can fail, which is why you need a proof. Booking rooms: always slot the meeting that frees the room soonest, and you fit the maximum number.',
     mistake:
-      'Using greedy on 0/1 knapsack or on “minimum coins” with arbitrary denominations. Sorting by the wrong key (start time instead of finish time). Skipping the proof in an interview — they will assume it is wrong.',
+      'Using greedy on 0/1 knapsack or on “minimum coins” with arbitrary denominations. Sorting by the wrong key (start time instead of finish time). Skipping the proof in an interview. They will assume it is wrong.',
     walk: [
       { title: 'What is the local choice?', text: 'Finish first, smallest edge, rarest pair…' },
       { title: 'Exchange argument', text: 'If an optimal differs, swap and it does not get worse.' },
@@ -454,9 +454,9 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
   },
   advanced: {
     think:
-      'Tries store strings by shared prefixes: autocomplete in O(length), not O(dictionary). Fenwick (BIT) and segment trees answer range sums/mins with updates in O(log n) — prefix arrays cannot handle updates cheaply. Sparse tables are O(1) range min after O(n log n) build, but immutable. Bloom filters: bits + hashes, can say “definitely not in the set” with no false negatives for membership skip. Skip lists and balanced BSTs (TreeMap, std::set) keep keys ordered with log n insert.',
+      'Tries store strings by shared prefixes: autocomplete in O(length), not O(dictionary). Fenwick (BIT) and segment trees answer range sums/mins with updates in O(log n). Prefix arrays cannot handle updates cheaply. Sparse tables are O(1) range min after O(n log n) build, but immutable. Bloom filters: bits + hashes, can say “definitely not in the set” with no false negatives for membership skip. Skip lists and balanced BSTs (TreeMap, std::set) keep keys ordered with log n insert.',
     analogy:
-      'A trie is a signpost forest: T → TE → TEA. A segment tree is a tournament bracket of range summaries: the final holds the whole array, each half holds a half, so “sum of this slice” climbs O(log n) brackets. A Bloom filter is a bouncer with a blurry guest list: they may wrongly stop a real guest (rare), but they never let in someone they *know* is absent — Chrome uses that to skip downloading huge malware lists.',
+      'A trie is a signpost forest: T → TE → TEA. A segment tree is a tournament bracket of range summaries: the final holds the whole array, each half holds a half, so “sum of this slice” climbs O(log n) brackets. A Bloom filter is a bouncer with a blurry guest list: they may wrongly stop a real guest (rare), but they never let in someone they *know* is absent. Chrome uses that to skip downloading huge malware lists.',
     mistake:
       'Segment tree when a prefix array would do (no updates). Trie when a hash set of whole words would do (no prefixes). Bloom filter when you cannot tolerate false positives (auth, money).',
     walk: [
@@ -479,7 +479,7 @@ export const INDUSTRY: Record<string, IndustryGuide> = {
 
 export function industryBlocks(guide: IndustryGuide): Block[] {
   return [
-    { kind: 'heading', text: 'Slow down: what this actually means' },
+    { kind: 'heading', text: 'Slow down: what this means' },
     { kind: 'para', text: guide.think },
     { kind: 'callout', tone: 'note', title: 'Picture this', text: guide.analogy },
     { kind: 'callout', tone: 'trap', title: 'The mix-up to avoid', text: guide.mistake },
